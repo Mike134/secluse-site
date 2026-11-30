@@ -103,6 +103,12 @@ Hub without it.</li>
 rather than the <code>.exe</code> files: a pinned <code>.exe</code> shows its file name instead of the app's name.</p>
 </li>
 <li>
+<p><strong>Installing without the wizard</strong> (for scripts): <code>Secluse-Setup-&lt;version&gt;.exe /VERYSILENT</code>
+installs <strong>Secluse only</strong> on a PC that doesn't have it, and on a PC that does, updates what's
+installed (with the Hub, if it's there). Add <code>/TYPE=full</code> to include the Hub on a new PC: it
+asks for administrator permission for the firewall rule.</p>
+</li>
+<li>
 <p><strong>Windows SmartScreen.</strong> Early versions aren't code-signed, so Windows may warn that the
 publisher is unknown. Choose <strong>More info → Run anyway</strong> if you downloaded Secluse from its
 release page.</p>
