@@ -62,7 +62,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="getting-started-with-secluse">Getting Started with Secluse</h1>
-<p>Last Reviewed: 2026-11-28</p>
+<p>Last Reviewed: 2026-11-30</p>
 <h2 id="system-requirements">System Requirements</h2>
 <h5 id="secluse-app">Secluse App</h5>
 <ul>
@@ -74,6 +74,10 @@
 <li>Windows 11 x64</li>
 </ul>
 <p><em>Secluse Hub is not designed to run on any version of Android.</em></p>
+<h2 id="downloading">Downloading</h2>
+<p>Download Secluse from its <a href="https://github.com/Mike134/secluse/releases/latest">latest release</a>,
+under <strong>Assets</strong>: <code>Secluse-Setup-&lt;version&gt;.exe</code> for Windows, <code>Secluse-&lt;version&gt;.apk</code> for Android.
+Both are free. The Windows setup also installs Secluse Hub.</p>
 <h2 id="installing-on-windows">Installing on Windows</h2>
 <p>Run <code>Secluse-Setup-&lt;version&gt;.exe</code>. It installs for your Windows account only, into
 <code>%LOCALAPPDATA%\Programs\Secluse</code>, so it needs no administrator rights.</p>
@@ -107,6 +111,9 @@ release page.</p>
 <h2 id="installing-on-android">Installing on Android</h2>
 <p>Install <code>Secluse-&lt;version&gt;.apk</code>. Android asks you to allow installing apps from the browser
 or file manager you opened it with.</p>
+<p><strong>Google Play Protect</strong> asks to scan the app first, because it doesn't come from the Play
+Store, and won't install it until it has. Let it scan; if you downloaded Secluse from its
+release page, it's safe to install when the scan finishes.</p>
 <p><strong>Android only?</strong> Secluse works fully on a single phone or tablet. But two or more Android
 devices can't share data with each other on their own: syncing always goes through
 <strong>Secluse Hub</strong>, and the Hub runs only on a Windows PC.</p>
@@ -141,8 +148,9 @@ firewall rule.</p>
 <li>
 <p><strong>Start from a template pack:</strong> ready-made tables with their fields, forms and views set up.</p>
 <ul>
-<li><strong>Start from a template…</strong> lists the templates that come with Secluse (Contacts, Books,
-Expenses and more) and any you've saved; pick one and name the table.</li>
+<li><strong>Start from a template…</strong> lists the templates that come with Secluse, from simple ones
+such as Contacts and Books to six bigger packs such as Agenda and Projects, and any you've
+saved; pick one and name the table.</li>
 <li><strong>Browse template packs</strong> opens the list of reviewed packs on GitHub, where Secluse is
 published, to download.</li>
 <li><strong>Import a pack…</strong> adds a pack file someone gave you, after showing you everything in it.
@@ -178,7 +186,8 @@ permanently. Deleting the tables leaves the button's script behind: delete it to
 </ul>
 <p><strong>On Windows, Secluse remembers its window:</strong> it opens at the size and position it had when
 you last closed it, maximized if it was. If that screen is no longer connected, it opens at the
-standard size instead.</p>
+standard size instead. Each table also remembers its own window size (see
+<a href="Tables_and_Records.html#a-tables-own-window-size">A table's own window size</a>).</p>
 <h2 id="your-first-table">Your first table</h2>
 <ol>
 <li><strong>Plan it.</strong> Think about which other tables your new one belongs to (for example, a
@@ -196,7 +205,8 @@ the other views, such as List, Kanban and Calendar (see <a href="Views.html">Vie
 <h2 id="adding-more-devices-optional">Adding more devices (optional)</h2>
 <ol>
 <li>On one Windows PC that is usually on, install <strong>Secluse Hub</strong>. On the installer's options
-page, tick <strong>Start with Windows</strong> and <strong>Allow through Windows Firewall</strong>.</li>
+page, tick <strong>Start Secluse Hub when you sign in to Windows</strong> and <strong>Allow Secluse Hub through
+Windows Firewall on private networks</strong>.</li>
 <li>In the Hub window, choose <strong>Pair a device</strong>. It shows a code, an address and a QR code.</li>
 <li>On your first device: <strong>Settings → Hub and sync → Pair with a hub…</strong>, and enter them (or
 scan the QR code on Android). Its data becomes the hub's starting data.</li>
@@ -207,7 +217,8 @@ everything.</li>
 <h2 id="protecting-your-data">Protecting your data</h2>
 <ul>
 <li><strong>When you are using a hub,</strong> backups happen on the Hub: its daily backups hold every device's changes.
-Keep them on another disk or in a synced folder. Your devices' own backup buttons are
+Keep them on another disk or in a synced folder (OneDrive, for example: that's your choice;
+Secluse itself never uploads anything). Your devices' own backup buttons are
 switched off.</li>
 <li><strong>With no hub,</strong> in the app turn on <strong>Settings → Backup and restore → Automatic backups</strong>. Backups are
 then the only copy of your data other than the device itself.</li>

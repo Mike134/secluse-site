@@ -62,7 +62,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="known-limitations">Known Limitations</h1>
-<p>Last Reviewed: 2026-10-04</p>
+<p>Last Reviewed: 2026-11-30</p>
 <p>Things Secluse doesn't do, or does differently, so you know before you look for them.</p>
 <h2 id="privacy-and-security">Privacy and security</h2>
 <ul>
@@ -70,14 +70,19 @@
 your data and backups aren't encrypted, so they're only as safe as the device they're on.
 Don't use Secluse for passwords, bank or card numbers, or government ID numbers. See the
 <a href="Security_Policy.html">Security Policy</a>.</li>
+<li><strong>Every paired device sees all the data.</strong> There are no separate users or per-person
+tables: anyone with a device paired to your hub can see and change everything.</li>
 </ul>
 <h2 id="devices-and-sync">Devices and sync</h2>
 <ul>
 <li><strong>Syncing needs the Hub PC on and reachable.</strong> Devices exchange changes only through the hub,
 never directly with each other.</li>
+<li><strong>Sync happens on your home network.</strong> Away from home, a device's changes wait, and go
+through when it's back on your home network (or on a VPN that reaches it). See
+<a href="Hub_and_Sync.html">Hub and Sync</a>.</li>
 <li><strong>One hub per group of devices, on a Windows PC.</strong> Android can't run the hub.</li>
-<li><strong>No Apple devices.</strong> Secluse runs on Windows 11 and Android 10 or later.</li>
-<li><strong>A Filter Set saves only filter conditions,</strong> not sort order or column layout.</li>
+<li><strong>Windows 11 and Android 10 or later only.</strong> There's no version for Windows 10, Apple
+devices or a web browser.</li>
 </ul>
 <h2 id="fields">Fields</h2>
 <ul>
@@ -86,6 +91,10 @@ never directly with each other.</li>
 <li><strong>Capture current location</strong> fills the street address (<em>Map Location</em>) on Android only. On
 Windows it fills the four number fields from the Windows location service, less exactly than
 a phone's GPS, and without altitude.</li>
+</ul>
+<h2 id="views">Views</h2>
+<ul>
+<li><strong>A Filter Set saves only filter conditions,</strong> not sort order or column layout.</li>
 </ul>
 <h2 id="scripts">Scripts</h2>
 <ul>

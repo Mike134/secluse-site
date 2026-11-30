@@ -62,25 +62,25 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="secluse-support">Secluse Support</h1>
-<p>Last Reviewed: 2026-11-29</p>
+<p>Last Reviewed: 2026-11-30</p>
 <h2 id="getting-help-with-secluse">Getting help with Secluse</h2>
 <p><strong>Check the <a href="./">User Guide</a>.</strong> It covers installing, getting started and every feature. <strong>Known limitations</strong> near the end lists things Secluse deliberately doesn't do yet.</p>
-<p><strong>If something seems wrong, open Settings → Health</strong> in Secluse. It checks sync, the database and backups, explains any problem in plain words, and offers a fix where it can.</p>
+<p><strong>If something seems wrong, open Settings → General → Health</strong> in Secluse. It checks sync, the database and backups, explains any problem in plain words, and offers a fix where it can.</p>
 <p><strong>Have a question, or an idea to talk through?</strong> Ask in <a href="https://github.com/Mike134/secluse/discussions">Discussions</a>. Use <strong>Q&amp;A</strong> for &quot;how do I…?&quot; and <strong>Ideas</strong> for suggestions. Other users may answer too.</p>
 <p><strong>Found a bug, or want a specific feature?</strong> <a href="https://github.com/Mike134/secluse/issues/new/choose">Open an issue</a>. Pick <strong>Bug report</strong> or <strong>Feature request</strong> and fill in the form.</p>
 <ul>
 <li><strong>Issues are public</strong>: leave out anything personal.</li>
-<li>A security problem is reported privately instead; see <a href="Security_Policy.html">SECURITY.md</a>.</li>
+<li>A security problem is reported privately instead; see the <a href="Security_Policy.html">Security Policy</a>.</li>
 </ul>
 <p><strong>No GitHub account?</strong> Email <strong>contact@secluse.app</strong>. Discussions and issues are still the best place: answers there help everyone, and other users can chime in.</p>
 <hr />
 <h2 id="what-to-expect">What to expect</h2>
 <p>Secluse is built and maintained by one individual.</p>
-<p>Issues and discussions are read regularly, at least once a day for now. Email is read regularly, usually within a few days. There is no guaranteed response time and no guaranteed fix.</p>
+<p>Issues and discussions are usually read within a day or two, email within a few days. There is no guaranteed response time and no guaranteed fix.</p>
 <p><strong>Bugs that can lose or damage data</strong> come first, then other bugs, then ideas.</p>
 <p>A fix or feature arrives in a <strong>new release</strong>. The release notes name the issue, and the issue is closed when the release is out. Check for updates in Secluse tells you when a new release is available.</p>
 <p>Not every idea will be built. Secluse aims to stay simple, private and local, so an idea that needs a cloud service or an account likely will not happen. You'll get a short reason either way.</p>
-<p>Problems caused by editing Secluse's data files outside the app can't be supported, and the fix is to restore a an unmodified backup or take the hub's data.</p>
+<p>Problems caused by editing Secluse's data files outside the app can't be supported. The fix is to restore an unmodified backup, or <strong>Settings → Backup and restore → Take the hub's data…</strong>.</p>
 <hr />
 <h2 id="labels-youll-see">Labels you'll see</h2>
 <table>
@@ -104,6 +104,14 @@
 <td>A question about how to use Secluse.</td>
 </tr>
 <tr>
+<td><code>documentation</code></td>
+<td>A mistake or gap in the User Guide.</td>
+</tr>
+<tr>
+<td><code>accessibility</code></td>
+<td>Hard to use with a screen reader, the keyboard or larger text.</td>
+</tr>
+<tr>
 <td><code>needs-info</code></td>
 <td>More detail is needed from you before it can go further. Issues left like this for 30 days may be closed.</td>
 </tr>
@@ -122,6 +130,14 @@
 <tr>
 <td><code>wontfix</code></td>
 <td>Not going to be done; the reason is given in the issue.</td>
+</tr>
+<tr>
+<td><code>pack: submitted</code></td>
+<td>A template pack sent in for the catalog, waiting for review.</td>
+</tr>
+<tr>
+<td><code>pack: reviewed</code></td>
+<td>Reviewed and added to the catalog.</td>
 </tr>
 </tbody>
 </table>
