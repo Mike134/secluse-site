@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://secluse.app/sitemap.xml
