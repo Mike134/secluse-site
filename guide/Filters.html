@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filters · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Filters.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Filters.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Filters · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Filters.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html" aria-current="page">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="filters">Filters</h1>
+<p>Last Reviewed: 2026-10-03</p>
+<p>Filters show only the records you want to see: <em>Status</em> is <em>open</em>, <em>Due date</em> is in the next 7
+days, and so on. You build them in the grid, and save them as <strong>Filter Sets</strong> to use in List,
+Kanban and Calendar views too (see <a href="Views.html">Views</a>).</p>
+<h2 id="filtering-the-grid">Filtering the grid</h2>
+<p>Open <strong>Filters</strong> from a column's menu. Build one or more conditions with <strong>Add Filter</strong>,
+<strong>Remove Filter</strong> and <strong>Clear Filters</strong>, then <strong>Close</strong> to apply them.</p>
+<ul>
+<li><strong>Every condition must be true</strong> (they're combined with AND), even two on the same column.
+To match one of several values in a single condition, use the <strong>Regex</strong> type, for example
+<code>^(Appointment|Occasion|Holiday)$</code> (see <a href="#using-regex-in-filters">Using Regex</a>).</li>
+<li><strong>Dropdown columns</strong> are filtered by the text you see, not by hidden ids.</li>
+<li><strong>True/False columns</strong> are filtered with <strong>true</strong> or <strong>false</strong>, or <strong>1</strong> or <strong>0</strong> (capitals
+don't matter). An unticked box is false, so <strong>Is Empty</strong> never matches one: use <strong>Equals
+false</strong>.</li>
+<li><strong>Not equals</strong> is right after Equals in the type list.</li>
+<li><strong>Is Empty</strong> and <strong>Is Not Empty</strong> need no value: leave the value box blank. For example,
+<em>Received Date</em> <strong>Is Empty</strong> shows only the records with no received date yet.</li>
+<li>A column with a filter shows a small filter icon <img src="images/icons/Filter_Set.png" alt="" width="22" align="absmiddle"> next to its title. It's only an indicator;
+change the filter through the column's menu.</li>
+</ul>
+<h2 id="date-words">Date words</h2>
+<p>On a date or date-and-time column, the value can be a word instead of a date: <strong>Today</strong>,
+<strong>Tomorrow</strong>, <strong>This week</strong>, <strong>Next 7 days</strong> or <strong>Last 7 days</strong> (any number works: <em>Next 30
+days</em>, <em>Last 3 days</em>). Buttons under the filter fill them in for you.</p>
+<ul>
+<li><strong>Equals</strong> matches anything within that period.</li>
+<li><strong>Greater than</strong> and <strong>Less than</strong> (and their <em>or equal to</em> versions) use it as a boundary:
+<em>Greater than: Today</em> means anything after today.</li>
+<li><em>Next N days</em> starts today; <em>Last N days</em> ends today. <em>This week</em> starts on Monday.</li>
+<li>A saved Filter Set that uses a date word stays relative: next week, <em>This week</em> means next
+week.</li>
+</ul>
+<h2 id="filter-sets">Filter Sets</h2>
+<p><strong>Save as Filter Set…</strong> names and saves the current conditions. Each Filter Set becomes a
+button on the view bar above the grid, and can be used by List, Kanban and Calendar views
+(see <a href="Views.html">Views</a>).</p>
+<p><strong>To change a Filter Set:</strong> press its button to load its conditions, change them in
+<strong>Filters</strong>, then <strong>Save as Filter Set…</strong> with the <strong>same name</strong> (capitals don't matter). It's
+updated in place, and every view using it follows. A different name creates a new Filter Set.</p>
+<p><strong>To reorder, rename or delete Filter Sets:</strong> use <strong>Manage views</strong> <img src="images/icons/Manage_Views.png" alt="" width="22" align="absmiddle"> on the view bar. Filter Sets have their own section there; drag them into the order you want their buttons to appear.</p>
+<p><strong>Using a Filter Set in other views:</strong></p>
+<ul>
+<li><strong>List and Kanban:</strong> once a table has at least one Filter Set, <strong>Configure view</strong> <img src="images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> has a <strong>Filter</strong> choice: <strong>None</strong> (every record) or one of the table's Filter Sets. The
+choice belongs to the view and reaches every device, so an <em>Active items</em> view and an <em>All
+items</em> view of the same table each keep their own filter.</li>
+<li><strong>Calendar:</strong> under each table in <strong>Lists</strong>, choose <strong>None</strong> or a Filter Set; this is kept <em>per
+device</em> (see <a href="Views.html#calendar">Calendar</a>).</li>
+<li><strong>Dropdowns that point at this table:</strong> in another table's dropdown or link field, <strong>Offer
+only</strong> can name one of this table's Filter Sets, so that field offers only the records it lets
+through: an <em>Active</em> Filter Set on an Event Type list hides retired types from Agenda's Event
+Type dropdown (see <a href="Tables_and_Records.html#offering-only-some-choices">Offering only some choices</a>).</li>
+</ul>
+<h2 id="using-regex-in-filters">Using Regex in filters</h2>
+<p>Regex (a &quot;regular expression&quot;) is a small pattern language for matching text, for anything
+the other filter types can't do: one of several exact values, &quot;doesn't contain&quot;, and so on.
+Two things work differently from the other types:</p>
+<ul>
+<li><strong>It matches anywhere in the value.</strong> <code>close</code> matches &quot;closed&quot;, &quot;disclosed&quot; and &quot;close&quot;. To
+match the whole value, add <code>^</code> and <code>$</code>: <code>^closed$</code>.</li>
+<li><strong>It's case-sensitive,</strong> unlike the other types. <code>closed</code> won't match &quot;Closed&quot;. Write both:
+<code>[Cc]losed</code>, or <code>(closed|Closed)</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Means</th>
+<th>Example</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain text</td>
+<td>Itself</td>
+<td><code>closed</code></td>
+<td>any value containing &quot;closed&quot;</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Any one character</td>
+<td><code>c.t</code></td>
+<td>&quot;cat&quot;, &quot;cot&quot;, &quot;c9t&quot;</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>Start of the value</td>
+<td><code>^Task</code></td>
+<td>a value starting with &quot;Task&quot;</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>End of the value</td>
+<td><code>Done$</code></td>
+<td>a value ending with &quot;Done&quot;</td>
+</tr>
+<tr>
+<td><code>^...$</code></td>
+<td>The whole value</td>
+<td><code>^closed$</code></td>
+<td>exactly &quot;closed&quot;</td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>Or</td>
+<td><code>Task|Event</code></td>
+<td>&quot;Task&quot; or &quot;Event&quot;</td>
+</tr>
+<tr>
+<td><code>( )</code></td>
+<td>A group</td>
+<td><code>(ab)+</code></td>
+<td>&quot;ab&quot;, &quot;abab&quot;, …</td>
+</tr>
+<tr>
+<td><code>[...]</code></td>
+<td>One character from a set</td>
+<td><code>[aeiou]</code></td>
+<td>any one vowel</td>
+</tr>
+<tr>
+<td><code>[^...]</code></td>
+<td>One character not in a set</td>
+<td><code>[^0-9]</code></td>
+<td>anything but a digit</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Zero or one of the previous</td>
+<td><code>colou?r</code></td>
+<td>&quot;color&quot; or &quot;colour&quot;</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Zero or more</td>
+<td><code>ab*c</code></td>
+<td>&quot;ac&quot;, &quot;abc&quot;, &quot;abbbc&quot;</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>One or more</td>
+<td><code>ab+c</code></td>
+<td>&quot;abc&quot;, &quot;abbc&quot;, not &quot;ac&quot;</td>
+</tr>
+<tr>
+<td><code>{n}</code></td>
+<td>Exactly n</td>
+<td><code>\d{4}</code></td>
+<td>exactly 4 digits</td>
+</tr>
+<tr>
+<td><code>{n,m}</code></td>
+<td>Between n and m</td>
+<td><code>\d{2,4}</code></td>
+<td>2 to 4 digits</td>
+</tr>
+<tr>
+<td><code>\d</code> / <code>\D</code></td>
+<td>A digit / not a digit</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>\w</code> / <code>\W</code></td>
+<td>A letter, digit or <code>_</code> / anything else</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>\s</code> / <code>\S</code></td>
+<td>A space or tab / anything else</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>To match one of the special characters <code>. ^ $ * + ? ( ) [ ] { } | \</code> literally, put a
+backslash in front of it: <code>\$</code> matches a dollar sign.</p>
+<p><strong>Useful patterns:</strong></p>
+<ul>
+<li>One of several exact values: <code>^(Appointment|Occasion|Holiday)$</code></li>
+<li>Anything except one value: <code>^(?!closed$).*$</code></li>
+<li>Doesn't contain any of several words: <code>^(?!.*(spam|draft)).*$</code></li>
+<li>Starts with one of several prefixes: <code>^(INV|PO)-</code></li>
+<li>Only digits: <code>^\d+$</code></li>
+<li>A phone number shape: <code>^\d{3}-\d{3}-\d{4}$</code></li>
+</ul>
+<p><strong>If a Regex filter shows nothing,</strong> check the pattern: a mistyped pattern simply matches
+nothing, without an error. You can test it at regex101.com with the &quot;JavaScript&quot; flavor, which
+follows the same rules as Secluse.</p>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Filters.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

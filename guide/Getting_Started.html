@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started with Secluse · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Getting Started with Secluse.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Getting_Started.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Getting Started with Secluse · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Getting Started with Secluse.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html" aria-current="page">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="getting-started-with-secluse">Getting Started with Secluse</h1>
+<p>Last Reviewed: 2026-11-28</p>
+<h2 id="system-requirements">System Requirements</h2>
+<h5 id="secluse-app">Secluse App</h5>
+<ul>
+<li>Windows 11 x64</li>
+<li>Android 10 or later</li>
+</ul>
+<h5 id="secluse-hub">Secluse Hub</h5>
+<ul>
+<li>Windows 11 x64</li>
+</ul>
+<p><em>Secluse Hub is not designed to run on any version of Android.</em></p>
+<h2 id="installing-on-windows">Installing on Windows</h2>
+<p>Run <code>Secluse-Setup-&lt;version&gt;.exe</code>. It installs for your Windows account only, into
+<code>%LOCALAPPDATA%\Programs\Secluse</code>, so it needs no administrator rights.</p>
+<ul>
+<li>
+<p><strong>What to install.</strong> Choose <em>Secluse and Secluse Hub</em>, <em>Secluse only</em>, <em>Secluse Hub only</em>,
+or <em>Custom</em>. You only need the Hub on <strong>one</strong> PC: the one that is on your home network the
+most. Every other device just runs Secluse. See <a href="Hub_and_Sync.html">Hub and Sync</a>.</p>
+</li>
+<li>
+<p><strong>Options.</strong></p>
+<ul>
+<li><em>Create a desktop shortcut for Secluse</em> (off by default).</li>
+<li><em>Start Secluse Hub when you sign in to Windows</em> (Hub only).</li>
+<li><em>Allow Secluse Hub through Windows Firewall on private networks</em> (Hub only). This asks
+for administrator permission for that one change. Your other devices can't reach the
+Hub without it.</li>
+</ul>
+<p>You can change the last two later on the Hub's <strong>Windows setup</strong> card.</p>
+</li>
+<li>
+<p><strong>Start menu.</strong> Secluse and Secluse Hub each get a Start menu entry. Pin those entries
+rather than the <code>.exe</code> files: a pinned <code>.exe</code> shows its file name instead of the app's name.</p>
+</li>
+<li>
+<p><strong>Windows SmartScreen.</strong> Early versions aren't code-signed, so Windows may warn that the
+publisher is unknown. Choose <strong>More info → Run anyway</strong> if you downloaded Secluse from its
+release page.</p>
+</li>
+</ul>
+<h2 id="installing-on-android">Installing on Android</h2>
+<p>Install <code>Secluse-&lt;version&gt;.apk</code>. Android asks you to allow installing apps from the browser
+or file manager you opened it with.</p>
+<p><strong>Android only?</strong> Secluse works fully on a single phone or tablet. But two or more Android
+devices can't share data with each other on their own: syncing always goes through
+<strong>Secluse Hub</strong>, and the Hub runs only on a Windows PC.</p>
+<h2 id="updating">Updating</h2>
+<p><strong>Settings → General → About and updates</strong> shows the version you have. <strong>Check for updates</strong>
+compares it with the newest published release. Secluse Hub has the same card.</p>
+<ul>
+<li>The check runs <strong>only when you press the button.</strong> Secluse never checks, downloads or
+installs anything by itself.</li>
+<li>It makes one request to GitHub, where releases are published, and sends nothing about you,
+your device or your data.</li>
+<li>If a newer version exists, you see what's new, with <strong>Download</strong> (opens the file in your
+browser) and <strong>Release page</strong>.</li>
+<li><strong>Windows:</strong> run the downloaded setup file. It closes Secluse and the Hub if they're
+running, updates them, and leaves your data alone.</li>
+<li><strong>Android:</strong> open the downloaded app file. It installs over the old version and keeps your
+data.</li>
+<li><strong>After a change to how devices sync,</strong> a device and the Hub may both need the new version
+before they sync again. Secluse says which one to update. See
+<a href="Health_and_Troubleshooting.html#versions-and-updates">Health and Troubleshooting</a>.</li>
+</ul>
+<h2 id="uninstalling">Uninstalling</h2>
+<p><strong>Windows:</strong> Settings → Apps → Installed apps → Secluse → Uninstall. Your data is <strong>kept</strong>,
+in <code>%LOCALAPPDATA%\Secluse</code> (and <code>%LOCALAPPDATA%\Secluse Hub</code> on the Hub PC); delete those
+folders yourself if you don't need the data. Uninstalling also removes Secluse's background
+task, its remembered window size and the Hub's start-with-Windows setting, but <strong>not</strong> the
+firewall rule.</p>
+<p><strong>Android:</strong> uninstalling the app deletes its data, so make a backup first.</p>
+<h2 id="the-first-screen">The first screen</h2>
+<p>A new install opens to the <strong>welcome card</strong> (so does any device with no tables yet):</p>
+<ul>
+<li>
+<p><strong>Start from a template pack:</strong> ready-made tables with their fields, forms and views set up.</p>
+<ul>
+<li><strong>Start from a template…</strong> lists the templates that come with Secluse (Contacts, Books,
+Expenses and more) and any you've saved; pick one and name the table.</li>
+<li><strong>Browse template packs</strong> opens the list of reviewed packs on GitHub, where Secluse is
+published, to download.</li>
+<li><strong>Import a pack…</strong> adds a pack file someone gave you, after showing you everything in it.
+See <a href="Templates.html">Templates</a> and <a href="Templates.html#template-packs">Template packs</a>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Build your own table:</strong> start from scratch, choosing every field yourself.</p>
+</li>
+<li>
+<p><strong>Explore with sample data:</strong> adds three sample tables in a sidebar group called
+<strong>Demo Group</strong>, so you can try things before building your own:</p>
+<ul>
+<li><em>Demo All Fields</em> has one field of every kind, with three sample records. Its
+<strong>Say hello</strong> button runs a small script.</li>
+<li><em>Demo Child</em> holds the children of <em>Demo All Fields</em> records: each belongs to one parent
+through its <em>Parent</em> field, and <em>Parent name</em> shows that parent's name. <em>Children total</em>
+in <em>Demo All Fields</em> adds up its children's amounts.</li>
+<li><em>Demo Lookup</em> is the list behind the <em>Category</em> dropdown.</li>
+</ul>
+<p>They're ordinary tables: change them freely, and delete them when you're done
+(<strong>Settings → Tables and fields → Manage tables</strong>). Deleted tables move to the <strong>Deleted</strong>
+section at the bottom of that screen, where you can restore them or delete them
+permanently. Deleting the tables leaves the button's script behind: delete it too, under
+<strong>Scripts</strong> in the sidebar, named <em>Demo: say hello</em>.</p>
+</li>
+<li>
+<p><strong>Connect to a hub…:</strong> join devices you already keep in sync.</p>
+</li>
+<li>
+<p><strong>Restore from a backup file…:</strong> bring back data you backed up earlier.</p>
+</li>
+</ul>
+<p><strong>On Windows, Secluse remembers its window:</strong> it opens at the size and position it had when
+you last closed it, maximized if it was. If that screen is no longer connected, it opens at the
+standard size instead.</p>
+<h2 id="your-first-table">Your first table</h2>
+<ol>
+<li><strong>Plan it.</strong> Think about which other tables your new one belongs to (for example, a
+<em>Tasks</em> table whose tasks each belong to a project in a <em>Projects</em> table), and create those
+first (see <a href="Tables_and_Records.html#relating-tables-parents-and-children">Relating tables</a>).</li>
+<li><strong>Create it:</strong> <strong>Settings → Tables and fields → New table</strong>. Give it a name, add fields,
+and choose a field type for each: text, date, number, dropdown, a parent record and so
+on (see <a href="Field_Types.html">Field Types</a>). Or choose <strong>Start from a template</strong> for a
+ready-made table such as Contacts, Books or Expenses (see <a href="Templates.html">Templates</a>).
+Fields can be added, renamed and reordered later.</li>
+<li><strong>Add records.</strong> Pick the table in the sidebar (Windows) or the drawer (Android), then
+<strong>Add Record</strong> (<code>+</code>). Records can be edited in the form or directly in the grid. Then try
+the other views, such as List, Kanban and Calendar (see <a href="Views.html">Views</a>).</li>
+</ol>
+<h2 id="adding-more-devices-optional">Adding more devices (optional)</h2>
+<ol>
+<li>On one Windows PC that is usually on, install <strong>Secluse Hub</strong>. On the installer's options
+page, tick <strong>Start with Windows</strong> and <strong>Allow through Windows Firewall</strong>.</li>
+<li>In the Hub window, choose <strong>Pair a device</strong>. It shows a code, an address and a QR code.</li>
+<li>On your first device: <strong>Settings → Hub and sync → Pair with a hub…</strong>, and enter them (or
+scan the QR code on Android). Its data becomes the hub's starting data.</li>
+<li>On each other device, do the same, and choose <strong>Use the hub's data</strong> to get a copy of
+everything.</li>
+</ol>
+<p>Details are in <a href="Hub_and_Sync.html#pairing-a-device">Hub and Sync</a>.</p>
+<h2 id="protecting-your-data">Protecting your data</h2>
+<ul>
+<li><strong>When you are using a hub,</strong> backups happen on the Hub: its daily backups hold every device's changes.
+Keep them on another disk or in a synced folder. Your devices' own backup buttons are
+switched off.</li>
+<li><strong>With no hub,</strong> in the app turn on <strong>Settings → Backup and restore → Automatic backups</strong>. Backups are
+then the only copy of your data other than the device itself.</li>
+</ul>
+<p>See <a href="Backup_and_Restore.html">Backup and Restore</a>.</p>
+<p><strong>If something seems wrong,</strong> open <strong>Settings → General → Health</strong> (see
+<a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a>).</p>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Getting_Started.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

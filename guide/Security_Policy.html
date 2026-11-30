@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secluse Security Policy · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Secluse Security Policy.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Security_Policy.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Secluse Security Policy · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Secluse Security Policy.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="secluse-security-policy">Secluse Security Policy</h1>
+<p>Last Reviewed: 2026-11-29</p>
+<p>Secluse is built to keep your data on your own devices. If you find a way that it could be
+read, changed or stolen by someone who shouldn't have it, please report it <strong>privately</strong>.</p>
+<h2 id="what-secluse-does-and-doesnt-protect">What Secluse does and doesn't protect</h2>
+<p><strong>Secluse is not a vault.</strong> It has no password or PIN of its own, and it doesn't encrypt your
+data on the device or in backups. Anyone who can use your device, sign in to your Windows
+account, or open one of your backup files can read what's in Secluse. Your Secluse data is
+only as safe as the device it's on.</p>
+<ul>
+<li><strong>Don't use Secluse as a password manager,</strong> and don't store highly sensitive information
+in it: bank or card numbers, Social Security or other government ID numbers, passwords or
+PINs. Use a dedicated password manager for those.</li>
+<li><strong>Protecting your devices is up to you:</strong> a screen lock or Windows sign-in, drive
+encryption (BitLocker on Windows; Android encrypts storage when a screen lock is set), and
+care over where your backups are kept.</li>
+<li><strong>What Secluse does protect:</strong> data travelling between your devices and the hub is
+encrypted, and the hub only accepts devices you've paired with it.</li>
+</ul>
+<p><em>So &quot;someone with my unlocked device, my Windows account or a backup file can read my Secluse</em>
+<em>data&quot; isn't a security flaw in Secluse, and isn't something to report.</em></p>
+<h2 id="how-to-report">How to report</h2>
+<p>Use GitHub's private reporting form: <strong><a href="https://github.com/Mike134/secluse/security/advisories/new">Report a vulnerability</a></strong>.
+It is also under this repository's <strong>Security</strong> tab. Only the maintainer can see what you
+send.</p>
+<p><strong>No GitHub account?</strong> Email <strong>security@secluse.app</strong>. Please follow the same rule: don't share
+the details anywhere else until a fix is out.</p>
+<p><strong>Please don't</strong> open a public issue, post in discussions, or share details elsewhere until a
+fix has been released.</p>
+<p>Helpful to include:</p>
+<ul>
+<li>the Secluse version (Settings → About and updates), and whether it's Windows, Android or
+the Secluse Hub;</li>
+<li>what an attacker could do, and what they would need (for example, access to your home
+network, or to a paired device);</li>
+<li>steps to reproduce it, if you have them.</li>
+</ul>
+<h2 id="what-happens-next">What happens next</h2>
+<ol>
+<li>You'll get an acknowledgement, and the report is looked into as a priority.</li>
+<li>If it's confirmed, a fix is released as soon as practical. The release notes describe the problem once updating is possible.</li>
+<li>You'll be credited in the release notes if you'd like to be.</li>
+<li>There is no bug bounty, other than a thank you.</li>
+</ol>
+<h2 id="supported-versions">Supported versions</h2>
+<p>Only the <strong>latest release</strong> receives fixes. Settings → About and updates → <strong>Check for
+updates</strong> tells you if you're behind.</p>
+<h2 id="whats-in-scope">What's in scope</h2>
+<ul>
+<li><strong>The Secluse app</strong> (Windows and Android) and <strong>Secluse Hub</strong>.</li>
+<li><strong>Pairing, and the encrypted connection between devices and the hub.</strong></li>
+<li><strong>Backups, restores and the data files Secluse keeps.</strong></li>
+</ul>
+<h2 id="out-of-scope">Out of scope</h2>
+<ul>
+<li>Problems that arise from someone else who has access to your device or device account;</li>
+<li>The security of your own network, devices, or the folders you choose for backups;</li>
+<li>Reading Secluse's data from a device, account or backup file someone already has access to
+(Secluse doesn't encrypt stored data; see above).</li>
+</ul>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Security_Policy.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

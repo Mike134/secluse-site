@@ -1,0 +1,6 @@
+Contact: mailto:security@secluse.app
+Contact: https://github.com/Mike134/secluse/security/advisories/new
+Policy: https://github.com/Mike134/secluse/blob/main/SECURITY.md
+Preferred-Languages: en
+Canonical: https://secluse.app/.well-known/security.txt
+Expires: 2027-11-30T00:00:00Z

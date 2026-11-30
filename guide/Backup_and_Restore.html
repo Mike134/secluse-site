@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup and Restore · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Backup and Restore.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Backup_and_Restore.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Backup and Restore · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Backup and Restore.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html" aria-current="page">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="backup-and-restore">Backup and Restore</h1>
+<p>Last Reviewed: 2026-10-04</p>
+<h2 id="who-backs-up">Who backs up</h2>
+<ul>
+<li><strong>With a hub, the Hub does the backups.</strong> The hub holds every device's changes; a device's own backup
+would only hold what that device knew. On a device paired with a hub, the backup and restore
+controls are switched off, with the note <em>&quot;This device syncs with a hub; backups and
+restores happen on the Hub&quot;</em>, and <strong>Take the hub's data…</strong> is offered instead.</li>
+<li><strong>A device on its own</strong> (no hub) makes its own backups and restores with the controls below.
+Every backup is a complete copy of the data, not just the changes, so restoring only ever needs one file. <em>There are no incremental backups.</em> To save part of your data, use <a href="Import_and_Export.html#export-to-csv">Export to CSV</a>: it saves one table, as the grid shows it, and isn't a backup (bring it back with Import from CSV).</li>
+</ul>
+<h2 id="backups-on-the-hub">Backups on the Hub</h2>
+<p>In the Hub's <strong>Hub backups</strong> card:</p>
+<ul>
+<li>The Hub makes a full backup <strong>once a day</strong>, into a folder (by default
+<code>Documents\Secluse Hub Backups</code>; <strong>Change folder</strong> to pick another), and keeps the last 5
+(<strong>Keep the last</strong>). <strong>Back up now</strong> makes one straight away.</li>
+<li>Files are named <code>secluse_hub_backup_YYYY-MM-DD_HHMMSS.db</code>. Other files in the folder are
+never touched.</li>
+<li><strong>Keep them on another disk or in a synced folder,</strong> so they survive if the Hub PC's disk
+fails. An encrypted, synced folder such as a Cryptomator vault works too: see
+<a href="Advanced_Topics.html">Advanced Topics</a>.</li>
+<li><strong>Check a backup file…</strong> tests a backup without changing anything.</li>
+</ul>
+<h2 id="backups-on-a-device-on-its-own">Backups on a device on its own</h2>
+<p>In <strong>Settings → Backup and restore</strong>:</p>
+<ul>
+<li><strong>Automatic backups:</strong> once a day while Secluse is open (or the next time it opens, if it was
+closed that day), into a folder you choose on that device. Files are named
+<code>secluse_db_backup_YYYY-MM-DD_HHMMSS.db</code>. The last 5 are kept (<strong>Keep the last</strong>: 3, 5, 7, 10,
+14 or 30), and older ones are deleted; only files with that name are ever deleted.
+<strong>Back up now</strong> makes one straight away.</li>
+<li>The card shows the folder, the last backup, how many are kept, the oldest, and any error
+from the last attempt (for example, the folder is missing).</li>
+<li><strong>Until a folder is chosen,</strong> a red card says the device's data is unprotected, and a
+reminder appears when Secluse opens. If another device already covers this data, turn on
+<strong>This device doesn't take backups</strong> to stop the warning.</li>
+<li><strong>Manual backup:</strong> a one-off backup into a folder you pick, named
+<code>secluse_db_backup_YYYY-MM-DD.db</code>. Automatic clean-up never deletes these.</li>
+<li><strong>On Android,</strong> backups can only go into <strong>Documents</strong>, <strong>Download</strong>, or a folder inside
+them. If you pick another place, Secluse says so and offers <strong>Use Documents/Secluse
+Backups</strong>.</li>
+</ul>
+<h2 id="checking-a-backup">Checking a backup</h2>
+<p><strong>Check a backup file…</strong> (on a device on its own, and on the Hub) opens a backup read-only and
+tells you whether it's a complete, undamaged backup that this version of Secluse can restore.
+Nothing is changed, so it's the way to test a backup.</p>
+<h2 id="restoring">Restoring</h2>
+<h3 id="a-device-on-its-own">A device on its own</h3>
+<p><strong>Settings → Backup and restore → Restore from a backup file…</strong> replaces everything on the
+device with the backup. Afterward the device is back at the backup's moment: anything added or
+changed since is gone from it.</p>
+<ol>
+<li><strong>Choose the file.</strong> Secluse checks it first: it must be an undamaged Secluse backup, and
+it can't be the live database itself.</li>
+<li><strong>Confirm.</strong> The restore happens the next time Secluse starts: press <strong>Close Secluse</strong> (or
+close it yourself) and open it again. Until then, <strong>Cancel the pending restore</strong> undoes the
+choice.</li>
+<li><strong>Search catches up by itself</strong> after a restore, which may take a moment.</li>
+</ol>
+<p><strong>A safety copy is always kept:</strong> the data from before the restore is saved as
+<code>secluse.db.pre-restore</code> next to the database (one copy; the next restore replaces it).
+<strong>Undo last restore…</strong> puts it back exactly as it was, and the data at that moment becomes the
+new safety copy, so an undo can itself be undone.</p>
+<h3 id="with-a-hub-roll-back-on-the-hub">With a hub: roll back on the Hub</h3>
+<p>In the Hub's <strong>Restore</strong> card:</p>
+<ul>
+<li><strong>Roll everything back to a backup file…</strong> puts the hub back to a backup (a hub backup or a
+device backup). This takes your whole setup back to that moment, and gives the hub a new
+<strong>Restore ID</strong>. Each device then shows <strong>Restore required</strong>, syncs nothing and changes
+nothing until you choose <strong>Use the hub's data on this device…</strong>. That saves a safety copy of
+the device's own data first, then takes the hub's.</li>
+<li><strong>Repair the hub only…</strong> is for when only the hub's data was damaged or lost. It takes a hub
+backup made since the hub's last rollback, keeps its Restore ID, and the devices need nothing
+done: they send the hub anything newer as they reconnect.</li>
+<li><strong>Undo last restore…</strong> (once a safety copy exists) puts the hub back exactly as it was,
+Restore ID included. Devices that had already taken the rolled-back data then show <em>Restore
+required</em> until they're undone too.</li>
+</ul>
+<p>Each of these stops the hub, replaces its data and starts it again by itself, and keeps a
+safety copy of what it replaced.</p>
+<p><strong>Why a device can't just restore on its own:</strong> restoring one device from a file would leave
+it out of step with the hub. So a paired device can't restore from a file; if its data looks
+wrong, <strong>Take the hub's data…</strong> replaces it with the hub's.</p>
+<p><strong>The device's safety copy</strong> is named <code>&lt;DEVICE&gt;_rollback_backup_&lt;date&gt;.db</code>, and goes into the
+device's backup folder if it has one, otherwise into <code>Safety copies</code> in Secluse's data folder.
+The last 3 are kept.</p>
+<h2 id="where-secluse-keeps-its-data">Where Secluse keeps its data</h2>
+<ul>
+<li><strong>Windows:</strong> <code>%LOCALAPPDATA%\Secluse</code> (for example <code>C:\Users\&lt;you&gt;\AppData\Local\Secluse</code>):
+the database <code>secluse.db</code>, the search index, cached pictures in <code>files</code>, the hub pairing, and
+the logs <code>secluse.log</code> and <code>secluse_background.log</code>. Each Windows user has their own. It's a
+local folder: OneDrive doesn't sync it, and Windows doesn't copy it between PCs.</li>
+<li><strong>Secluse Hub:</strong> <code>%LOCALAPPDATA%\Secluse Hub</code>: the hub's database <code>hub.db</code>, its certificate,
+the paired devices, its settings and its log.</li>
+<li><strong>Android:</strong> Secluse's private app storage. No other app can see it, and Secluse needs no
+storage permission. Uninstalling the app deletes it, so make a backup first.</li>
+</ul>
+<p><strong>Don't open, edit, copy or delete the files in these folders, even while Secluse and the Hub
+are closed.</strong> They're a synced database: every record carries hidden version stamps that
+syncing depends on, so a change made outside Secluse can't reach your other devices, may be
+silently overwritten, and can stop syncing altogether. To look at your data with another tool,
+use a copy of a <strong>backup file</strong> instead (see <a href="Advanced_Topics.html">Advanced Topics</a>). To move data
+between devices, use the Hub or <strong>Backup and restore</strong>.</p>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Backup_and_Restore.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

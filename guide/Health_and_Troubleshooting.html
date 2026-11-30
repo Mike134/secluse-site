@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health and Troubleshooting · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Health and Troubleshooting.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Health_and_Troubleshooting.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Health and Troubleshooting · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Health and Troubleshooting.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html" aria-current="page">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="health-and-troubleshooting">Health and Troubleshooting</h1>
+<p>Last Reviewed: 2026-10-04</p>
+<h2 id="the-health-screen">The Health screen</h2>
+<p><strong>Settings → General → Health</strong> shows how this device is doing, in plain words, with a fix
+beside anything that's wrong:</p>
+<ul>
+<li><strong>Sync:</strong> working on its own, connected to the hub, or not reachable right now (with when it
+last connected). <strong>Check the hub</strong> asks the hub directly. If the hub no longer accepts this
+device, <strong>Pair again…</strong>.</li>
+<li><strong>Tables and fields:</strong> <em>Up to date</em>, or a change that couldn't be applied here, with the
+error. <strong>Retry</strong> runs it again; <strong>Repair from the hub…</strong> replaces this device's data with the
+hub's. Nothing retries by itself, so a problem stays visible until it's dealt with. It also
+warns when two tables have the same name (possible when two devices create it while apart):
+rename one in <strong>Manage tables</strong>.</li>
+<li><strong>Database:</strong> a check that the data file is undamaged. If it finds damage: <strong>Repair from the
+hub…</strong> (with a hub) or <strong>Restore from a backup file…</strong> (on its own).</li>
+<li><strong>Backups:</strong> whether they're set up, the last backup and any failure. On a device paired with
+a hub, it says backups happen on the Hub.</li>
+<li><strong>Storage:</strong> the size of the database, the search index and the pictures, and where the data
+folder is.</li>
+</ul>
+<p>Secluse also checks the database, and looks for a stuck change to tables or fields, every time
+it opens. When all is well it says nothing; otherwise a message appears with <strong>Details</strong>, which
+opens Health.</p>
+<h2 id="getting-help">Getting help</h2>
+<p>When something fails (a save, a backup, a script), Secluse shows the error in a message that
+stays until you close it. Select its text, or click <strong>Copy</strong> to put the whole error on the
+clipboard, so you can include it when asking for help.</p>
+<p><strong>Save a diagnostics file…</strong> (at the bottom of Health) writes a plain-text file you can read
+before sharing it. It holds the Health findings, the app version, how many tables and records
+there are, and recent log lines, but no records. Your Windows user name is removed from paths.
+It does list your table and device names, and your hub's home-network address. Secluse never
+sends anything anywhere by itself.</p>
+<p>For where to ask, see <a href="Support.html">Support</a>.</p>
+<h2 id="versions-and-updates">Versions and updates</h2>
+<p>Health shows this app's version, its data format and its sync version. Devices and the hub
+check each other's versions when they connect:</p>
+<ul>
+<li><strong>If they're too far apart,</strong> sync stops and Secluse says which to update: <strong>Update Secluse
+on this device</strong> or <strong>Update the Secluse Hub</strong>. Everything keeps working meanwhile, and sync
+resumes by itself once they match. Pairing checks too, and refuses a hub it couldn't sync
+with.</li>
+<li><strong>If this device's data was last used by a newer version</strong> (for example after restoring a
+backup made on an updated PC), this version won't open it, so it can't damage it. It asks you
+to install the newer version, and offers <strong>Undo last restore</strong> if a restore caused it. Such a
+backup is refused up front when you choose it for a restore.</li>
+<li><strong>An older backup or database</strong> is upgraded automatically when it's opened.</li>
+</ul>
+<h2 id="repairs-secluse-makes-by-itself">Repairs Secluse makes by itself</h2>
+<p>If another device sends records for a table or field this device doesn't have yet, Secluse
+first fetches that change from the hub, then accepts the records. Anything that still can't be
+placed is set aside and arrives again at the next reconnect. The hub does the same for records
+arriving from devices.</p>
+<h2 id="common-questions">Common questions</h2>
+<ul>
+<li><strong>A device isn't syncing.</strong> Open Health on that device: <strong>Sync</strong> says whether it can reach
+the hub. Check the Hub PC is on and the Hub is running, that the device is on your home
+network (not off Wi-Fi or on a VPN), and, on the Hub, the <strong>Windows setup</strong> card's firewall
+line.</li>
+<li><strong>&quot;Restore required&quot;.</strong> The hub was rolled back to a backup, or this device was restored on
+its own. See <a href="Backup_and_Restore.html#restoring">Backup and Restore</a>.</li>
+<li><strong>A picture doesn't show on another device.</strong> It's downloaded from the hub the first time
+it's shown; open it again while connected. See <a href="Hub_and_Sync.html#images">Hub and Sync</a>.</li>
+<li><strong>A Regex filter shows nothing.</strong> The pattern may be mistyped. See
+<a href="Filters.html#using-regex-in-filters">Using Regex in filters</a>.</li>
+<li><strong>Scheduled scripts don't run in the background.</strong> See
+<a href="Scripts_and_Events.html#running-in-the-background">Scripts and Events</a>.</li>
+</ul>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Health_and_Troubleshooting.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

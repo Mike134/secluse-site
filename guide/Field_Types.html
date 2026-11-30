@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Types · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Field Types.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Field_Types.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Field Types · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Field Types.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html" aria-current="page">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="field-types">Field Types</h1>
+<p>Last Reviewed: 2026-10-03</p>
+<p>A field's <strong>type</strong> is chosen when you add it (<strong>Settings → Tables and fields → Manage fields →
+Add a field</strong>, or during <strong>New table</strong> creation) and can be changed later in <strong>Manage fields</strong>. The field
+type decides what the field holds and how a value is entered; changing it later never loses
+the data.</p>
+<h2 id="the-field-types">The field types</h2>
+<table>
+<thead>
+<tr>
+<th>Field type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text</td>
+<td>Plain text. As you type, it suggests values already used in the same column; type <strong>.</strong> alone or tap <strong>▾</strong> to list them all (turn <em>Autocomplete suggestions</em> off per field).</td>
+</tr>
+<tr>
+<td>Whole number</td>
+<td>A number without decimals.</td>
+</tr>
+<tr>
+<td>Decimal number</td>
+<td>A number with decimals, with an optional number of decimal places.</td>
+</tr>
+<tr>
+<td>True/False</td>
+<td>A checkbox in the grid and the form. Wherever you type its value (a default, a filter) it's <strong>true</strong> or <strong>false</strong>, or <strong>1</strong> or <strong>0</strong>; an unticked box is false. Scripts get a real <code>true</code> or <code>false</code>.</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>A date, with a calendar picker and a <strong>Today</strong> button on the form.</td>
+</tr>
+<tr>
+<td>Date &amp; time</td>
+<td>A date and time, with pickers and a <strong>Now</strong> button on the form.</td>
+</tr>
+<tr>
+<td>Time (24-hour)</td>
+<td><code>HH:MM</code>, with a 24-hour clock picker. <code>9:5</code> becomes <code>09:05</code>, and <code>0630</code> or <code>630</code> becomes <code>06:30</code>.</td>
+</tr>
+<tr>
+<td>Choose one (dropdown lookup)</td>
+<td>Picks one record from another table. You choose the table, the field to show, and what happens when that record is deleted (see below).</td>
+</tr>
+<tr>
+<td>Fixed list of options</td>
+<td>A dropdown with a short list you type in yourself, such as Low / Medium / High.</td>
+</tr>
+<tr>
+<td>Belongs to (parent record)</td>
+<td>Goes in a <strong>child</strong> table and picks its one parent record in another table: each Task belongs to one Project. The main way to relate tables; see <a href="Tables_and_Records.html#relating-tables-parents-and-children">Relating tables</a>. A link icon and picker in the grid, a dropdown in the form.</td>
+</tr>
+<tr>
+<td>Show a value from a linked record</td>
+<td>Read-only: shows a field from the record a <em>Belongs to</em>, <em>Link to several records</em> or linked dropdown (<em>Choose one</em>) field points to, for example the Project's due date on each Task, or the Per Year of the chosen Period.</td>
+</tr>
+<tr>
+<td>Calculate from child records</td>
+<td>Read-only, on the <strong>parent</strong>: the sum, average, minimum, maximum or count of a field across its children, for example a Project's total hours.</td>
+</tr>
+<tr>
+<td>Link to several records (advanced)</td>
+<td>Links a record to several records in another table, each of which can be linked from other records too (many-to-many). A link icon and picker in the grid, a checkbox list in the form.</td>
+</tr>
+<tr>
+<td>Calculate from linked records (advanced)</td>
+<td>Read-only: the sum, average, minimum, maximum or count of a field across the records a <em>Link to several records</em> field points to.</td>
+</tr>
+<tr>
+<td>Currency</td>
+<td>A number shown with a currency symbol and decimal places you choose.</td>
+</tr>
+<tr>
+<td>Percentage</td>
+<td>Typed and shown as a percentage (15), kept as a fraction (0.15) so calculations work.</td>
+</tr>
+<tr>
+<td>Rating</td>
+<td>Stars you tap, with a maximum you choose.</td>
+</tr>
+<tr>
+<td>Link (URL)</td>
+<td>A web address you can click.</td>
+</tr>
+<tr>
+<td>Link to a file</td>
+<td><strong>Browse</strong> and <strong>Open</strong> buttons on the form. <strong>Open</strong> opens the file with its usual app, or a link such as <code>obsidian://…</code> in the app it belongs to.</td>
+</tr>
+<tr>
+<td>Image</td>
+<td>A picture: camera or gallery on Android, drag-and-drop or browse on Windows, with a preview. See <a href="Hub_and_Sync.html#images">Hub and Sync</a> for how pictures reach other devices.</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>A color, with a swatch and a picker.</td>
+</tr>
+<tr>
+<td>Barcode / QR code</td>
+<td>Text, with a camera <strong>Scan</strong> button on the Android form.</td>
+</tr>
+<tr>
+<td>Calculated (formula)</td>
+<td>Read-only: calculated from other fields. See <a href="#formulas">Formulas</a>.</td>
+</tr>
+<tr>
+<td>Button (runs a script)</td>
+<td>A button in the form and the grid that runs a script. See <a href="Scripts_and_Events.html">Scripts and Events</a>.</td>
+</tr>
+<tr>
+<td>Timer (Start/Stop)</td>
+<td>A running total of time spent. See <a href="Reminders_and_Timers.html#timer-field">Reminders and Timers</a>.</td>
+</tr>
+<tr>
+<td>Geo Location</td>
+<td>Not a field type itself: it adds four decimal fields at once, Latitude, Longitude, Altitude and Accuracy. See <a href="#location-capture">Location capture</a>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When the linked record is deleted</strong> (dropdown lookups and links; for <em>Belongs to</em>, <strong>when a
+parent is deleted</strong>): <strong>Block</strong> stops the deletion while something still points to it;
+<strong>Cascade</strong> deletes the records pointing to it too; <strong>Ignore</strong> keeps them, with the link cleared.
+See <a href="Tables_and_Records.html#when-a-parent-is-deleted">When a parent is deleted</a>.</p>
+<h2 id="field-options">Field options</h2>
+<ul>
+<li><strong>Required:</strong> the record can't be saved without a value. The form stays open until you
+fill it in or press <strong>Cancel</strong> (see <a href="Forms.html#required-fields-and-values-that-arent-valid">Forms</a>).</li>
+<li><strong>Default value:</strong> filled in for new records. Every field type that isn't read-only can have
+one. <strong>Date</strong>, <strong>Date &amp; time</strong> and <strong>Time</strong> fields can also default to a word, worked out for
+each new record: <code>Today</code>, <code>Tomorrow</code>, <code>Yesterday</code>, <code>Today + 7</code> or <code>Today - 3</code> for a date;
+<code>Now</code>, <code>Now + 2 hours</code>, <code>Now + 30 minutes</code> or <code>Tomorrow 09:00</code> for a date and time; <code>Now</code> for a
+time. Existing records stay empty when such a field is added.</li>
+<li><strong>Carry value forward when copying</strong> (on by default): whether the value is copied by
+<strong>Copy Record</strong>, and by scripts that copy a record with <code>record.fields()</code> (such as the
+<em>Next occurrence</em> button in <a href="Reminders_and_Timers.html">Reminders and Timers</a>). Turn it off for
+values that should start fresh each time: a status, a &quot;done&quot; checkbox, a timer's total. It
+only affects copies made afterward.</li>
+<li><strong>Save as soon as this changes</strong> (dropdowns, True/False, Date and Date &amp; time, off by default):
+a new value in the form saves the record straight away, so the field's <strong>Field changed</strong> scripts run
+without leaving the form, and the form then shows what they changed, including a Timer they
+started or stopped. If a required field is still empty, nothing is saved until you
+fill it in. With the <code>closeForm()</code> script command, this turns a routine into one
+pick. For example, on an Agenda table: turn it on for Status, and bind a <strong>Field changed</strong>
+script to Status that creates the next occurrence when Status becomes <em>closed</em> and then
+calls <code>closeForm()</code>. A date saves when you pick it, use Today or Now, clear it with <strong>×</strong>, or
+finish typing it (press Enter or move to another field), never on each keystroke. For
+example, turn it on for a Subscription Tracker's Last Date, and its Next Date fills in as soon
+as you enter a Last Date.</li>
+<li><strong>Offer only</strong> (dropdowns, <em>Belongs to</em> and <em>Link to several records</em>): <strong>All records</strong>, or
+one of the linked table's Filter Sets, so the field offers only the records it lets through,
+for example only the <em>Active</em> Event Types. Records that already have a value keep it. See
+<a href="Tables_and_Records.html#offering-only-some-choices">Offering only some choices</a>.</li>
+</ul>
+<h2 id="formulas">Formulas</h2>
+<p>A <strong>Calculated (formula)</strong> field works out its value from other fields.</p>
+<ul>
+<li><strong>Arithmetic:</strong> <code>+ - * /</code> and parentheses.</li>
+<li><strong>Joining text:</strong> <code>||</code>, for example <code>{First Name} || ' ' || {Last Name}</code>.</li>
+<li><strong>Comparisons:</strong> <code>= != &lt; &lt;= &gt; &gt;=</code></li>
+<li><strong>Functions:</strong> <code>ROUND</code>, <code>IF</code>, <code>ABS</code>, <code>COALESCE</code>, <code>MIN</code>, <code>MAX</code>, <code>WEEKDAY</code>, <code>ELAPSED</code>.</li>
+<li><strong>Refer to a field</strong> by its name in braces, as it appears on the form: <code>{Quantity}</code>. Capitals
+don't matter. Or tap the field under <strong>Insert a field</strong>. Example:
+<code>IF({Quantity} = 0, 0, ROUND({Total} / {Quantity}, 2))</code>. Renaming a field later doesn't
+break the formula: it shows the new name the next time you open it. A name the table doesn't
+have is pointed out as you type.</li>
+<li><strong>Result type:</strong> Number or Text. A number result has a decimal-places setting.</li>
+</ul>
+<p><code>WEEKDAY({Start})</code> gives the day of the week of a date: <code>Mon</code> by default, or the full name with
+<code>WEEKDAY({Start}, 'dddd')</code> (<code>Monday</code>).</p>
+<p><code>ELAPSED({Start}, {End}, 'minutes')</code> gives the time from one date or date-and-time to another:
+<code>'seconds'</code>, <code>'minutes'</code> (the default), <code>'hours'</code> or <code>'days'</code>. It's blank if either date is
+missing, and negative if the end is before the start.</p>
+<p><strong>A simple task timer:</strong> add <em>Start</em> and <em>End</em> date-and-time fields and an <code>ELAPSED</code> formula
+field, then use each field's <strong>Now</strong> button to stamp the times. (For time added up over
+several sessions, use a <a href="Reminders_and_Timers.html#timer-field">Timer field</a> instead.)</p>
+<p>A formula or function that can't be worked out, for example because a field is empty, simply
+shows nothing.</p>
+<h2 id="location-capture">Location capture</h2>
+<p>A table with <strong>Latitude</strong>, <strong>Longitude</strong>, <strong>Altitude</strong> and <strong>Accuracy</strong> fields (added together
+with <strong>Geo Location</strong>) shows a <strong>Capture current location</strong> button on its form, right after
+them. Which fields they are is set in <strong>Manage tables → Location fields</strong>, so you can rename
+them, or use decimal fields you already have.</p>
+<ul>
+<li><strong>On Android,</strong> it fills all four from the phone's GPS.</li>
+<li><strong>On Windows,</strong> it fills them from the <strong>Windows location service</strong>, which works out where
+the PC is from the Wi-Fi networks it can see (or, without Wi-Fi, from its internet
+connection), so no GPS is needed. It's less exact than a phone: <strong>Accuracy</strong> (in meters)
+shows how close it is, often a street or a building with Wi-Fi, a town without. Altitude is usually
+left empty, since Windows doesn't measure it this way. Location must be allowed in <strong>Windows
+Settings → Privacy &amp; security → Location</strong>, including <strong>Let desktop apps access your
+location</strong>. If it isn't, Windows usually offers to turn it on when you press the button;
+otherwise Secluse says where to turn it on.</li>
+</ul>
+<p>If the table also has a text field named exactly <strong>Map Location</strong>, the button fills it with
+the street address, <strong>on Android only</strong>. That uses Android's location service, which may
+involve Google's servers; without a Map Location field, nothing leaves the phone. On Windows,
+Map Location is left as it is: type the address yourself if you want one.</p>
+<p><strong>To capture the location automatically,</strong> turn on <strong>Capture the location when a new record
+opens</strong> in <strong>Manage tables → Location fields</strong>. A new record, or a copy made with <strong>Copy Record</strong>,
+then fills the location as soon as its form opens, without pressing the button. If the location
+can't be read, you get the same message as from the button, and the record saves as usual. The
+location alone doesn't count as a change: leaving an otherwise untouched new record still saves
+nothing. Turn off <strong>Carry value forward when copying</strong> on the location fields, so a copy whose
+capture fails is left empty rather than showing the previous record's place.</p>
+<p><strong>Which fields are which:</strong> fields added with <strong>Geo Location</strong> are set up already. For other
+fields, choose them in <strong>Manage tables → Location fields</strong> (Latitude, Longitude, Altitude,
+Accuracy and, optionally, Map Location). Until you do, fields with exactly these names are used.</p>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Field_Types.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

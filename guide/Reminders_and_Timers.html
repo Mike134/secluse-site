@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reminders and Timers · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Reminders and Timers.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Reminders_and_Timers.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Reminders and Timers · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Reminders and Timers.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html" aria-current="page">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="reminders-and-timers">Reminders and Timers</h1>
+<p>Last Reviewed: 2026-10-04</p>
+<h2 id="recurring-reminders">Recurring reminders</h2>
+<p>A table gets recurring reminders when it has a Start, a Timeframe and a Notify field. Choose
+which fields they are in <strong>Manage tables → Recurring reminders</strong> (once chosen, renaming them
+doesn't matter); a table that hasn't had them chosen uses the fields with exactly these names:</p>
+<ul>
+<li>
+<p><strong>Start</strong> (Date &amp; time, or Date): when the first occurrence is. A Start with only a date,
+such as a renewal date, reminds at 9:00 on the day unless the record has a Remind Time.</p>
+</li>
+<li>
+<p><strong>Timeframe</strong> (a dropdown or fixed list): <code>Hourly</code>, <code>Daily</code>, <code>Weekly</code>, <code>Monthly</code>,
+<code>Quarterly</code> (every 3 months), <code>Biannual</code> (every 6 months), <code>Yearly</code> or <code>Once</code> (capitals
+don't matter).</p>
+</li>
+<li>
+<p><strong>Notify</strong> (True/False): a record only reminds you when this is on.</p>
+</li>
+<li>
+<p><strong>When</strong> (Text, optional): the pattern within the timeframe. The form shows a picker for it:</p>
+<ul>
+<li><strong>Repeat every</strong> (1 to 30), for <em>every 2 days</em>, <em>every 2 weeks</em>, <em>every 3 months</em> and so on;</li>
+<li><strong>Weekly</strong> also needs a weekday;</li>
+<li><strong>Monthly</strong> also needs a day of the month, the last day of the month, or a position like
+<em>2nd Tuesday</em>;</li>
+<li><strong>Skip missed occurrences</strong> (on unless you turn it off), for every timeframe but Once: see
+<a href="#creating-the-next-occurrence-as-its-own-record">Creating the next occurrence</a>.</li>
+</ul>
+<p>Hourly, Quarterly and Biannual have no pattern, only <em>Skip missed occurrences</em>. Once uses no
+When at all. <strong>For every other Friday:</strong>
+Timeframe <em>Weekly</em>, Repeat every <em>2 weeks</em>, weekday <em>Friday</em>. Without a When field, each
+occurrence falls on Start's own weekday or day of the month.</p>
+</li>
+</ul>
+<p>Three optional fields set when the reminder comes:</p>
+<ul>
+<li><strong>Remind</strong> (Whole number): how long before the occurrence. Empty or 0 means at the
+occurrence itself.</li>
+<li><strong>Remind Unit:</strong> Minute(s), Hour(s), Day(s), Month(s) or Year(s). Months and years are
+real calendar months and years: <em>1 Month before March 15</em> is February 15, and <em>1 Year
+before</em> a birthday lands correctly every year, leap years included. Without this field,
+<em>Remind</em> is in minutes.</li>
+<li><strong>Remind Time</strong> (Time): the time of day the reminder comes, when Remind is in days, months
+or years, or empty. <em>Remind 1 Day(s)</em> and <em>Remind Time 08:00</em> on a 14:00 appointment reminds
+at 08:00 the day before. Minutes and hours already give an exact time, so Remind Time isn't
+used with them. Empty means the occurrence's own time (9:00 for a Start with only a date).</li>
+</ul>
+<p>The notification names the record by its first field, for example <em>Appointments: Dentist</em>. If
+a device was off for several occurrences, it shows the current one instead of all the missed
+ones. Click or tap the notification to open the record.</p>
+<ul>
+<li><strong>On Windows</strong> a reminder stays on screen until you close it, snooze it or click it.</li>
+<li><strong>On Android</strong> reminders pop up on screen, and have their own <strong>Reminders</strong> notification
+setting, separate from script notifications.
+<ul>
+<li>Secluse asks for permission to show notifications the first time a reminder is due. If you
+said no, turn them on in Android's <strong>Settings → Apps → Secluse → Notifications</strong>: without
+it, reminders never show.</li>
+<li>A reminder added or changed on another device reaches the phone within seconds, with
+Secluse closed too, as long as the phone stays connected to the hub (see
+<a href="Hub_and_Sync.html#staying-connected-with-secluse-closed">Hub and Sync</a>). The same goes for a
+PC.</li>
+</ul>
+</li>
+</ul>
+<p>Each occurrence reminds once on each device. If you change Remind, Remind Unit or Remind Time
+after it has reminded you, it reminds you again at the new time, as long as that is later than
+when it reminded you: change <em>Remind 10 Day(s)</em> to <em>5 Day(s)</em> and it comes back 5 days before.</p>
+<h3 id="snoozing-a-reminder">Snoozing a reminder</h3>
+<p>To be reminded again later, snooze it:</p>
+<ul>
+<li><strong>From the notification:</strong> choose <strong>Snooze…</strong>. Secluse opens a small Snooze dialog for that
+record.</li>
+<li><strong>From the record:</strong> a table with reminders has a <strong>Snooze reminder</strong> box in the form, under
+its reminder fields.</li>
+</ul>
+<p>Either way, enter a number and choose <strong>Minutes</strong>, <strong>Hours</strong>, <strong>Days</strong>, <strong>Weeks</strong> or <strong>Months</strong>
+(Minutes unless you choose otherwise), then <strong>Snooze</strong>. The form then shows <strong>Snoozed until</strong>
+and the date and time, with <strong>Cancel snooze</strong> to undo it.</p>
+<ul>
+<li><strong>On every device:</strong> a snooze syncs, so the reminder stays quiet on all your devices and comes
+back on each of them at the snooze time.</li>
+<li><strong>Even past the date:</strong> snoozing a reminder 10 days before a renewal for 2 weeks still
+reminds you after 2 weeks, even though the renewal date has gone by.</li>
+<li><strong>The next occurrence reminds as usual:</strong> a snooze is over once it has reminded you.</li>
+</ul>
+<p>Snoozing doesn't run the record's scripts. It is kept in a hidden field the table gets the first
+time one of its records is snoozed.</p>
+<p><strong>For example, renewal reminders in a subscriptions table</strong> with a <em>Next Date</em> (Date) and a
+<em>Period</em> dropdown: add a <strong>True/False</strong> field <em>Notify</em>, a <strong>Whole number</strong> field <em>Remind</em> and a
+fixed-list <em>Remind Unit</em> (Minute(s), Hour(s), Day(s), Month(s), Year(s)) and a <strong>Time</strong> field
+<em>Remind Time</em>. In <strong>Manage tables → Recurring reminders</strong> choose <em>Next Date</em> for Start, <em>Period</em>
+for Timeframe, and Notify, Remind, Remind Unit and Remind Time. A monthly subscription renewing
+on the 4th, with Notify on, Remind <em>3 Day(s)</em> and Remind Time <em>07:30</em>, then reminds at 07:30 on
+the 1st of every month.</p>
+<p>Reminders use the same background mechanism as scheduled scripts, which needs a one-time setup
+on each device: see <a href="Scripts_and_Events.html#running-in-the-background">Scripts and Events</a>.</p>
+<h2 id="creating-the-next-occurrence-as-its-own-record">Creating the next occurrence as its own record</h2>
+<p>A reminder always works from the same record: it doesn't create a new record for each
+occurrence. If you'd like each occurrence as a separate record (to keep a history, or to change
+one occurrence without touching the others), add a <strong>Button (runs a script)</strong> field and bind
+this script to it (see <a href="Scripts_and_Events.html">Scripts and Events</a>):</p>
+<pre><code class="language-javascript">var next = record.nextOccurrence('Start', 'Timeframe', 'When', 'End');
+
+if (next === null) {
+  notify('No further occurrences for &quot;' + record.get('Description') + '&quot;.');
+} else {
+  var existing = table('Appointments').find({
+    Description: record.get('Description'),
+    Start: next.start
+  });
+
+  if (existing.length &gt; 0) {
+    notify('Already exists: &quot;' + record.get('Description') + '&quot; on ' + next.start + '.');
+  } else {
+    var copy = record.fields();
+    delete copy.id;
+    copy.Start = next.start;
+    copy.End = next.end;
+    copy.Status = 'none';
+
+    table('Appointments').create(copy);
+
+    // Only the newest record reminds you.
+    record.set('Notify', false);
+    record.save();
+
+    notify('Created next occurrence: ' + next.start);
+  }
+}
+</code></pre>
+<p>This example is for an <em>Appointments</em> table with the fields Description, Start, Timeframe,
+When, End, Status and Notify, where Status is a dropdown with a <em>none</em> choice. Change the table
+and field names to yours, as they appear on the form.</p>
+<p><strong>Why Notify is turned off on the original:</strong> every record with Notify on is a recurring
+reminder of its own. If the original kept Notify on, a <em>Daily</em> item would remind you once for
+every copy you have made, every day.</p>
+<p>Pressing the button:</p>
+<ul>
+<li>creates a new record with Start (and End, if there is one) moved to the next occurrence,
+using the same rules as the reminders;</li>
+<li>skips the occurrences you missed, if the record's When has <strong>Skip missed occurrences</strong> on
+(it is unless you turn it off). An entry for the 18th that repeats daily, completed on the
+20th, creates the 20th, not the 19th. The new record keeps the record's own time of day and
+its own rhythm: <em>every 3 days</em> from the 18th, completed on the 20th, creates the 21st. For
+Hourly it creates this hour's occurrence. Completing an entry on its day or early always
+creates the next one;</li>
+<li>sets its Status to &quot;none&quot;, so the new occurrence starts fresh;</li>
+<li>does nothing if that occurrence already exists, and says so;</li>
+<li>turns Notify off on the original record and otherwise leaves it as it is. Keeping or
+deleting old records is up to you.</li>
+</ul>
+<p>With <em>Skip missed occurrences</em> off, the new record is the next occurrence after the
+original, even if that's in the past; the When column then shows <em>keeps missed</em>. A script can
+decide for itself with an extra option, whatever the record says:
+<code>record.nextOccurrence('Start', 'Timeframe', 'When', 'End', {skipMissed: false})</code>.</p>
+<p>Fields with <strong>Carry value forward when copying</strong> turned off start empty in the new record
+(see <a href="Field_Types.html#field-options">Field Types</a>).</p>
+<p><strong>Doing it when you close an item:</strong> with <strong>Save as soon as this changes</strong> on the Status field,
+the same code can run from a <strong>Field changed</strong> script on Status, followed by <code>closeForm()</code>:
+setting Status to <em>closed</em> then saves the record, creates the next occurrence and closes the
+form in one pick.</p>
+<p><strong>Cancelling a recurring item:</strong> when you cancel one occurrence, you may or may not want the
+series to end. A script can ask with <code>confirm()</code>. This <strong>Field changed</strong> script on Status
+treats <em>cancelled</em> like <em>closed</em>, but first asks whether to stop repeating:</p>
+<pre><code class="language-javascript">var status = record.get('Status');
+
+if (status === 'closed' || status === 'cancelled') {
+  record.set('Notify', false);
+  record.save();
+
+  var next = record.nextOccurrence('Start', 'Timeframe', 'When', 'End');
+
+  if (next !== null &amp;&amp; status === 'cancelled' &amp;&amp;
+      confirm('Also cancel future occurrences of &quot;' + record.get('Description') + '&quot;?',
+              {yes: 'Cancel the series', no: 'Just this one'})) {
+    next = null; // the series ends here
+  }
+
+  if (next !== null) {
+    var existing = table('Appointments').find({
+      Description: record.get('Description'),
+      Start: next.start
+    });
+    if (existing.length === 0) {
+      var copy = record.fields();
+      delete copy.id;
+      copy.Start = next.start;
+      copy.End = next.end;
+      copy.Status = 'none';
+      copy.Notify = true;
+      table('Appointments').create(copy);
+      notify('Created next occurrence: ' + next.start);
+    }
+  }
+  closeForm();
+}
+</code></pre>
+<ul>
+<li><strong>Cancel the series:</strong> no next occurrence is created, so the cancelled one is the last.
+Occurrences you created earlier stay as they are.</li>
+<li><strong>Just this one:</strong> the next occurrence is created, as when you close the item.</li>
+<li><strong>Closing the question any other way</strong> (Back, Escape, a tap outside it) answers <strong>No</strong>.</li>
+<li><strong>A question needs a screen:</strong> a script that runs in the background (on a schedule, or when
+a form closes) gets <strong>No</strong> straight away, without asking.</li>
+<li>A script waits as long as the question is open; that time doesn't count toward its
+5-second limit. One run can ask up to 10 questions.</li>
+</ul>
+<h2 id="timer-field">Timer field</h2>
+<p>For &quot;how long did I spend on this&quot; across several sessions (10 minutes now, 20 later: 30 in
+total), add a field of the type <strong>Timer (Start/Stop)</strong>. It keeps a running total on the
+record, without a history of each session.</p>
+<ul>
+<li><strong>In the form:</strong> the total, in minutes (<em>1.1 min</em>), with <strong>Start</strong>/<strong>Stop</strong>. While it runs,
+it shows the time so far, updated every 30 seconds. On a new record, <strong>Start</strong> saves the
+record first.</li>
+<li><strong>In the grid:</strong> the total, with a play/stop button.</li>
+<li><strong>It keeps running while Secluse is closed.</strong> Stopping adds the time since it started.</li>
+<li><strong>It's stored in minutes,</strong> so formulas, column footers and linked-record calculations can
+use it like any number. For hours, add a formula field <code>ROUND({Time Spent} / 60, 2)</code>, with
+your Timer field's name (see <a href="Field_Types.html#formulas">Formulas</a>).</li>
+<li><strong>Reset:</strong> the circular arrow next to Start/Stop in the form sets the total back to 0, and
+stops the timer if it's running (it asks first). It works on a saved record, in the form
+only.</li>
+<li>The total can't be typed over; only Start, Stop and Reset change it.</li>
+<li><strong>A hidden companion field</strong>, <em><name> (timer started)</em>, remembers when a running timer
+started. It never appears in the form, grid or views. <strong>Manage fields</strong> lists it: leave it
+alone, because deleting it stops the timer working.</li>
+<li><strong>In a script:</strong> the Timer field holds the total in minutes, and <em><name> (timer started)</em> holds
+when it started (<code>YYYY-MM-DD HH:MM:SS</code>, local time), or nothing when it's stopped. To stop it
+from a script, add the minutes since that moment to the total and set the companion to <code>null</code>.
+To start it, set the companion to <code>localTime.iso()</code>.</li>
+<li><strong>Scripts on Start and Stop:</strong> in <strong>Manage events</strong>, bind a script to <strong>Timer started</strong> or
+<strong>Timer stopped</strong> and choose the Timer field. They run when <strong>Start</strong> or <strong>Stop</strong> is clicked,
+in the form or the grid; <strong>Reset</strong> runs neither. See the example below.</li>
+<li>To have <strong>Copy Record</strong> or a <em>next occurrence</em> script start the timer at zero, turn off
+<strong>Carry value forward when copying</strong> on the Timer field.</li>
+<li>An existing field can't be changed into a Timer; add a new Timer field instead.</li>
+</ul>
+<h3 id="example-a-log-of-each-session">Example: a log of each session</h3>
+<p>The Timer keeps only the total. To keep a row for every session as well, on a <em>Tasks</em> table
+with a Timer field <em>Time Spent</em>:</p>
+<ol>
+<li>
+<p>On <em>Tasks</em>, add a <strong>Date and time</strong> field <em>Session Start</em>.</p>
+</li>
+<li>
+<p>Add a table <em>Time Log</em> with a <strong>Text</strong> field <em>Task</em> and <strong>Date and time</strong> fields <em>Start</em> and
+<em>End</em>.</p>
+</li>
+<li>
+<p>In <strong>Manage events</strong> for <em>Tasks</em>, bind this script to <strong>Timer started</strong> (<em>Time Spent</em>):</p>
+<pre><code class="language-javascript">record.set('Session Start', localTime.iso());
+record.save();
+</code></pre>
+</li>
+<li>
+<p>And this one to <strong>Timer stopped</strong> (<em>Time Spent</em>):</p>
+<pre><code class="language-javascript">table('Time Log').create({
+  Task: record.get('Name'),
+  Start: record.get('Session Start'),
+  End: localTime.iso(),
+});
+</code></pre>
+</li>
+</ol>
+<p>Each Start and Stop now adds a row to <em>Time Log</em>. For each session's length, add a formula
+field <code>ELAPSED({Start}, {End}, 'minutes')</code> to <em>Time Log</em> (see <a href="Field_Types.html#formulas">Formulas</a>). Use the name of your own task field in place
+of <em>Name</em>.</p>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Reminders_and_Timers.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forms · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Forms.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Forms.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Forms · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Forms.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html" aria-current="page">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="forms">Forms</h1>
+<p>Last Reviewed: 2026-10-03</p>
+<p>Every record has a <strong>form</strong>: one page showing all of that record's fields, where you read,
+fill in and change it. The grid is quicker for small edits to many records; the form is where
+a single record gets your full attention. A <a href="#form-layout">form layout</a> arranges it your way:
+sections, tabs, fields side by side, help text, fields shown only when they apply, and a
+parent's child records.</p>
+<h2 id="opening-a-form">Opening a form</h2>
+<ul>
+<li><strong>Add Record</strong> <img src="images/new_record.png" alt="" width="22" align="absmiddle"> in the title bar of the grid, a List or a Kanban view opens a blank
+form for a new record.</li>
+<li><strong>Copy Record</strong> <img src="images/copy_record.png" alt="" width="22" align="absmiddle"> opens a new form filled in from an existing record (see
+<a href="#new-records-and-copies">New records and copies</a>). In the grid it copies the selected row;
+in List and Kanban views each record has its own copy icon.</li>
+<li><strong>An existing record</strong> opens its form from:
+<ul>
+<li>the grid: the <strong>Open form</strong> <img src="images/icons/Open_Form.png" alt="" width="22" align="absmiddle"> at the end of each row;</li>
+<li>a List or Kanban view: tap or click the record;</li>
+<li>the Calendar: tap or click an entry;</li>
+<li>Search: tap or click a result;</li>
+<li>another record's form: its <a href="#linked-records">linked records</a> or
+<a href="#child-records">child records</a>;</li>
+<li>a script: <code>navigate.toRecord(record)</code> (see <a href="Scripts_and_Events.html">Scripts and Events</a>).</li>
+</ul>
+</li>
+</ul>
+<h2 id="the-title-bar">The title bar</h2>
+<ul>
+<li><strong>Add</strong> or <strong>Edit</strong> says whether this is a new record or an existing one.</li>
+<li><strong>Cancel</strong>, next to it, leaves without saving what you changed on this visit (see
+<a href="#cancel">Cancel</a>).</li>
+<li><strong>Edit form layout</strong> opens the layout editor for this form (see
+<a href="#form-layout">Form layout</a>). Coming back, the form is redrawn with the new layout and
+keeps what you've typed.</li>
+<li><strong>Delete Record</strong>, the trash can <img src="images/icons/Delete_Record.png" alt="" width="22" align="absmiddle"> at the far right, deletes the record (see
+<a href="#deleting-a-record">Deleting a record</a>). A new record doesn't have one.</li>
+</ul>
+<h2 id="saving">Saving</h2>
+<p><strong>The form saves itself when you leave it.</strong> There is no Save button. Leaving means:</p>
+<ul>
+<li>the back arrow in the title bar;</li>
+<li>Android's back gesture or back button;</li>
+<li>closing the Secluse window on Windows while the form is open.</li>
+</ul>
+<p>It only saves if something changed. If you only looked, nothing is written, and a new record
+you didn't type anything into is never created. A copy is the exception: leaving creates it
+even if you changed nothing, since making a copy is what you asked for.</p>
+<p><strong>A few things save straight away, without leaving the form:</strong></p>
+<ul>
+<li>a field with <strong>Save as soon as this changes</strong> turned on (dropdowns, True/False and dates; see
+<a href="Field_Types.html#field-options">Field Types</a>), when you pick a new value, or finish typing a
+date;</li>
+<li>a <strong>Button</strong> field, which saves your changes before its script runs, so the script sees
+them;</li>
+<li>a <strong>Timer</strong>'s <strong>Start</strong>, or adding an <strong>Image</strong>, on a new record: they need the record to
+exist, so they save it first.</li>
+</ul>
+<p>When one of these saves a new record, the form carries on as that record (its title changes
+to <strong>Edit</strong>), so leaving afterward updates it instead of creating a second one.</p>
+<h2 id="cancel">Cancel</h2>
+<p><strong>Cancel</strong> throws away what you changed since you opened the form. If you changed something,
+it asks <em>&quot;Discard your changes?&quot;</em> first: <strong>Keep editing</strong> goes back to the form, <strong>Discard</strong>
+leaves without saving.</p>
+<p>Anything that already saved during the visit (see the list above) stays saved: Cancel only
+discards what hasn't been saved yet.</p>
+<p>On a new record or a copy, Cancel is how you leave without creating it. On a copy it always
+asks first.</p>
+<h2 id="required-fields-and-values-that-arent-valid">Required fields and values that aren't valid</h2>
+<ul>
+<li><strong>A required field that's empty</strong> keeps the form open when you try to leave. A message names
+the field: fill it in, or press <strong>Cancel</strong>. Those are the only two ways out. (Closing the
+Secluse window is refused the same way until you do one or the other.) A field the layout
+hides, or that its <em>Show when</em> is hiding right now, isn't required while it's hidden.</li>
+<li><strong>Some field types only accept characters that belong in them:</strong> Date and Date &amp; time (digits,
+<code>-</code>, <code>:</code> and a space), Whole number (digits and <code>-</code>) and Decimal number (digits, <code>-</code> and <code>.</code>).
+That applies to pasting too.</li>
+<li><strong>A value that's still not valid</strong> (for example <code>2026-09-16 7:00</code> instead of <code>07:00</code>) shows a
+red message under the field as soon as you've edited it. Leaving the form lists every field
+that needs fixing and moves to the first one. The date and time pickers always write a valid
+value, so they're the easy way out of a date that won't take.</li>
+</ul>
+<h2 id="deleting-a-record">Deleting a record</h2>
+<p><strong>Delete Record</strong> (the trash can <img src="images/icons/Delete_Record.png" alt="" width="22" align="absmiddle"> at the right of the title bar) deletes the record you're
+looking at.</p>
+<ul>
+<li>It asks first: <em>&quot;Delete record?&quot;</em>, naming the record. <strong>Delete</strong> deletes it and closes the
+form; <strong>Cancel</strong> leaves everything as it was.</li>
+<li><strong>A parent with children</strong> follows the children's <em>Belongs to</em> choice (see
+<a href="Tables_and_Records.html#when-a-parent-is-deleted">When a parent is deleted</a>): with <strong>Block</strong> it
+says <em>&quot;Can't delete&quot;</em> and names the table that still has children, so move or delete them
+first; <strong>Cascade</strong> deletes the children too; <strong>Ignore</strong> keeps them, without a parent.
+Dropdown lookups and links to several records work the same way.</li>
+<li><strong>Record deleted</strong> scripts run afterward, the same as when you delete from the grid.</li>
+<li>Because every view opens this form, this is how you delete from a List, Kanban or Calendar
+view, or straight from a <a href="Search.html">Search</a> result.</li>
+</ul>
+<h2 id="whats-on-the-form">What's on the form</h2>
+<p>Without a <a href="#form-layout">form layout</a>, from top to bottom:</p>
+<ol>
+<li><strong>ID</strong>, the record's number, for an existing record. It's set by Secluse and can't be
+changed. A new record gets one when it's first saved.</li>
+<li><strong>The table's fields, in their order</strong> from <strong>Settings → Tables and fields → Manage fields</strong>
+(reorder them there). Each field's label is above its value.</li>
+<li><strong>Capture current location</strong>, right after the Latitude, Longitude, Altitude and Accuracy
+fields, if the table has them (see <a href="Field_Types.html#location-capture">Location capture</a>).</li>
+<li><strong>Linked records</strong>, at the bottom of an existing record, if other records link to it (see
+<a href="#linked-records">Linked records</a>).</li>
+</ol>
+<p>With a layout, the ID still comes first, then everything as the layout arranges it.</p>
+<p><strong>Read-only fields</strong> (formulas, <em>Show a value from a linked record</em>, <em>Calculate from child
+records</em>, <em>Calculate from linked records</em>) are shown greyed out. A formula updates as you type into the fields it uses, so you
+see the result before leaving.</p>
+<h2 id="entering-values">Entering values</h2>
+<p>How each field type looks and works on the form (more about each in
+<a href="Field_Types.html">Field Types</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Field type</th>
+<th>On the form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text</td>
+<td>Grows as you type. <strong>Enter</strong> adds a new line. With <em>Autocomplete suggestions</em> on (the default), it suggests values already used in this column; long text still wraps, but <strong>Enter</strong> picks or keeps a suggestion instead of adding a line: see <a href="#the-keyboard">the keyboard</a>.</td>
+</tr>
+<tr>
+<td>Whole number, Decimal number, Currency, Percentage</td>
+<td>A number box; Android shows the number keyboard.</td>
+</tr>
+<tr>
+<td>True/False</td>
+<td>A switch.</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>Typed as <code>YYYY-MM-DD</code>, or <strong>Set to today</strong> and <strong>Pick a date</strong> (the icons on the right). <strong>Clear</strong> (×) empties it; it shows while there's a date, except on a required field.</td>
+</tr>
+<tr>
+<td>Date &amp; time</td>
+<td>Typed as <code>YYYY-MM-DD HH:MM</code>, or <strong>Set to now</strong> and <strong>Pick a date and time</strong>. <strong>Clear</strong> (×) empties it, as for Date.</td>
+</tr>
+<tr>
+<td>Time (24-hour)</td>
+<td><code>HH:MM</code>, with a clock picker. <strong>Clear</strong> (×) empties it, as for Date.</td>
+</tr>
+<tr>
+<td>Choose one (dropdown lookup), Fixed list of options</td>
+<td>A dropdown. <strong>-</strong> at the top leaves it empty (not offered on a required field). A value that isn't one of the options any more is kept and shown as <em>(not a listed option)</em>, so it's never lost by accident.</td>
+</tr>
+<tr>
+<td>Belongs to (parent record)</td>
+<td>A dropdown of the parent table's records. <strong>-</strong> leaves it without a parent (not offered on a required field).</td>
+</tr>
+<tr>
+<td>Link to several records</td>
+<td>A checkbox for each record you can link to (<em>Nothing to link to yet</em> if there are none).</td>
+</tr>
+<tr>
+<td>Rating</td>
+<td>Stars: tap or click one.</td>
+</tr>
+<tr>
+<td>Link (URL)</td>
+<td>Blue and underlined; <strong>Open link</strong> (the icon on the right) opens it.</td>
+</tr>
+<tr>
+<td>Link to a file</td>
+<td><strong>Browse...</strong> (the folder icon) to choose a file, <strong>Open file</strong> to open it with its usual app.</td>
+</tr>
+<tr>
+<td>Image</td>
+<td>A preview, with <strong>Camera</strong> and <strong>Choose photo</strong> (Android) or <strong>Browse...</strong> and drag-and-drop (Windows), <strong>Save...</strong> to save a copy of the picture, and <strong>Remove</strong>. On a new record, adding an image saves the record first.</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>A swatch that follows what you type (a hex value such as <code>#3366CC</code>), and <strong>Pick a color</strong>.</td>
+</tr>
+<tr>
+<td>Barcode / QR code</td>
+<td>Text, with a <strong>Scan barcode</strong> icon on Android.</td>
+</tr>
+<tr>
+<td>Button (runs a script)</td>
+<td>A button that runs its script (see <a href="#saving">Saving</a>).</td>
+</tr>
+<tr>
+<td>Timer (Start/Stop)</td>
+<td>The total with <strong>Start</strong>/<strong>Stop</strong> and <strong>Reset</strong> (see <a href="Reminders_and_Timers.html#timer-field">Reminders and Timers</a>).</td>
+</tr>
+<tr>
+<td>Recurring reminder's <em>When</em></td>
+<td>A picker that fits the chosen timeframe (see <a href="Reminders_and_Timers.html">Reminders and Timers</a>).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="linked-records">Linked records</h2>
+<p>At the bottom of an existing record's form, Secluse lists <strong>the records in other tables that
+link to this one</strong>, grouped by table: a parent's children, for example <em>Tasks (3)</em>, <em>via
+Project</em>. Expand a group to see its records (each shows its ID and first field), and tap or
+click one to open its own form. Coming back, the list and the parent's child totals are
+brought up to date.</p>
+<p>This list is for looking only. To give a child another parent, or none, open the child and
+change its <em>Belongs to</em> field there. To add children from the parent's form, give the form a
+layout with <a href="#child-records">child records</a>. A layout can also put Linked records somewhere
+other than the bottom; a table it already shows as child records isn't repeated here.</p>
+<h2 id="form-layout">Form layout</h2>
+<p>A <strong>form layout</strong> arranges a table's form: put fields in <strong>sections</strong> and on <strong>tabs</strong>, set
+<strong>two or three side by side</strong>, add <strong>help text</strong>, <strong>hide</strong> a field, show a field or a section
+only <strong>when it applies</strong>, and show a parent's <strong>child records</strong> with <strong>Add</strong>. A table without
+a layout shows the form as described above.</p>
+<p>The layout is stored with the table, so it <strong>syncs to every device</strong>, and the same layout works
+on Windows and Android: on a narrow screen (a phone held upright) fields set side by side
+stack one under another, and tabs scroll.</p>
+<blockquote>
+<p><strong>Before the first layout, update every device</strong> to Secluse 1.0.20 or later. An older
+version doesn't know layouts: it would show one as an extra view in the bar above the
+table.</p>
+</blockquote>
+<h3 id="opening-the-layout-editor">Opening the layout editor</h3>
+<ul>
+<li><strong>Settings → Tables and fields → Manage tables</strong>, then <strong>Form layout</strong> next to the
+table;</li>
+<li>or <strong>Edit form layout</strong> in a form's title bar.</li>
+</ul>
+<p>The editor lists the form from top to bottom: every field, plus the sections, tabs and other
+items you add.</p>
+<ul>
+<li><strong>Drag</strong> an item by its handle to move it.</li>
+<li><strong>Add</strong> adds a <strong>Section</strong>, a <strong>Tab</strong>, <strong>Linked records</strong> or <strong>Child records</strong>.</li>
+<li><strong>Tap or click</strong> an item for its options.</li>
+<li><strong>Style</strong>, above the list: how this form looks (labels, values, field boxes, spacing).
+<strong>Table's style</strong> uses the table's; pick another to give this form its own. See
+<a href="Styles.html">Styles</a>.</li>
+<li><strong>Preview</strong> shows the form as it will look (on Windows, choose a wide or a narrow screen).
+It's for looking only: nothing can be typed or saved there.</li>
+<li><strong>Save</strong> keeps the layout. Leaving with unsaved changes asks whether to save them.</li>
+</ul>
+<p>Fields you haven't placed, including a field added to the table later, go at the end of the
+last section, so a field is never missing from the form.</p>
+<h3 id="sections-and-tabs">Sections and tabs</h3>
+<ul>
+<li><strong>A section</strong> is a heading with the fields after it, up to the next section or tab. Click or
+tap its heading on the form to close or open it. <strong>Starts closed</strong> makes it start closed
+(handy for details you rarely need). A closed section's fields are still checked when you
+leave the form.</li>
+<li><strong>A tab</strong> holds everything after it, up to the next tab. Anything before the first tab
+stays above the tabs, on every tab. Tabs are optional: without them the form is one page.</li>
+</ul>
+<p>Tap a section or tab in the editor to rename it, or <strong>Remove</strong> it (its fields stay, and move up
+to what's before it).</p>
+<h3 id="a-fields-options">A field's options</h3>
+<ul>
+<li><strong>Width</strong>, as a percentage of the row, from 10% to 100% (the default). Type any whole
+number, or tap one of the quick picks: 25%, 33%, 50%, 67%, 75% or 100%. Fields fill a row
+left to right while their widths add up to 100% or less (25% + 75%, 38% + 62%, 25% + 25% +
+50%...); a field that doesn't fit starts the next row, and a row that doesn't reach 100%
+leaves the rest empty. On a narrow screen every field is full width.</li>
+<li><strong>Help text</strong>, shown in small print under the field.</li>
+<li><strong>Hidden on the form.</strong> The field isn't shown, but it keeps its value, scripts still see and
+change it, and it isn't required. (To remove a field altogether, use <strong>Manage fields</strong>.)</li>
+</ul>
+<h3 id="show-when">Show when</h3>
+<p>A field or a section can be shown <strong>only when the record matches</strong>: for example <em>End</em> only when
+<em>Timeframe</em> isn't <em>Once</em>, or a <em>Reminder</em> section only when <em>Notify</em> is on.</p>
+<ul>
+<li><strong>Add condition</strong> in the field's or section's options: a field, a comparison and a value,
+the same comparisons as a <a href="Filters.html#filter-sets">Filter Set</a> (<em>Equals</em>, <em>Not equals</em>,
+<em>Contains</em>, <em>Is empty</em>, <em>Greater than</em>, <em>Regex</em>...). A dropdown compares by the text you see.</li>
+<li>With several conditions, <strong>all of them</strong> must be true.</li>
+<li>They're checked <strong>as you type</strong>, against what's on the form, saved or not.</li>
+<li>While hidden, a field <strong>keeps its value</strong> and <strong>isn't required</strong>. A section that's hidden
+hides its fields too.</li>
+</ul>
+<h3 id="linked-records-1">Linked records</h3>
+<p>Without a <strong>Linked records</strong> item, the <a href="#linked-records">linked records</a> list is at the bottom
+of the form. Add one to put it elsewhere, for example on its own tab.</p>
+<h3 id="child-records">Child records</h3>
+<p><strong>Add → Child records</strong> shows, on a parent's form, its children from a table whose <em>Belongs to</em>
+field points here: for example a Project's Tasks, or an Order's lines.</p>
+<ul>
+<li>Choose the <strong>child table</strong> (if it has more than one <em>Belongs to</em> field pointing here, each is
+offered), the <strong>columns</strong> to show, and optionally a <strong>Sort by</strong> field, <strong>descending</strong> if you
+like.</li>
+<li>On the form the children appear as a small table. <strong>Tap or click one</strong> to open its form;
+coming back, the table and the parent's totals (<em>Calculate from child records</em>) are brought
+up to date.</li>
+<li><strong>Add</strong> opens a new child's form with its <em>Belongs to</em> already set to this record. On a new
+record, Add saves the record first, so the child has a parent.</li>
+<li>To delete a child, open it and use <strong>Delete Record</strong>.</li>
+</ul>
+<h3 id="several-forms">Several forms</h3>
+<p>A table can have <strong>more than one form</strong>, for example <em>Full</em> and <em>Quick add</em>. The editor's
+<strong>More</strong> menu has:</p>
+<ul>
+<li><strong>New form...</strong>: a new form, named by you, starting as a copy of the one on screen;</li>
+<li><strong>Rename form...</strong>;</li>
+<li><strong>Make this the default form</strong>: the default is the one <strong>Add Record</strong> and opening a record
+use, everywhere a view hasn't chosen another;</li>
+<li><strong>Delete this form</strong> (or <strong>Use today's form</strong>, for the table's only one, which goes back to
+the form without a layout).</li>
+</ul>
+<p>With more than one, a <strong>Form</strong> choice at the top of the editor switches between them. Each List
+and Kanban view can choose its form in <strong>Configure view</strong>, and the Calendar per table in its
+<strong>Lists</strong> panel (see <a href="Views.html">Views</a>). A view whose form is deleted uses the default.</p>
+<h2 id="new-records-and-copies">New records and copies</h2>
+<ul>
+<li><strong>A new record</strong> starts with each field's <strong>Default value</strong>, if it has one (see
+<a href="Field_Types.html#field-options">Field options</a>); otherwise empty.</li>
+<li><strong>A copy</strong> starts with the values of the record it was copied from, except fields with
+<strong>Carry value forward when copying</strong> turned off, which start at their default or empty.
+The copy is a new record, created when you leave the form (see <a href="#saving">Saving</a>); the
+original is never changed.</li>
+<li><strong>An image in a copy</strong> shows the original record's picture until you add a new one. The two
+share that picture: replacing or removing it in one, or deleting either record, leaves the
+other's picture alone.</li>
+</ul>
+<h2 id="the-keyboard">The keyboard</h2>
+<ul>
+<li><strong>Tab</strong> moves to the next field.</li>
+<li><strong>Enter</strong> adds a new line in a text field, except one that offers suggestions. Date and
+date-and-time fields stay on one line.</li>
+<li><strong>Suggestions:</strong> in a text field that offers them, the first line of the list is exactly what
+you typed, so <strong>Enter</strong> or <strong>Tab</strong> keeps it. The down arrow moves to a suggestion, <strong>Enter</strong> or
+<strong>Tab</strong> then picks it, and <strong>Escape</strong> closes the list.</li>
+<li><strong>Every value at once:</strong> type a period (<strong>.</strong>) alone in the field, or tap <strong>▾</strong> at its end, to
+list every value already used in the column. Picking one replaces the period. A field
+holding only a period is never saved: leave it and it goes back to what it held.</li>
+</ul>
+<p>See also <a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a>.</p>
+<h2 id="scripts-and-the-form">Scripts and the form</h2>
+<p>Scripts can react to what happens in a form (see <a href="Scripts_and_Events.html">Scripts and Events</a>):</p>
+<ul>
+<li><strong>Form opened</strong> runs when the form opens, <strong>Form closed</strong> when it closes, saved or not.</li>
+<li><strong>Record created</strong>, <strong>Record updated</strong> and <strong>Record saved</strong> run when the form saves.
+<strong>Field changed</strong> runs for each field whose value really changed.</li>
+<li><strong>Button clicked</strong> runs when a Button field is pressed.</li>
+<li><strong>Timer started</strong> and <strong>Timer stopped</strong> run when a Timer field's <strong>Start</strong> or <strong>Stop</strong> is
+clicked.</li>
+<li><strong>Record deleted</strong> runs after <strong>Delete Record</strong>.</li>
+<li>A script started from the form can call <code>closeForm()</code> to close the form when it finishes.</li>
+</ul>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Forms.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

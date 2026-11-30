@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Views · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Views.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Views.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Views · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Views.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html" aria-current="page">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="views">Views</h1>
+<p>Last Reviewed: 2026-11-29</p>
+<p>Views provide different ways of looking at a table's records. Every table has a <strong>Grid</strong>; you can add
+<strong>List</strong> and <strong>Kanban</strong> views to any table, and the <strong>Calendar</strong> shows records from several
+tables at once. Views reach every device. To show only some records in a view, use
+<a href="Filters.html">Filters</a>.</p>
+<h2 id="the-view-bar">The View Bar</h2>
+<p>The bar above a table shows <strong>Grid</strong>, its List and Kanban views, its script buttons, and its
+Filter Sets, in that order.</p>
+<ul>
+<li><strong>New view</strong> <img src="images/icons/New_View.png" alt="" width="22" align="absmiddle"> (after the view
+buttons) adds a List or Kanban view.</li>
+<li><strong>Right-click</strong> (Windows) or <strong>long-press</strong> (Android) a View or Filter Set button for
+<strong>Rename</strong> and <strong>Delete</strong> options.</li>
+<li><strong>Manage views</strong> <img src="images/icons/Manage_Views.png" alt="" width="22" align="absmiddle"> provides reorder, rename, delete and restore options for views and, in their own section, Filter Sets.</li>
+<li><strong>Configure view</strong> <img src="images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> (List and Kanban, next to Manage views) sets the open view's fields, sorting, grouping, Filter and Form, and for a List view its <strong>Style</strong> (see <a href="Styles.html">Styles</a>).</li>
+<li><strong>Script buttons</strong> run a script on the records the open view shows. They're made in
+<strong>Manage events</strong> with the <strong>View bar button</strong> event, and appear in every view of the table:
+see <a href="Scripts_and_Events.html#view-bar-buttons">View bar buttons</a>. Right-click or long-press one
+to open <strong>Manage events</strong>.</li>
+<li>When there are more buttons than fit, the bar shows a scrollbar you can drag (on Android you
+can also swipe).</li>
+</ul>
+<h2 id="grid">Grid</h2>
+<p>Spreadsheet-style: one row per record, one column per field. Click a cell to select it and
+again (or double-click) to edit it; every grid edit is saved straight away (see
+<a href="Tables_and_Records.html#editing-a-record">Editing a record</a>). A Color cell has its swatch and <strong>Pick a color</strong>
+while you edit it, as in the form; type a hex value such as <code>#3366CC</code>, or pick one.</p>
+<ul>
+<li><strong>The toolbar</strong> has <strong>Import from CSV</strong> <img src="images/icons/Import_from_CSV.png" alt="" width="22" align="absmiddle"> and <strong>Export to CSV</strong> <img src="images/icons/Export_to_CSV.png" alt="" width="22" align="absmiddle"> (see
+<a href="Import_and_Export.html">Import and Export</a>) and <strong>Restore default view</strong> <img src="images/icons/Restore_Default_View.png" alt="" width="22" align="absmiddle">, which resets column
+widths, order, sort and filter on this device.</li>
+</ul>
+<h3 id="arranging-columns">Arranging columns</h3>
+<ul>
+<li><strong>Sort:</strong> click a column's title; click again to reverse, and once more to stop sorting
+(<strong>F4</strong> on Windows does the same). Text sorts ignoring capitals, so <em>apple</em> comes before <em>Banana</em>;
+numbers sort by value.</li>
+<li><strong>Move a column:</strong> drag its title left or right.</li>
+<li><strong>Resize a column:</strong> drag the right edge of its title. <strong>Auto fit</strong> in the column menu sizes
+it to its contents.</li>
+<li><strong>A column with a filter</strong> shows a small filter icon next to its title (see
+<a href="Filters.html">Filters</a>).</li>
+</ul>
+<h3 id="the-column-menu">The column menu</h3>
+<p>The column menu <img src="images/icons/Column_Menu.png" alt="" width="22" align="absmiddle"> at the right of each column's title offers:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Does</th>
+<th>Offered on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Freeze to start</strong> / <strong>Freeze to end</strong> / <strong>Unfreeze</strong></td>
+<td>Keeps the column in view at the left (or right) while the rest scrolls.</td>
+<td>Every column</td>
+</tr>
+<tr>
+<td><strong>Auto fit</strong></td>
+<td>Sizes the column to its contents.</td>
+<td>Every column</td>
+</tr>
+<tr>
+<td><strong>Hide column</strong></td>
+<td>Hides it on this device. <strong>Set columns</strong> brings it back.</td>
+<td>Every column</td>
+</tr>
+<tr>
+<td><strong>Set columns</strong></td>
+<td>A list of every column with a box to show or hide each.</td>
+<td>Every column</td>
+</tr>
+<tr>
+<td><strong>Set filter</strong> / <strong>Reset filter</strong></td>
+<td>Opens <strong>Filters</strong> for this column; <strong>Reset filter</strong> clears every filter (see <a href="Filters.html">Filters</a>).</td>
+<td>Every column</td>
+</tr>
+<tr>
+<td><strong>Wrap text</strong></td>
+<td>Shows long values on several lines instead of cutting them off.</td>
+<td>Text and number columns</td>
+</tr>
+<tr>
+<td><strong>Group by this column</strong> / <strong>Ungroup</strong></td>
+<td>Groups the rows by this column's values, with a row per group you can expand or collapse; one column at a time.</td>
+<td>Every column</td>
+</tr>
+<tr>
+<td><strong>Filter by value…</strong></td>
+<td>Pick one of the dropdown's choices to show only those records.</td>
+<td>Dropdowns</td>
+</tr>
+<tr>
+<td><strong>Set column footer…</strong></td>
+<td>Adds a line under the column with its <strong>Sum</strong>, <strong>Average</strong>, <strong>Min</strong>, <strong>Max</strong> or <strong>Count</strong> (of the records showing, after any filter); <strong>None</strong> removes it.</td>
+<td>Number, currency and percentage columns</td>
+</tr>
+<tr>
+<td><strong>Use Color</strong> / <strong>Stop using color</strong></td>
+<td>Colors each row's text (or its background, or both, as the table's <a href="Styles.html#grid">style</a> says) with the record's color: from a <strong>Color</strong> field, or from a dropdown whose list has a Color field (a <em>Status</em> list with a color per status, for example).</td>
+<td>Color fields, and dropdowns</td>
+</tr>
+</tbody>
+</table>
+<p>All of these are kept <strong>per device</strong>: arranging a grid on your PC doesn't change it on your
+phone. Keyboard shortcuts for the grid are in
+<a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a>.</p>
+<h2 id="list">List</h2>
+<p>Records in a list, grouped by one field, with two levels of sorting, an optional extra line
+under each record, and groups you can expand or collapse.</p>
+<ul>
+<li><strong>Group by date only</strong> (in <strong>Configure view</strong>, when grouping by a date-and-time field)
+groups records by day instead of by exact time. Within a day, records stay in time order.</li>
+</ul>
+<h2 id="kanban">Kanban</h2>
+<p>A board: one <strong>Fixed list of options</strong> or <strong>dropdown lookup</strong> field becomes the columns, and
+you drag cards between columns to change that field. Records with an empty value go in
+<strong>(none)</strong>, and a value that isn't one of the options gets a column of its own, so no record
+is hidden.</p>
+<ul>
+<li><strong>Column order:</strong> at first, <strong>(none)</strong> comes first, then the options in their own order (for a
+lookup, the order set by the lookup table's <strong>Sort by</strong> in <strong>Manage tables</strong>).</li>
+<li><strong>To move a column,</strong> drag its title: on Windows, click and drag; on Android, long-press,
+then drag. The view remembers its own order on every device; other views and the field's
+dropdowns keep theirs. An option added later appears at the end.</li>
+<li><strong>Reset column order</strong> in <strong>Configure view</strong> goes back to the options' own order. Choosing a
+different <strong>Group field</strong> starts from that field's own order.</li>
+<li><strong>Hide empty columns</strong> in <strong>Configure view</strong> shows only columns with cards. While you drag a
+card, every column shows, so you can still drop it into an empty one.</li>
+<li><strong>Card color</strong> in <strong>Configure view</strong>: a Color field, or a dropdown lookup (its list's colors),
+gives each card its record's color. The view's <a href="Styles.html#kanban">style</a> says whether that
+colors an edge down the card (the default), the whole card or its title.</li>
+<li><strong>Style</strong> in <strong>Configure view</strong>: how the cards and columns look. <strong>Table's style</strong> uses the
+table's. See <a href="Styles.html#kanban">Styles</a>.</li>
+</ul>
+<h2 id="filters-in-list-and-kanban-views">Filters in List and Kanban views</h2>
+<p><strong>Configure view</strong> <img src="images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> has a <strong>Filter</strong> choice once the table has a Filter Set:
+<strong>None</strong>, or one of the table's Filter Sets, kept with the view on every device. See
+<a href="Filters.html#filter-sets">Filter Sets</a>.</p>
+<h2 id="forms-in-list-kanban-and-calendar-views">Forms in List, Kanban and Calendar views</h2>
+<p>When a table has <a href="Forms.html#several-forms">more than one form</a>, <strong>Configure view</strong> has a <strong>Form</strong>
+choice: the default form, or another, used when this view adds or opens a record. It's kept
+with the view on every device. The Calendar chooses one per table in its <strong>Lists</strong> panel (see
+<a href="#calendar">Calendar</a>).</p>
+<h2 id="calendar">Calendar</h2>
+<p><strong>Calendar</strong> <img src="images/icons/Calendar.png" alt="" width="22" align="absmiddle"> in the sidebar shows records from any tables with a date or date-and-time field,
+by <strong>Day</strong>, <strong>Week</strong> or <strong>Month</strong>.</p>
+<ul>
+<li><strong>Lists</strong> <img src="images/icons/Calendar_Lists.png" alt="" width="22" align="absmiddle"> chooses which tables appear. It stays open while you make several changes; close
+it with <strong>Done</strong>.</li>
+<li><strong>A Filter</strong> appears under each chosen table that has Filter Sets: <strong>None</strong>, or a Filter Set
+applied as it would be in the grid. This choice is kept per device.</li>
+<li><strong>A Form</strong> appears under each chosen table that has more than one form: the one an entry
+opens with. This choice is kept with the calendar on every device.</li>
+<li><strong>Where an entry goes:</strong> each table's <strong>Calendar field</strong> (<strong>Settings → Tables and fields →
+Manage tables</strong>): a single date, or a start and end date for a range. If it's never set, the
+first date field is used.</li>
+<li><strong>Entry titles:</strong> the table's <strong>Calendar title</strong> field (also in <strong>Manage tables</strong>), or the
+table's first field if none is chosen.</li>
+<li><strong>Times:</strong> when the calendar field is a <strong>Date &amp; time</strong> field, the time goes in front of the
+title (<em>09:00 Physical Therapy</em>), and a day's entries are sorted by time, with untimed ones
+first.</li>
+<li><strong>Text size and wrapping:</strong> <strong>Settings → Appearance → Calendar</strong> sets the entry text size (in
+month view it also sizes the day numbers) and <strong>Wrap entry text</strong>, which shows long entries
+on several lines instead of cutting them off. <em>Both are per device</em>.</li>
+<li><strong>Colors:</strong> an entry takes its color from the table's Color field, if you provided one.</li>
+<li><strong>Style:</strong> each entry looks as its table's <a href="Styles.html#calendar">style</a> says. <strong>Style</strong> at the
+top of <strong>Lists</strong> can give the whole calendar one style instead. This choice is kept with the
+calendar on every device.</li>
+<li>Weeks start on Monday.</li>
+</ul>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Views.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

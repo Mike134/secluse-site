@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Styles · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Styles.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Styles.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Styles · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Styles.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html" aria-current="page">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="styles">Styles</h1>
+<p>Last Reviewed: 2026-11-22</p>
+<p>A <strong>style</strong> is the look of your records: the labels and values on a form, the grid's headers,
+cells and row colors, the List view's entries and group headers, Kanban cards and columns, and
+calendar entries. You save a style with a name and choose it for a table, a view or a form.</p>
+<p>The <strong>theme</strong> (Settings → Appearance) is the look of the app itself: the accent, background,
+sidebar, font and light or dark. A style sits on top of it, and anything a style leaves
+unset comes from the theme. A new, empty style looks exactly like Secluse without one.</p>
+<h2 id="which-style-is-used">Which style is used</h2>
+<ol>
+<li>A <strong>List view</strong>, <strong>Kanban view</strong>, the <strong>Calendar</strong> or a <strong>form</strong> that names its own style
+uses that one.</li>
+<li>Otherwise the <strong>table's</strong> style, if it has one.</li>
+<li>Otherwise <strong>Default</strong>.</li>
+</ol>
+<p>Only one style is used at a time: a view's own style replaces the table's, it doesn't add to
+it. To make a small change for one view, <strong>Duplicate</strong> the table's style and change the copy.</p>
+<p><strong>Default</strong> is always there. You can change and rename it, but not delete it. When you first
+start a version with styles, your old <strong>Row colors</strong> settings are moved into Default, so
+nothing changes on screen.</p>
+<h2 id="the-styles-list">The Styles list</h2>
+<p>Settings → Appearance → <strong>Styles</strong> lists your styles and which tables use them.</p>
+<ul>
+<li><strong>New style:</strong> give it a name and start <strong>Empty</strong> or from a starter: <strong>Compact</strong> (closer
+fields, shorter grid rows), <strong>Bold labels</strong> (bold field names, grid headers and group
+headers) or <strong>Boxed fields</strong> (fields drawn in an outlined box).</li>
+<li><strong>⋮ → Rename</strong>, <strong>Duplicate</strong> or <strong>Delete</strong>. Deleting a style that tables, views or forms
+use sends them back to Default.</li>
+<li>Tap a style to change it.</li>
+</ul>
+<h2 id="changing-a-style">Changing a style</h2>
+<p>The style's screen has five tabs, <strong>Form</strong>, <strong>Grid</strong>, <strong>List</strong>, <strong>Kanban</strong> and <strong>Calendar</strong>, and
+a <strong>Preview</strong> of that tab's area. The preview's <strong>Light / Dark</strong> switch shows the style on a light or a dark theme,
+so you can check it reads well on both. Every change is saved as you make it.</p>
+<h3 id="text">Text</h3>
+<p>Each text item (field labels, values, grid headers…) opens to the same settings:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Font</strong></td>
+<td><strong>Choose…</strong> a font, or <strong>Theme font</strong>.</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>A percentage of the item's normal size, 50–300%. Because it's a percentage, one style suits a phone and a large monitor; each device's own <strong>Font size</strong> still sets the overall size.</td>
+</tr>
+<tr>
+<td><strong>Text color</strong></td>
+<td>The text's color.</td>
+</tr>
+<tr>
+<td><strong>Background color</strong></td>
+<td>A highlight behind the text itself.</td>
+</tr>
+<tr>
+<td><strong>Bold</strong>, <strong>Italic</strong>, <strong>Underline</strong></td>
+<td>Each box goes from a dash (as the theme draws it) to ticked (on) to empty (off), then back to the dash. <strong>Off</strong> matters for text the theme already draws bold, such as grid headers.</td>
+</tr>
+<tr>
+<td><strong>All caps</strong></td>
+<td>Shows the text in capitals (labels, headings and headers).</td>
+</tr>
+</tbody>
+</table>
+<p>A color shows <strong>Theme</strong> when it's unset; <strong>×</strong> sets it back. <strong>Reset … to the theme</strong> clears
+every setting of that item.</p>
+<h3 id="form">Form</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Labels</strong></td>
+<td>Every field name on the form, including the text beside a switch or a checkbox (such as <strong>Skip missed occurrences</strong>). A field with a problem still shows its label in red.</td>
+</tr>
+<tr>
+<td><strong>Values</strong></td>
+<td>What's typed or chosen in a field.</td>
+</tr>
+<tr>
+<td><strong>Read-only values</strong></td>
+<td>Fields that can't be changed, such as <strong>ID</strong> and formulas. They start from the normal look, not from <strong>Values</strong>.</td>
+</tr>
+<tr>
+<td><strong>Section headings</strong></td>
+<td>A form layout's section headings and tab titles.</td>
+</tr>
+<tr>
+<td><strong>Help text</strong></td>
+<td>The help shown under a field, from a form layout.</td>
+</tr>
+<tr>
+<td><strong>Field box</strong></td>
+<td><strong>Underline</strong> (as before), <strong>Outline</strong> (a box around each field) or <strong>Filled</strong> (a shaded field). <strong>Fill color</strong> and <strong>Border color</strong> change them.</td>
+</tr>
+<tr>
+<td><strong>Spacing</strong></td>
+<td><strong>Comfortable</strong> (as before) or <strong>Compact</strong>, which puts fields closer together.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="grid">Grid</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Column headers</strong></td>
+<td>The field names along the top, and <strong>Header background</strong>.</td>
+</tr>
+<tr>
+<td><strong>Cells</strong></td>
+<td>The values in each row.</td>
+</tr>
+<tr>
+<td><strong>Grid lines</strong></td>
+<td>The lines between cells.</td>
+</tr>
+<tr>
+<td><strong>Row colors</strong></td>
+<td><strong>Alternate row colors</strong>, the <strong>Stripe color</strong>, and <strong>Text on stripes</strong> for when a dark stripe makes the normal text hard to read.</td>
+</tr>
+<tr>
+<td><strong>Use Color</strong></td>
+<td>When a column's menu has <strong>Use Color</strong> on, each row takes its record's color. Choose whether it colors the <strong>Text</strong> (as before), the <strong>Background</strong> (the row is tinted with the color, and its text turns black or white to stay readable) or <strong>Both</strong> (a light tint behind the colored text). The selected row is always shown in the accent color.</td>
+</tr>
+<tr>
+<td><strong>Row height</strong></td>
+<td><strong>Rows</strong> and <strong>Wrapped rows</strong>, as a percentage of each device's own row heights (Settings → Appearance).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Use Color</strong> itself (which column colors the rows) is still chosen from the column's menu,
+on each device.</p>
+<h3 id="list">List</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entries</strong> and <strong>Second line</strong></td>
+<td>Each record's first line and the line under it.</td>
+</tr>
+<tr>
+<td><strong>Group headers</strong></td>
+<td>The heading above each group.</td>
+</tr>
+<tr>
+<td><strong>Row colors</strong></td>
+<td><strong>Alternate entry colors</strong> and <strong>Alternate group header colors</strong>, each with its own stripe color and text color. Entries start fresh in each group; group headers alternate among themselves.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kanban">Kanban</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Card title</strong> and <strong>Card second line</strong></td>
+<td>Each card's first line and the fields under it.</td>
+</tr>
+<tr>
+<td><strong>Column headers</strong></td>
+<td>The name at the top of each column.</td>
+</tr>
+<tr>
+<td><strong>Cards</strong></td>
+<td><strong>Card color</strong>, <strong>Card border</strong>, <strong>Rounded</strong> or <strong>Square</strong> corners, and <strong>Comfortable</strong> or <strong>Compact</strong> spacing.</td>
+</tr>
+<tr>
+<td><strong>Record color</strong></td>
+<td>When the view has a <strong>Card color</strong> field (<strong>Configure view</strong>), each card takes its record's color. Choose whether it colors an <strong>Edge</strong> down the card's left side (the default), the card's <strong>Background</strong> (its text turns black or white to stay readable) or its title <strong>Text</strong>.</td>
+</tr>
+<tr>
+<td><strong>Columns</strong></td>
+<td><strong>Header background</strong>, <strong>Column color</strong> behind the cards, and <strong>Show the number of cards</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="calendar">Calendar</h3>
+<p>A calendar can show several tables at once, so each entry uses <strong>its own table's style</strong>:
+Tasks and Appointments can look different side by side. If the calendar chooses a style of its
+own (<strong>Lists</strong>, then <strong>Style</strong>), every entry uses that one instead. The calendar's own parts,
+the day headings and today's color, come from the calendar's style, or <strong>Default</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entries</strong></td>
+<td>Entries in Month and Week views. <strong>Size</strong> is a percentage of each device's own <strong>Calendar text</strong> size (Settings → Appearance).</td>
+</tr>
+<tr>
+<td><strong>Day entries</strong> and <strong>Table names</strong></td>
+<td>The title and the table name under it in Day view, and in a day's list (tap a day in Month view).</td>
+</tr>
+<tr>
+<td><strong>Entry color</strong></td>
+<td>For records with no color of their own. <strong>Rounded</strong> or <strong>Square</strong> corners.</td>
+</tr>
+<tr>
+<td><strong>Record color</strong></td>
+<td>A record with a Color field shows in that color. Choose whether it fills the entry's <strong>Background</strong> (as before), colors its <strong>Text</strong>, or draws an <strong>Edge</strong> down its left side.</td>
+</tr>
+<tr>
+<td><strong>Day headings</strong></td>
+<td>The day numbers in Month and Week views and the date above a day's list.</td>
+</tr>
+<tr>
+<td><strong>Today's color</strong></td>
+<td>Today's border and number, with a light tint of it behind the day.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="choosing-a-style">Choosing a style</h2>
+<ul>
+<li><strong>A table:</strong> Settings → Tables and fields → <strong>Manage tables</strong>, select the table, then <strong>Style</strong>.</li>
+<li><strong>A List or Kanban view:</strong> <strong>Configure view</strong>, then <strong>Style</strong>.</li>
+<li><strong>The Calendar:</strong> <strong>Lists</strong>, then <strong>Style</strong> at the top.</li>
+<li><strong>A form:</strong> the form layout editor, <strong>Style</strong> above the list of items.</li>
+</ul>
+<p>Each offers <strong>Default</strong> (or, for a view or form, <strong>Table's style</strong>; for the Calendar, <strong>Each
+table's style</strong>) and every style you've saved.</p>
+<h2 id="shared-with-your-devices">Shared with your devices</h2>
+<p>Styles, and which style each table, view, form and the Calendar uses, are shared by all your
+devices. Sizes
+and row heights are percentages, so each device keeps its own <strong>Font size</strong> and row heights.
+See <a href="What_Is_Shared.html">What Is Shared and What Is Not</a>.</p>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Styles.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

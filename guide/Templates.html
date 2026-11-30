@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Templates.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Templates.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Templates · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Templates.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html" aria-current="page">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="templates">Templates</h1>
+<p>Last Reviewed: 2026-11-29</p>
+<p>A template is a ready-made table: its fields are set up for you, and you add the records.
+Choose <strong>Start from a template</strong> in <strong>Settings → Tables and fields → New table</strong>. The new table
+is an ordinary table: rename it, add or remove fields, and change anything you like.</p>
+<h2 id="the-built-in-templates">The built-in templates</h2>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Contacts</strong></td>
+<td>Name, Phone, Email, Address, Birthday (date), Notes</td>
+</tr>
+<tr>
+<td><strong>Books</strong></td>
+<td>Title, Author, ISBN (barcode), Genre (Fiction, Non-fiction, Biography, Sci-Fi, Mystery, Other), Rating, Read (True/False), Notes</td>
+</tr>
+<tr>
+<td><strong>Movies</strong></td>
+<td>Title, Director, Year, Genre (Action, Comedy, Drama, Sci-Fi, Horror, Documentary, Other), Rating, Watched (True/False), Notes</td>
+</tr>
+<tr>
+<td><strong>Expenses</strong></td>
+<td>Description, Amount (currency), Date, Category (Food, Transport, Housing, Entertainment, Health, Other), Paid (True/False)</td>
+</tr>
+<tr>
+<td><strong>Subscriptions</strong></td>
+<td>Name, Cost (currency), Renewal Period (Weekly, Monthly, Yearly), Next Renewal (date), Color</td>
+</tr>
+<tr>
+<td><strong>Journal</strong></td>
+<td>Date, Title, Entry, Mood (Great, Good, Okay, Bad, Terrible)</td>
+</tr>
+<tr>
+<td><strong>Household Inventory</strong></td>
+<td>Item, Location, Quantity, Value (currency), Barcode</td>
+</tr>
+</tbody>
+</table>
+<p>The lists in brackets are <strong>Fixed list of options</strong> fields; change their choices in <strong>Manage
+fields</strong>. A barcode field has a camera <strong>Scan</strong> button on Android.</p>
+<h2 id="the-official-packs">The official packs</h2>
+<p><strong>Start from a template</strong> also has six bigger packs, made by Secluse. Each brings its own
+lookup lists (Status, Priority, Domain and so on), a few sample records to look at (delete them
+when you add your own), and scripts that arrive turned off. Each shows <strong>How to use it</strong> when you
+choose it.</p>
+<table>
+<thead>
+<tr>
+<th>Pack</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Agenda</strong></td>
+<td>Tasks, appointments, occasions and holidays, with reminders, repeats, a timer, and Today, Next 7, Overdue and Calendar views.</td>
+</tr>
+<tr>
+<td><strong>Projects</strong></td>
+<td>A project and the tasks that make it up, with estimated and actual minutes, and photos.</td>
+</tr>
+<tr>
+<td><strong>Subscription Tracker</strong></td>
+<td>Every repeating cost, what it adds up to in a year, and what to keep or cancel.</td>
+</tr>
+<tr>
+<td><strong>Shipment</strong></td>
+<td>Orders on their way, from purchase to delivery, with links to each carrier's tracking page.</td>
+</tr>
+<tr>
+<td><strong>Minimum Input</strong></td>
+<td>The same kind of reading again and again, with almost no typing.</td>
+</tr>
+<tr>
+<td><strong>Market Recommendations</strong></td>
+<td>Stock symbols you've heard about, with their prices since (needs a free Tiingo account).</td>
+</tr>
+</tbody>
+</table>
+<p>Packs share lists: import Agenda, then Projects, and Projects can use the <em>Status</em>, <em>Priority</em>
+and <em>Domain</em> tables Agenda made, with <strong>Use mine</strong> (see <a href="#importing-a-pack">Importing a pack</a>).</p>
+<p>There's no Passwords template on purpose: Secluse doesn't encrypt your data, so it isn't a
+safe place for passwords (see <a href="Known_Limitations.html">Known Limitations</a>).</p>
+<h2 id="your-own-templates">Your own templates</h2>
+<p><strong>Manage tables → Save as Template</strong> saves a table's fields, its <a href="Forms.html#form-layout">form layouts</a>,
+its views and its Filter Sets (not its records) as a template. It then appears next to the
+built-in ones in <strong>Start from a template</strong>, on every device.</p>
+<p>A table made from it gets the same fields, layouts, views and Filter Sets. Its dropdowns and links
+still point at the same tables as the original's (a <em>Status</em> dropdown uses your <em>Status</em> table).
+A form layout's child records lists are left out, since the new table has no children yet.</p>
+<p>A <a href="#template-packs">template pack</a> someone shared with you can be kept as a template too: choose
+<strong>Add to my templates</strong> when you import it. Choosing a template with several tables, records or
+scripts from <strong>Start from a template</strong> opens the same preview as importing a pack, so you see
+everything and choose what to do about names you already use.</p>
+<h2 id="template-packs">Template packs</h2>
+<p>A <strong>template pack</strong> is a file of ready-made tables you can share with someone else, or get from
+someone else: one or more tables with their fields, form layouts, views and Filter Sets, and,
+if the person who made it chose, some records and scripts. Packs are how Secluse tables travel
+between people; your own devices already share everything through the hub.</p>
+<h3 id="exporting-a-pack">Exporting a pack</h3>
+<p>In <strong>Manage tables</strong>, choose <strong>Export template pack</strong> next to a table.</p>
+<ul>
+<li><strong>Tables:</strong> the tables it links to (its dropdowns and links) and its child tables are ticked
+for you, so the pack works on its own. Untick any you don't want to send: a link to a table
+that isn't in the pack becomes a plain text field, and anything shown through that link
+(a lookup or a calculation) is left out. The screen tells you when that happens.</li>
+<li><strong>Include records:</strong> one tick per table, off to begin with. Tick it to send that table's
+records, for example a list of statuses, without sending your own entries in the main table.
+When any table's records are ticked, the screen reminds you that <strong>anyone you give the file to
+can read them</strong>.</li>
+<li><strong>Include views and Filter Sets:</strong> on to begin with. Form layouts always go.</li>
+<li><strong>Scripts:</strong> the scripts bound to the ticked tables are ticked.</li>
+<li><strong>Name, description, your name and How to use it</strong> (all but the name optional). How to use it
+is shown to whoever imports the pack.</li>
+</ul>
+<p>Then <strong>Save to a file</strong> (a <code>.secluse-pack</code> file) or <strong>Copy as text</strong> to paste into a message or
+a post.</p>
+<p><strong>A table icon</strong> goes with the pack, a picture you uploaded included: whoever imports the pack
+gets their own copy of it.</p>
+<p><strong>Never in a pack:</strong> styles (a view shows the default look where the pack is imported), pictures
+in Image fields, each device's own grid settings (column widths, sorting, column footers), and
+anything about your devices or your hub.</p>
+<h3 id="importing-a-pack">Importing a pack</h3>
+<p>In <strong>Manage tables</strong>, choose <strong>Import template pack</strong> (the download button at the top), then
+<strong>Choose a pack file…</strong> or <strong>Paste a pack…</strong>. Nothing is added until you've seen everything in
+the pack:</p>
+<ul>
+<li>its name, description, who made it, and <strong>How to use it</strong>;</li>
+<li>each table, with how many fields and records it has;</li>
+<li>how many form layouts, views and records come with it;</li>
+<li>each script, with its code.</li>
+</ul>
+<p><strong>Reviewed packs:</strong> a green <strong>Reviewed</strong> badge, with the review date, means this exact pack is
+one listed in the <a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">template pack catalog</a>:
+its scripts were read line by line, its records checked for anything personal, and the pack
+tried in Secluse. Secluse knows the packs reviewed up to its own version, without going online.
+Any other pack gets a short note instead: it may simply have been reviewed since your version
+came out (the catalog lists it), or been made by a friend. A pack changed in any way after its
+review, even exported again, loses the badge. <strong>Rate this pack</strong> opens its discussion in your
+browser. Scripts arrive turned off either way.</p>
+<p><strong>Add to my templates</strong> keeps the pack in <strong>Start from a template</strong> instead (or as well), on every
+device, to make its tables later.</p>
+<p><strong>When you already have a table with the same name</strong>, choose for that table:</p>
+<ul>
+<li><strong>Use mine:</strong> the pack's other tables link to your table instead of a new one. Offered only
+when your table has every field the pack's table has, with the same types. If the pack has
+records for it, only the ones you don't already have are added (matched on the record's
+label, such as its name).</li>
+<li><strong>Create as:</strong> make a new table under another name (Secluse suggests one, such as
+<em>Status 2</em>). Links, views and the pack's scripts follow the new name.</li>
+</ul>
+<p>Then choose <strong>Create the tables</strong>. If anything goes wrong partway, nothing is kept: the tables
+already made go to the <strong>Deleted</strong> section, and the scripts and records are removed.</p>
+<p><strong>Scripts arrive turned off.</strong> A script in a pack is code someone else wrote. Each one's event
+bindings are added but switched off, so nothing runs until you've read the script and turned its
+events on in <strong>Settings → Automation → Manage events</strong>. A view bar button is the exception: it
+shows in the bar, dimmed, and pressing it shows its script with <strong>Turn on and run</strong> (see
+<a href="Scripts_and_Events.html#view-bar-buttons">View bar buttons</a>). A script that uses the internet still
+needs <em>Allow scripts to use the internet</em> on each device; importing a pack never changes that. If
+the preview says a script <em>names a table in a way Secluse can't follow</em>, check it after a rename.</p>
+<p><strong>A newer pack:</strong> a pack made by a newer version of Secluse may need you to update first; the
+import says so.</p>
+<h2 id="sample-data">Sample data</h2>
+<p>To see every kind of field working before building your own tables, choose <strong>Explore with
+sample data</strong> on the first screen of a new install. See
+<a href="Getting_Started.html#the-first-screen">Getting Started</a>.</p>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Templates.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

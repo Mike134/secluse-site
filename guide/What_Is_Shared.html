@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Shared and What Is Not · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: What Is Shared and What Is Not.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/What_Is_Shared.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="What Is Shared and What Is Not · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: What Is Shared and What Is Not.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html" aria-current="page">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="what-is-shared-and-what-is-not">What Is Shared and What Is Not</h1>
+<p>Last Reviewed: 2026-11-28</p>
+<p>With a hub, some things you set up reach all your devices, and some stay on the device where you
+set them. <strong>Rule of thumb:</strong> anything about <em>your data and how it's organised</em> is shared;
+anything about <em>how this screen looks or what this device does</em> stays on the device. See
+<a href="Hub_and_Sync.html">Hub and Sync</a> for how syncing works.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Shared or per device</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Your records</strong></td>
+<td>Shared</td>
+<td>Merged field by field, so two devices can change the same record.</td>
+</tr>
+<tr>
+<td>Pictures in Image fields</td>
+<td>Shared</td>
+<td>Each device downloads a picture the first time it shows it.</td>
+</tr>
+<tr>
+<td><strong>Tables and fields</strong></td>
+<td>Shared</td>
+<td>Including field types, defaults, required and hidden fields, and links between tables.</td>
+</tr>
+<tr>
+<td>Table names, descriptions and icons</td>
+<td>Shared</td>
+<td>Manage tables. An uploaded icon's picture travels like a record's picture.</td>
+</tr>
+<tr>
+<td>A table's Calendar field, Calendar title and <em>Sort by</em></td>
+<td>Shared</td>
+<td>Manage tables.</td>
+</tr>
+<tr>
+<td>Deleted tables and fields (the <strong>Deleted</strong> sections)</td>
+<td>Shared</td>
+<td>Restoring or permanently deleting reaches every device.</td>
+</tr>
+<tr>
+<td>Sidebar groups</td>
+<td>Shared</td>
+<td>Which tables are in which group, and their order.</td>
+</tr>
+<tr>
+<td>Which sidebar groups are collapsed</td>
+<td>Per device</td>
+<td></td>
+</tr>
+<tr>
+<td>The table open when you closed Secluse</td>
+<td>Per device</td>
+<td>Secluse opens it again next time.</td>
+</tr>
+<tr>
+<td><strong>Grid</strong>: column widths, order, hidden and frozen columns, wrap</td>
+<td>Per device</td>
+<td>The column menu. <strong>Restore default view</strong> resets them on this device.</td>
+</tr>
+<tr>
+<td><strong>Grid</strong>: sort, filter, grouping, column footers and <strong>Use Color</strong></td>
+<td>Per device</td>
+<td>The column menu.</td>
+</tr>
+<tr>
+<td><strong>Filter Sets</strong></td>
+<td>Shared</td>
+<td>The buttons on the view bar, and the filters List, Kanban and Calendar can use.</td>
+</tr>
+<tr>
+<td><strong>List and Kanban views</strong></td>
+<td>Shared</td>
+<td>Including a view's own Filter and Form choices.</td>
+</tr>
+<tr>
+<td><strong>Form layouts</strong> (a table's forms)</td>
+<td>Shared</td>
+<td>Manage tables → Form layout, or Edit form layout in a form. Which sections are open is not kept.</td>
+</tr>
+<tr>
+<td>The Calendar's <strong>Lists</strong> (which tables it shows)</td>
+<td>Shared</td>
+<td>Including the Form each table opens with, and the Calendar's Style.</td>
+</tr>
+<tr>
+<td>The Filter the Calendar applies to each table</td>
+<td>Per device</td>
+<td>Calendar → Lists.</td>
+</tr>
+<tr>
+<td><strong>Theme</strong></td>
+<td>Shared</td>
+<td>Settings → Appearance.</td>
+</tr>
+<tr>
+<td>Background, accent and font colors</td>
+<td>Shared</td>
+<td>Settings → Appearance.</td>
+</tr>
+<tr>
+<td>Font</td>
+<td>Shared</td>
+<td>A font installed on one Windows PC shows only on devices that have it too; Android uses the default.</td>
+</tr>
+<tr>
+<td>Fonts you add from a file</td>
+<td>Shared</td>
+<td>Each device gets the file through the hub the next time Secluse starts.</td>
+</tr>
+<tr>
+<td>Font size</td>
+<td>Per device</td>
+<td>So a phone and a large monitor can differ.</td>
+</tr>
+<tr>
+<td>Sidebar color</td>
+<td>Shared</td>
+<td>Settings → Appearance → Sidebar.</td>
+</tr>
+<tr>
+<td>Sidebar group header size, sidebar divider</td>
+<td>Per device</td>
+<td>Settings → Appearance → Sidebar.</td>
+</tr>
+<tr>
+<td><strong>Styles</strong>, and which style each table, List view and form uses</td>
+<td>Shared</td>
+<td>Settings → Appearance → Styles. Row stripes are part of a style. Sizes are percentages of each device's own font size and row heights.</td>
+</tr>
+<tr>
+<td>Grid row heights</td>
+<td>Per device</td>
+<td>Settings → Appearance.</td>
+</tr>
+<tr>
+<td>Calendar text size and wrapping</td>
+<td>Per device</td>
+<td>Settings → Appearance → Calendar.</td>
+</tr>
+<tr>
+<td><strong>Scripts</strong>, event bindings and scheduled events</td>
+<td>Shared</td>
+<td>Including which devices a scheduled event runs on.</td>
+</tr>
+<tr>
+<td>Whether scheduled events run here in the background</td>
+<td>Per device</td>
+<td>Settings → Automation.</td>
+</tr>
+<tr>
+<td>Whether scripts may use the internet here</td>
+<td>Per device</td>
+<td>Settings → Automation. Off until you turn it on.</td>
+</tr>
+<tr>
+<td>Templates you saved</td>
+<td>Shared</td>
+<td>The built-in templates come with the app.</td>
+</tr>
+<tr>
+<td>Tables imported from a template pack</td>
+<td>Shared</td>
+<td>They're ordinary tables once imported. The pack file itself isn't synced.</td>
+</tr>
+<tr>
+<td>Backup settings (a device on its own)</td>
+<td>Per device</td>
+<td>With a hub, the Hub makes the backups.</td>
+</tr>
+<tr>
+<td>Retired devices, purges, each device's last full sync</td>
+<td>Shared</td>
+<td>Settings → Maintenance → Data maintenance.</td>
+</tr>
+<tr>
+<td>Notification, camera, location and file permissions</td>
+<td>Per device</td>
+<td>Granted in Windows or Android.</td>
+</tr>
+<tr>
+<td>The search index</td>
+<td>Not synced</td>
+<td>Each device builds its own.</td>
+</tr>
+<tr>
+<td>The hub pairing</td>
+<td>Not synced</td>
+<td>Each device is paired on its own.</td>
+</tr>
+<tr>
+<td>Backup files and restore safety copies</td>
+<td>Not synced</td>
+<td>They stay in the folder where they were made.</td>
+</tr>
+<tr>
+<td>The Hub's own settings</td>
+<td>Not synced</td>
+<td>Set in the Secluse Hub app.</td>
+</tr>
+</tbody>
+</table>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/What_Is_Shared.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

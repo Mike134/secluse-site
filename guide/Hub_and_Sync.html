@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub and Sync · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Hub and Sync.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Hub_and_Sync.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Hub and Sync · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Hub and Sync.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html" aria-current="page">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="hub-and-sync">Hub and Sync</h1>
+<p>Last Reviewed: 2026-10-04</p>
+<p>Keeping several devices in sync takes two programs:</p>
+<ul>
+<li><strong>Secluse</strong>, the app you use on each device (Windows and Android).</li>
+<li><strong>Secluse Hub</strong> (the hub), which runs on one Windows PC. It keeps a shared copy of your data,
+and every device, including Secluse on the Hub PC itself, connects to it over your home
+network. Changes travel between devices through the hub, encrypted.</li>
+</ul>
+<p>A single device doesn't need a hub.</p>
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li>The hub keeps its own complete copy of your data, so devices don't need to be on at the
+same time: each one catches up with the hub whenever it can reach it.</li>
+<li><strong>If the hub can't be reached</strong> (the PC is off, or a device is away from home), nothing
+breaks: each device keeps working and keeps its changes, and everything catches up by itself
+once the hub is reachable again.</li>
+<li><strong>Only one hub per group of devices,</strong> on a Windows PC. Android can't run the hub.</li>
+<li><strong>Put the hub on the PC that's on your home network the most.</strong></li>
+</ul>
+<h3 id="how-sync-behaves">How sync behaves</h3>
+<ul>
+<li><strong>Changes merge field by field.</strong> Two devices changing <em>different</em> fields of the same record,
+even while offline, merge cleanly.</li>
+<li><strong>The same field changed on two offline devices:</strong> the later change wins, without asking.</li>
+<li><strong>A device catches up as soon as it can reach the hub:</strong> Wi-Fi back, Secluse reopened, a VPN
+turned off.</li>
+<li><strong>With Secluse closed,</strong> a phone (on Wi-Fi) or a PC stays connected, so changes from your
+other devices (a new reminder, a snooze) still arrive within seconds: see
+<a href="#staying-connected-with-secluse-closed">Staying connected with Secluse closed</a>.</li>
+<li><strong>New or changed tables and fields</strong> reach every device too, in order. A device that was
+off may show a new table a moment after it reconnects.</li>
+<li><strong>Permanently delete</strong> (in Manage tables and Manage fields) waits until this device has
+connected to the hub since the item was deleted, so no device can bring it back.</li>
+</ul>
+<h3 id="staying-connected-with-secluse-closed">Staying connected with Secluse closed</h3>
+<p>So that a reminder set on another device still reaches each device and comes on time, Secluse
+stays connected to the hub with the app closed. It's on unless you turn it off, in <strong>Settings →
+Automation → Background processes → Stay connected to the Hub</strong>.</p>
+<p><strong>On Windows</strong> it's a switch. While Secluse is closed, a hidden Secluse process stays connected;
+it starts within a minute of closing Secluse, and steps aside when you open it again. It's started
+by the background task, so it needs <strong>Run scheduled events while Secluse is closed</strong> on (see
+<a href="Scripts_and_Events.html#running-in-the-background">Scripts and Events</a>). In Task Manager it shows
+as a second <em>secluse.exe</em>.</p>
+<p><strong>On Android</strong> Android normally stops an app's connections once it's closed. Choose:</p>
+<ul>
+<li><strong>On home Wi-Fi</strong> (the usual choice): connected while the phone is on Wi-Fi. Away from home the
+hub can't be reached anyway, so Secluse stops trying until the phone is back on Wi-Fi.</li>
+<li><strong>Always:</strong> keeps trying on mobile data too, for a phone that reaches your home network from
+outside (through a VPN, for example).</li>
+<li><strong>Off:</strong> Secluse syncs only while it's open. A change made on another device reaches the phone
+the next time Secluse is opened there.</li>
+</ul>
+<p>While it's on:</p>
+<ul>
+<li>Android shows a quiet <strong>Secluse</strong> notification, <em>Connected to the Hub</em>, with no sound. Android
+requires it for an app that stays connected. To hide it, long-press it and turn off <strong>Hub
+connection</strong> (Secluse keeps working).</li>
+<li>After a restart or an update, Secluse reconnects by itself, without being opened.</li>
+<li>Allow Secluse to ignore battery optimization when the card asks, or Android may stop the
+connection.</li>
+</ul>
+<p><strong>Check in with the Hub while closed</strong> (Android) sets how often the phone makes sure the
+connection is still alive while Secluse is closed: every 20 seconds, 1 minute (the usual
+choice), 5 minutes or 15 minutes. While connected, changes arrive at once whichever you choose.
+Less often saves battery, but if the connection drops without warning, for example when the Hub
+PC goes to sleep, the phone notices later, up to twice the time you chose. A reminder set on
+another device in that gap reaches the phone once it reconnects. On screen, Secluse always
+checks every 20 seconds.</p>
+<h3 id="images">Images</h3>
+<p>Pictures travel differently from other fields:</p>
+<ul>
+<li>The fact that a record has a picture syncs straight away, like any field.</li>
+<li>The picture itself is kept on the hub, and each device downloads it the first time it shows
+it.</li>
+<li>If the hub can't be reached when you add a picture, it stays on that device only until you
+open that record's picture again while connected.</li>
+</ul>
+<h3 id="vpns">VPNs</h3>
+<p>A VPN can only pause sync; it never puts data at risk.</p>
+<ul>
+<li><strong>A device on a VPN</strong> usually can't reach the hub, because the hub's address is on your home
+network. Its changes wait and go through when the VPN is off.</li>
+<li><strong>The Hub PC on a VPN:</strong> some VPNs block home-network traffic (&quot;kill switch&quot; or &quot;block LAN&quot;
+settings). While that's on, no device can reach the hub. Check that setting if you use a VPN
+on the Hub PC.</li>
+</ul>
+<h3 id="what-syncs-and-what-stays-on-one-device">What syncs and what stays on one device</h3>
+<p>Some things reach every device and some stay on the device where you set them: see
+<a href="What_Is_Shared.html">What Is Shared and What Is Not</a>.</p>
+<p><strong>Not synced at all:</strong> the search index, the hub pairing, cached pictures, backup files and
+restore safety copies, and Secluse Hub's own settings.</p>
+<p><strong>Rule of thumb:</strong> anything about <em>your data and how it's organised</em> is shared; anything about
+<em>how this screen looks or what this device does</em> is per device.</p>
+<h2 id="pairing-a-device">Pairing a device</h2>
+<p>A device only syncs with a hub it has been <strong>paired</strong> with; the hub refuses everything else.
+Pairing is the one task that uses both programs.</p>
+<ol>
+<li><strong>On the Hub PC,</strong> open Secluse Hub and choose <strong>Pair a device</strong>. It shows a <strong>6-digit
+code</strong>, the hub's <strong>address</strong> (for example <code>192.168.1.50:1340</code>) and a <strong>QR code</strong>. The code
+works once and expires after 5 minutes (<strong>New code</strong> makes another).</li>
+<li><strong>On the device,</strong> in Secluse: <strong>Settings → Hub and sync → Pair with a hub…</strong> (or <strong>Connect
+to a hub…</strong> on a new install's first screen). On Android you can <strong>Scan the QR code</strong>;
+otherwise type the address and the code, then <strong>Pair</strong>.</li>
+<li>When it says <strong>Paired with the hub</strong>, close and reopen Secluse. Secluse Hub lists the device
+under <strong>Paired devices</strong>.</li>
+</ol>
+<p><strong>What happens to the device's data:</strong></p>
+<ul>
+<li><strong>The first device fills the hub.</strong> If the hub is empty, the device's tables become the
+hub's data.</li>
+<li><strong>Every later device takes the hub's data.</strong> If the hub already has data, Secluse asks:
+<strong>Use the hub's data…</strong> replaces what's on this device with a copy of the hub's (a safety
+copy of this device's data is saved first); <strong>Don't join</strong> leaves the device as it was, on
+its own. Two separate sets of data are never mixed. The change happens the next time
+Secluse opens. Pictures come from the hub as they're needed, and <strong>Undo last restore</strong> puts
+the device's previous data back.</li>
+</ul>
+<p><strong>A mistyped code</strong> is caught before anything is sent. After 5 wrong tries the hub drops that
+code; start again at <strong>Pair a device</strong>.</p>
+<h2 id="in-secluse-hub-on-the-hub-pc">In Secluse Hub (on the Hub PC)</h2>
+<p>Secluse Hub is installed by the Secluse installer (the <em>Secluse Hub</em> part). With <strong>Start the
+Hub when I sign in to Windows</strong> on, it starts at sign-in and waits in the system tray. It runs
+the <strong>hub server</strong>, the background process devices actually connect to.</p>
+<ul>
+<li><strong>Tray icon:</strong> <img src="images/icons/Secluse_Hub.png" alt="" width="22" align="absmiddle">  click it to open the window; right-click for <strong>Open</strong>, <strong>Restart hub server</strong>
+and <strong>Quit Hub</strong>. Closing the window only hides it. <strong>Quit Hub</strong> closes Secluse Hub but
+leaves the hub server running; opening Secluse Hub again reconnects to it. Opening it a
+second time just brings its window forward.</li>
+<li><strong>Status:</strong> whether the hub server is running, its port, how long it's been up, the size of
+its data and its <strong>Restore ID</strong>, with <strong>Start</strong>, <strong>Stop</strong> and <strong>Restart</strong>. <strong>Change port</strong>
+moves it from the default 1340; Windows Firewall must allow the new port, and paired devices
+need <strong>Pair again</strong> afterwards.</li>
+<li><strong>Paired devices:</strong> every device allowed to sync, when it was paired and last connected, and
+<strong>Pair a device</strong>. <strong>Remove</strong> stops that device syncing at once, until it's paired again.</li>
+<li><strong>Connected devices:</strong> who is connected right now, by name.</li>
+<li><strong>Log:</strong> the hub's own log.</li>
+<li><strong>Hub backups</strong> and <strong>Restore:</strong> see <a href="Backup_and_Restore.html">Backup and Restore</a>.</li>
+<li><strong>Windows setup:</strong> <strong>Start the Hub when I sign in to Windows</strong>, and whether Windows Firewall
+lets your other devices reach the hub. If not, <strong>Allow through Windows Firewall</strong> fixes it
+after one Windows permission prompt (private networks only). If this PC's network is set to
+<strong>Public</strong>, the card says so: Windows blocks other devices on a public network, so set your
+home network to <em>Private</em> in Windows Settings.</li>
+<li><strong>Alerts:</strong> if the hub server stops unexpectedly, Secluse Hub restarts it; after 5 failed
+restarts in a row it stops trying. You get a Windows notification when that happens, or when
+a device's background checks keep failing (at most once every 4 hours per problem). The card
+lists current problems, turns the notifications on or off, and <strong>Send test notification</strong>
+shows what one looks like. With <strong>Start the Hub when I sign in to Windows</strong> on, Secluse Hub
+is back at the next sign-in if it was closed.</li>
+<li><strong>About and updates</strong>, <strong>User Guide</strong> and <strong>Open-source licences</strong>, as in Secluse.</li>
+</ul>
+<h2 id="in-secluse-on-each-device">In Secluse (on each device)</h2>
+<h3 id="settings--hub-and-sync">Settings → Hub and sync</h3>
+<p>Shows which hub this device uses.</p>
+<ul>
+<li><strong>Leave this hub</strong> makes the device work on its own again (nothing on it is deleted).</li>
+<li><strong>Pair again…</strong> re-pairs it, for example after Secluse Hub was reinstalled.</li>
+</ul>
+<h3 id="if-a-devices-data-looks-wrong">If a device's data looks wrong</h3>
+<p><strong>Settings → Backup and restore → Take the hub's data…</strong> replaces it with the hub's. Anything
+on it that hadn't reached the hub yet is kept in the safety copy saved first. The same choice
+appears on the <strong>Restore required</strong> screen (see <a href="Backup_and_Restore.html">Backup and Restore</a>).</p>
+<h3 id="data-maintenance">Data maintenance</h3>
+<p><strong>Settings → Maintenance → Data maintenance</strong> shows how much old information could be cleaned
+out safely, and does it when you ask. Nothing is deleted until you press <strong>Purge now</strong>.</p>
+<ul>
+<li><strong>Schema history:</strong> the newest change to tables and fields that every device already has.</li>
+<li><strong>Deleted records:</strong> the point before which deleted records could be removed without any
+restore or returning device bringing them back. It's held back by the device that synced
+fully longest ago, and by the oldest backup you could still restore.</li>
+<li>Either card says <strong>Not ready</strong>, and why, when a device has never synced fully, a device is
+stuck on a change, no backup exists, or the hub can't be reached.</li>
+<li><strong>Hub backups:</strong> the last hub backup and the oldest one kept.</li>
+<li><strong>Devices:</strong> every device that has used the data, with its last full sync, last backup and
+progress. A device records its &quot;last full sync&quot; when it connects to the hub (at most every
+10 minutes). <strong>Retire</strong> a device you no longer use, so it stops holding things back (on every
+device); <strong>Bring back</strong> undoes it, and should be done before that device connects again. The
+hub can't be retired.</li>
+<li><strong>Purge now</strong> permanently removes what the cards say is safe to remove. It asks first and
+can't be undone: only a backup made beforehand can bring anything back. Every device and the
+hub apply it themselves the next time they're open and connected, then compact their data
+file to free the space. <strong>Recent purges</strong> shows what each device reported. A deleted table or
+field that can still be restored is never purged.</li>
+</ul>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Hub_and_Sync.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

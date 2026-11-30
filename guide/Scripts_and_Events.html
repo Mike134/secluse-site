@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripts and Events · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Scripts and Events.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Scripts_and_Events.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Scripts and Events · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Scripts and Events.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html" aria-current="page">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="scripts-and-events">Scripts and Events</h1>
+<p>Last Reviewed: 2026-10-26</p>
+<p>Scripts are small pieces of JavaScript that run when something happens in Secluse: a record
+is saved, a button is pressed, a schedule comes round.</p>
+<ul>
+<li><strong>Writing scripts:</strong> open <strong>Scripts</strong> <img src="images/icons/Scripts.png" alt="" width="22" align="absmiddle"> in the sidebar.</li>
+<li><strong>Saving:</strong> like a record's form, the editor saves when you leave it (the back arrow,
+Android's back, or closing Secluse). <strong>Cancel</strong>, next to <em>Edit Script</em>, leaves without saving
+after asking. A script needs a name before it can be saved.</li>
+<li><strong>Running them:</strong> bind a script to an event in <strong>Settings → Automation</strong> (see
+<a href="#binding-a-script">Binding a script</a>).</li>
+<li>Scripts and their bindings reach every device.</li>
+</ul>
+<h2 id="the-language">The language</h2>
+<p>Scripts are ordinary JavaScript: <code>Math</code>, <code>JSON</code>, <code>Date</code>, string, array and object methods,
+regular expressions, <code>if</code>, loops and functions all work as usual. For the language itself, see
+MDN's <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference">JavaScript reference</a>.</p>
+<p>Secluse adds the commands below. There's nothing else: no <code>console.log</code>, no calling other
+scripts, and no internet unless you allow it (see <a href="#web-requests">Web requests</a>). A script
+runs for at most <strong>5 seconds</strong> and can't wait for anything (no <code>setTimeout</code>, no promises).
+Changes a script makes are saved only if it finishes without an error.</p>
+<p>When a script run by an event fails or runs out of time, a message opens naming the script and
+showing the error. It stays until you close it. You can select the text, or click <strong>Copy</strong> to put
+the script's name and the whole error on the clipboard, ready to paste into a note or a report.</p>
+<h2 id="what-a-script-can-do">What a script can do</h2>
+<pre><code class="language-javascript">// The record the script was started from (a form, a button or a record event);
+// null for a scheduled script, a view bar button, or a button with no record.
+record.get('Field Name')        // read a field
+record.set('Field Name', value) // change a field
+record.save()                   // save the changes
+record.delete()                 // delete the record, as the grid's trash can does
+record.fields()                 // the fields to copy into a new record, as an object:
+                                //   skips fields with &quot;Carry value forward&quot; turned off; includes id
+record.fields({all: true})      // every field
+record.nextOccurrence('Start', 'Timeframe', 'When', 'End')
+                                // {start, end} of the next occurrence, or null if there isn't one;
+                                //   the End field is optional (see Reminders and Timers);
+                                //   skips missed occurrences unless the record's When says not to,
+                                //   or you add {skipMissed: false} (or true) as the last argument
+
+// Any table, by the name shown in the sidebar.
+table('Table Name').all()                // every record, as objects
+table('Table Name').find({Status: 'open'}) // records whose fields equal these values
+table('Table Name').create({Name: 'x'})  // add a record (saved when the script finishes)
+table('Table Name').update(id, {Name: 'y'}) // change these fields of the record with this id,
+                                         //   leaving the others as they are (saved when the script finishes)
+
+// Only in a view bar button's script (null in every other script).
+view.records()                 // the records the open view shows, in its order, after its Filter Set
+
+notify('message')              // a message on screen, or a Windows/Android notification
+                               //   when Secluse is in the background
+navigate.to('Table Name')      // open a table
+navigate.toRecord(record)      // open a record's form
+closeForm()                    // close the form the script was started from, when it finishes
+confirm('Question?')           // ask Yes or No: true for Yes; the script waits for the answer
+confirm('Question?', {yes: 'Cancel the series', no: 'Just this one'})
+                               //   with your own button names
+
+deviceId()                     // this device's name, e.g. &quot;OFFICE-PC&quot;
+localTime()                    // the local time, e.g. &quot;2:53:03 PM&quot;
+localTime.iso()                // the same moment as &quot;YYYY-MM-DD HH:MM:SS&quot;
+
+readFileFirstLine('C:\\some\\path.txt')          // a file's first line
+readFileLines('C:\\some\\path.txt', 5)           // its first 5 lines, as an array (0 = all)
+writeFile('C:\\some\\path.txt', 'one\ntwo')      // replace a file's contents
+
+httpGet('https://example.com/data')              // a web page or service's reply, as text
+httpGet(url, {headers: {Authorization: 'Token abc'}})  // with request headers
+</code></pre>
+<h3 id="tables-and-fields-by-name">Tables and fields by name</h3>
+<ul>
+<li><strong>Tables and fields are named the way you named them:</strong> the table's name in the sidebar,
+and each field's name on the form. Capitals and spaces around the name don't matter:
+<code>record.get('last modified')</code> reads <em>Last Modified</em>.</li>
+<li><strong>Records come back as objects with a property per field,</strong> named the same way, plus <code>id</code>,
+the record's number. For a name with a space in it, use brackets:
+<code>rows[0]['Last Modified']</code>, or <code>rows[0].Status</code> for one without.</li>
+<li><strong>Dropdowns read and write the text you see,</strong> not a hidden number:
+<code>record.get('Status')</code> gives <code>'closed'</code>, and <code>record.set('Status', 'open')</code> picks <em>open</em>
+(capitals don't matter). The same goes for <code>find()</code>, <code>create()</code> and <code>update()</code>. A value that isn't one of
+the dropdown's choices stops the script with <em>&quot;… isn't one of the choices for …&quot;</em>.</li>
+<li><strong>True/False fields are real booleans:</strong> <code>record.get('Paid')</code> is <code>true</code> or <code>false</code>, so
+<code>if (record.get('Paid'))</code> works. <code>set()</code>, <code>find()</code>, <code>create()</code> and <code>update()</code> take <code>true</code>/<code>false</code> (or
+<code>1</code>/<code>0</code>).</li>
+<li><strong>Calculated fields</strong> (formulas, values shown from a linked record, totals from child or
+linked records) read the same as in the grid, and <code>find()</code> can match them. A script can't
+set one: Secluse works it out. After <code>record.set()</code>, reading a formula gives the new result.</li>
+<li><strong>Fields that link to other records</strong> (<em>Belongs to</em>, <em>Link to several records</em>) hold the
+linked record's <code>id</code> (or a list of them).</li>
+<li><strong>A name that doesn't exist</strong> stops the script with <em>&quot;This table has no field called …&quot;</em>
+(or <em>&quot;No table named … found&quot;</em>). Names are unique within a table and among tables, so a
+name always means one thing. If two devices create the same name while apart, the script
+stops with <em>&quot;More than one … is called …&quot;</em> instead of guessing: rename one, and Health
+warns about it until then.</li>
+</ul>
+<p><strong>Example:</strong> stamp the time every time a record is saved, from a <strong>Record saved</strong> binding:</p>
+<pre><code class="language-javascript">record.set('Last Modified', localTime.iso());
+record.save();
+</code></pre>
+<p><strong>Example:</strong> change many records at once, from a button or a schedule. <code>update()</code> takes the
+<code>id</code> that <code>all()</code> and <code>find()</code> give each record; an id that isn't there (or was deleted)
+stops the script with <em>&quot;No record …&quot;</em>, and nothing it changed is saved:</p>
+<pre><code class="language-javascript">var rows = table('Tasks').find({Status: 'open'});
+for (var i = 0; i &lt; rows.length; i++) {
+  table('Tasks').update(rows[i].id, {Status: 'closed'});
+}
+notify('Closed ' + rows.length + ' task(s)');
+</code></pre>
+<p><strong>Use <code>localTime()</code> for the current time,</strong> never <code>new Date()</code> or <code>Date.now()</code>: the script
+engine doesn't know your time zone, so they can be hours out. <code>Date</code> is fine for calculations
+on a date you already have.</p>
+<p><strong><code>deviceId()</code></strong> lets one script behave differently per device, for example
+<code>notify('Ran on ' + deviceId() + ' at ' + localTime())</code>.</p>
+<h3 id="files">Files</h3>
+<p>The three file commands use exactly the path given, on the device the script runs on, with
+the same permissions as any other program there.</p>
+<ul>
+<li>
+<p><code>writeFile</code> always replaces the whole file (it never adds to it). To add a line, read the
+lines with <code>readFileLines</code>, add yours, and write them all back joined with <code>\n</code>.</p>
+</li>
+<li>
+<p><strong>On success,</strong> <code>writeFile</code> returns nothing. <strong>On any failure</strong> (a missing file, no
+permission, a missing folder…), all three return the error message inside <code>&lt;&lt;</code> and <code>&gt;&gt;</code>,
+for example <code>&lt;&lt;PathNotFoundException: …&gt;&gt;</code>:</p>
+<pre><code class="language-javascript">var result = writeFile(path, text);
+if (result) {
+  // failed: result is the error message
+} else {
+  // succeeded
+}
+</code></pre>
+<p>For the read commands, check <code>result.startsWith('&lt;&lt;')</code>. An empty file gives <code>''</code> or <code>[]</code>,
+not an error.</p>
+</li>
+</ul>
+<h3 id="web-requests">Web requests</h3>
+<p><code>httpGet</code> asks a web address for its reply, for example a price service for today's stock
+prices, and gives the script the reply as text (use <code>JSON.parse</code> on a JSON reply).</p>
+<ul>
+<li><strong>Off until you allow it, on each device:</strong> <strong>Settings → Automation → Allow scripts to use
+the internet on this device.</strong> Scripts and their bindings reach every device, but the
+switch doesn't, so a script can use the internet only where you've turned it on. With it
+off, <code>httpGet</code> returns <code>&lt;&lt;Scripts can't use the internet on this device: …&gt;&gt;</code>.</li>
+<li><strong>Only where the script says:</strong> Secluse requests exactly the address written, with the
+headers given, and adds nothing about you or your data. A redirect is followed only to the
+same site. <code>http://</code> and <code>https://</code> addresses work; with <code>http://</code>, anything in the request
+(a key, say) crosses the internet unencrypted, so use <code>https://</code> when the service has it.</li>
+<li><strong>Errors come back as text,</strong> like the file commands: <code>&lt;&lt;HTTP 401 Unauthorized: …&gt;&gt;</code> (the
+service's own explanation follows the colon), <code>&lt;&lt;Timed out after 20 seconds&gt;&gt;</code>, or the
+network's error. Check <code>result.startsWith('&lt;&lt;')</code>.</li>
+<li><strong>Waiting doesn't count</strong> toward the 5 seconds: a script waits for each reply as long as it
+takes, up to the limits below.</li>
+<li><strong>Limits, per run of a script:</strong> each request 20 seconds, 25 requests and 60 seconds of
+waiting in all, and a reply of at most 2 MB.</li>
+<li><strong>A key from a service</strong> (most price services give one free) can go in the address or a
+header, as the service says. It's part of the script, so it reaches every device with it.</li>
+<li><strong>Scheduled scripts</strong> can use it too, on devices with the switch on. On Android, a request
+can fail while the phone is asleep; it comes back as an error like any other.</li>
+</ul>
+<p><strong>Example:</strong> a button that sets a record's price from a service that answers with JSON:</p>
+<pre><code class="language-javascript">var reply = httpGet('https://prices.example.com/quote?symbol=' + record.get('Symbol') + '&amp;key=abc');
+if (reply.indexOf('&lt;&lt;') === 0) {
+  notify('No price: ' + reply);
+} else {
+  record.set('Price', JSON.parse(reply).price);
+  record.save();
+}
+</code></pre>
+<h2 id="binding-a-script">Binding a script</h2>
+<p>In Settings → Automation</p>
+<ul>
+<li><strong>Manage events</strong>: for one table. Choose the table, then the
+event; for <strong>Field changed</strong> also the field, for <strong>Button clicked</strong> the button field, and for
+<strong>Timer started</strong> or <strong>Timer stopped</strong> the Timer field. For a <strong>View bar button</strong>, a label
+and an optional icon (see <a href="#view-bar-buttons">View bar buttons</a>).</li>
+<li><strong>Scheduled events</strong>: not tied to a table.
+<ul>
+<li><strong>When Secluse opens</strong> (<code>app_launch</code>), or</li>
+<li><strong>A repeating schedule:</strong> every N minutes, hours, days or weeks (at least 5 minutes),
+optionally from a starting date and time (for example <em>every day starting at 8:00</em>).
+Without a start, it counts from when the binding was created or last ran.</li>
+</ul>
+</li>
+<li><strong>Each scheduled binding has a device checklist:</strong> <em>All</em>, or a box per device. <strong>A binding
+with no device ticked does nothing anywhere.</strong> This is on purpose: otherwise a script that
+changes data would run once on every device, instead of once.</li>
+<li><strong>If a schedule falls far behind</strong> (the device was off), it doesn't run every missed time: it
+jumps to the current one and tells you it skipped ahead.</li>
+</ul>
+<h2 id="when-each-event-happens">When each event happens</h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Happens when</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Form opened (<code>form_opened</code>)</td>
+<td>A record's form opens</td>
+<td>Every time, before anything is changed</td>
+</tr>
+<tr>
+<td>Form closed (<code>form_closed</code>)</td>
+<td>The form closes</td>
+<td>Saved or not</td>
+</tr>
+<tr>
+<td>Record created (<code>record_created</code>)</td>
+<td>A new record is saved for the first time</td>
+<td>Only for new records</td>
+</tr>
+<tr>
+<td>Record updated (<code>record_updated</code>)</td>
+<td>An existing record is saved</td>
+<td>From the form or a grid edit; even if nothing changed</td>
+</tr>
+<tr>
+<td>Field changed (<code>field_changed</code>)</td>
+<td>A field's new value is saved</td>
+<td>Per field. In the form, only when the value really changed; in the grid, whenever you edit that cell. For a new record, every field that has a value (a default value counts), since empty to a value is a change. With <strong>Save as soon as this changes</strong>, it happens the moment you pick a value (for a typed date, when you finish typing it)</td>
+</tr>
+<tr>
+<td>Record saved (<code>record_saved</code>)</td>
+<td>Any save</td>
+<td>After <em>created</em> or <em>updated</em>: the one event every save has</td>
+</tr>
+<tr>
+<td>Record deleted (<code>record_deleted</code>)</td>
+<td>A record is deleted, from the grid or the form</td>
+<td>After the deletion</td>
+</tr>
+<tr>
+<td>Button clicked (<code>button_clicked</code>)</td>
+<td>A button field is pressed</td>
+<td>Unsaved changes in the form are saved first, so the script sees them; a new record is created first. If a required field is empty, the script doesn't run</td>
+</tr>
+<tr>
+<td>Timer started (<code>timer_started</code>)</td>
+<td>A Timer field's <strong>Start</strong> is clicked, in the form or the grid</td>
+<td>After the start is saved</td>
+</tr>
+<tr>
+<td>View bar button (<code>view_bar_button</code>)</td>
+<td>Its button in the view bar is pressed</td>
+<td><code>record</code> is null; <code>view.records()</code> gives the records the open view shows</td>
+</tr>
+<tr>
+<td>Timer stopped (<code>timer_stopped</code>)</td>
+<td>A Timer field's <strong>Stop</strong> is clicked, in the form or the grid</td>
+<td>After the stop is saved, so the Timer's total already includes this session. <strong>Reset</strong> fires neither</td>
+</tr>
+<tr>
+<td>When Secluse opens (<code>app_launch</code>)</td>
+<td>Secluse starts</td>
+<td>A scheduled event</td>
+</tr>
+<tr>
+<td>A repeating schedule</td>
+<td>The interval comes round</td>
+<td>A scheduled event</td>
+</tr>
+</tbody>
+</table>
+<h3 id="view-bar-buttons">View bar buttons</h3>
+<p>A <strong>View bar button</strong> binding puts a button in the table's view bar, after its views and before
+its Filter Sets, in every view of the table (Grid, List and Kanban). Pressing it runs the script
+once, for the whole view rather than one record:</p>
+<ul>
+<li><code>view.records()</code> gives the records the open view shows, in its order: after its Filter Set
+(in the Grid, after its column filters), the rows inside groups included.</li>
+<li><code>record</code> is null.</li>
+<li>The button shows a spinner while the script runs, and can't be pressed again until it's done.</li>
+<li>To ask before changing anything, use <code>confirm()</code> in the script:</li>
+</ul>
+<pre><code class="language-javascript">const shown = view.records();
+if (confirm('Update ' + shown.length + ' records?')) {
+  for (const r of shown) table('Stocks').update(r.id, {Checked: localTime.iso()});
+  notify('Updated ' + shown.length);
+}
+</code></pre>
+<p><strong>Label and icon</strong> (the pencil beside the binding in Manage events) changes the button. Right-click (Windows) or
+long-press (Android) the button to open <strong>Manage events</strong>.</p>
+<p><strong>A turned-off button stays in the bar, dimmed.</strong> Pressing it shows the script it runs, with
+<strong>Turn on and run</strong> and <strong>Cancel</strong>. A template pack's buttons arrive like this, so you read the
+script once before it runs.</p>
+<p><strong>The order, when one save sets off several:</strong> saving an existing record gives <em>Record
+updated</em>, then <em>Field changed</em> for each changed field (in field order), then <em>Record saved</em>.
+Saving a new record gives <em>Record created</em>, then <em>Field changed</em> for each field that has a
+value (in field order), then <em>Record saved</em>. A copy counts as a new record, so its filled fields
+run their <em>Field changed</em> scripts too.</p>
+<h2 id="running-in-the-background">Running in the background</h2>
+<p>Scheduled scripts and <a href="Reminders_and_Timers.html">recurring reminders</a> also run when Secluse
+isn't open. That needs a one-time setup on each device:</p>
+<ul>
+<li><strong>Android:</strong> reminders use an exact alarm, to the second. The permission for it is asked for
+the first time Secluse starts; on most phones it's already allowed and nothing appears. If an
+<em>Alarms &amp; reminders</em> screen opens, allow it. (Some phones don't show the small alarm icon in
+the status bar that normally appears; that's only cosmetic.)</li>
+<li><strong>Windows:</strong> <strong>Settings → Automation → Background processes → Run scheduled events while
+Secluse is closed.</strong> It creates a Windows scheduled task, for your account only, that checks
+every minute, so a Windows event can be up to about a minute late. If Secluse is moved or
+updated to another folder, it points the task at the new copy by itself (or shows <strong>Fix</strong>).</li>
+<li><strong>With a hub:</strong> <strong>Stay connected to the Hub</strong> (on the same screen) keeps the device in sync
+with Secluse closed, so a reminder set on another device fires on time. On Windows it needs the
+background task above. See
+<a href="Hub_and_Sync.html#staying-connected-with-secluse-closed">Hub and Sync</a>.</li>
+<li><strong>Alerts:</strong> with a hub, the Hub shows a Windows notification when a device's background
+checks fail twice or more in a row (see the Hub's <strong>Alerts</strong> card). Without a hub, look at
+<strong>Background processes</strong> now and then.</li>
+</ul>
+<h3 id="checking-that-it-works">Checking that it works</h3>
+<p><strong>Settings → Automation → Background processes</strong> shows each device's recent background
+checks: the last attempt, the last success, how many bindings it ran, and any error. <em>0
+bindings applied</em> is normal: nothing was due. Each device shows one of three states:</p>
+<ul>
+<li><strong>Healthy:</strong> it ran recently and succeeded.</li>
+<li><strong>Failing:</strong> it ran and failed repeatedly, or stopped running while something was due.</li>
+<li><strong>Idle:</strong> no scheduled binding targets this device, so there's nothing to check. Its history
+can look old; that's expected.</li>
+</ul>
+<p>On Android, a separate check every 12 hours makes sure the alarm is still set, and sets it
+again if not.</p>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Scripts_and_Events.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

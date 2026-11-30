@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tables and Records · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Tables and Records.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Tables_and_Records.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Tables and Records · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Tables and Records.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796052197">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Tables_and_Records.html" aria-current="page">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="tables-and-records">Tables and Records</h1>
+<p>Last Reviewed: 2026-10-03</p>
+<p><em>The team recommends that before starting to create a table in Secluse you take a moment to work  out any connections the new table will have to other tables, to make sure they exist.</em></p>
+<p>A <strong>table</strong> holds one kind of thing (tasks, contacts, recipes) and a <strong>record</strong> is one of them.
+A table's <strong>fields</strong> are the pieces of information each record has. Changes to tables, fields
+and records reach every device automatically.</p>
+<ul>
+<li><a href="#tables">Tables</a>: adding, changing, relating, deleting and organizing tables
+(see <a href="#relating-tables-parents-and-children">Relating tables: parents and children</a>)</li>
+<li><a href="#records">Records</a>: adding, copying, editing, deleting and finding records</li>
+<li>Each record is opened and edited in its <strong>form</strong>: see <a href="Forms.html">Forms</a>.</li>
+</ul>
+<hr />
+<h1 id="tables">Tables</h1>
+<p>Tables and their fields are managed in <strong>Settings → Tables and fields</strong>.</p>
+<h2 id="creating-a-new-table">Creating a new table</h2>
+<p><strong>Settings → Tables and fields → New table.</strong> There are two ways to start:</p>
+<p><small><em>Each table needs a unique name. Secluse refuses a name another table already has, even with different capitals (&quot;contacts&quot; and &quot;Contacts&quot; count as the same). This applies to templates too: the template's name box says so and lets you choose another.</em></small></p>
+<ul>
+<li>
+<p><strong>Start from a template:</strong> pick one, confirm its name, and the table is created straight away
+with the template's fields (see <a href="Templates.html">Templates</a>). Add a description and icon
+afterwards in <strong>Manage tables</strong>.</p>
+</li>
+<li>
+<p><strong>Build it yourself:</strong></p>
+<ul>
+<li><strong>Table name.</strong></li>
+<li><strong>Description</strong> (optional): what the table is for.</li>
+<li><strong>Icon</strong> (optional): <strong>Change</strong> offers other built-in icons or you can upload your own image to use as an icon (see <a href="#table-icons">Table icons</a>).</li>
+<li><strong>Initial fields</strong> (optional): type a field's name, choose its field type (see
+<a href="Field_Types.html">Field Types</a>), and press <strong>+</strong>. For a parent, choose <strong>Belongs to (parent
+record)</strong> and pick the parent table (see <a href="#relating-tables-parents-and-children">Relating tables</a>).
+Formulas, fixed lists, <em>Show a value</em>, <em>Calculate from…</em> and timers are added afterwards in
+<strong>Manage fields</strong>, since they need the table or other fields to exist first.</li>
+<li><strong>Create Table.</strong> A field you typed but didn't add with <strong>+</strong> is added for you.</li>
+</ul>
+</li>
+</ul>
+<p>The new table appears in the sidebar, and on your other devices as they sync.</p>
+<p>A table can also be created by importing a CSV file (see
+<a href="Import_and_Export.html">Import and Export</a>).</p>
+<h2 id="modifying-a-table">Modifying a table</h2>
+<p><strong>Settings → Tables and fields → Manage tables</strong>, then select a table.</p>
+<p>Selecting a table opens the Edit &quot;<table name>&quot; dialogue where you can:</p>
+<ul>
+<li>
+<p><strong>Rename</strong> it (to a name no other table has).</p>
+</li>
+<li>
+<p>Change its <strong>Description</strong>.</p>
+</li>
+<li>
+<p>Change its <strong>Icon</strong>.</p>
+</li>
+<li>
+<p>Choose its <strong>Style</strong>: how its records look on forms, in the grid and in List views.
+<strong>Default</strong> unless you pick another. See <a href="Styles.html">Styles</a>.</p>
+</li>
+<li>
+<p><strong>Sort by:</strong> the field that orders this table's records wherever they're offered in a
+dropdown or link (for example a <em>Position</em> field), instead of alphabetical order. Numbers sort
+as numbers (1, 2 … 10).</p>
+</li>
+<li>
+<p><strong>Calendar field</strong> and <strong>Calendar title:</strong> (<em>will only present if the table has Date or Date/Time field</em>) let's you select the date field that determines the calendar date and the field used for the entry in the calendar.
+<a href="Views.html#calendar">Calendar</a>.</p>
+</li>
+<li>
+<p><strong>Recurring reminders:</strong> which fields are Start, Timeframe and Notify (and,
+optionally, When, Remind, Remind Unit and Remind Time), for reminders and the When picker (see
+<a href="Reminders_and_Timers.html#recurring-reminders">Recurring reminders</a>). Once chosen, renaming
+them doesn't matter.</p>
+</li>
+<li>
+<p><strong>Location fields:</strong> which decimal fields are Latitude, Longitude, Altitude and Accuracy
+(and, optionally, which text field is Map Location) for <strong>Capture current location</strong>, and
+<strong>Capture the location when a new record opens</strong>, which fills them as soon as a new record or
+a copy opens (see <a href="Field_Types.html#location-capture">Location capture</a>).</p>
+</li>
+<li>
+<p><strong>Form layout button:</strong> arranges the table's form: sections, tabs, fields side by side, help
+text, Show when and child records (see <a href="Forms.html#form-layout">Form layout</a>).</p>
+</li>
+<li>
+<p><strong>Duplicate table button:</strong> makes a copy of the table, with or without its records (see
+<a href="#duplicating-a-table">Duplicating a table</a>).</p>
+</li>
+<li>
+<p><strong>Save as Template button:</strong> keeps this table's design (its fields, form layouts, views and Filter Sets, not its records) as a template
+for new tables (see <a href="Templates.html">Templates</a>).</p>
+</li>
+<li>
+<p><strong>Export template pack button:</strong> saves this table, the tables it links to, and (if you
+choose) their records and scripts as a file to share with someone else. <strong>Import template
+pack</strong>, the download button at the top of Manage tables, adds a pack someone shared with you
+(see <a href="Templates.html#template-packs">Template packs</a>).</p>
+</li>
+<li>
+<p><strong>Delete button</strong> deletes the table.(see <a href="#deleting-a-table-or-a-field">Deleting a table</a>)</p>
+</li>
+</ul>
+<h3 id="duplicating-a-table">Duplicating a table</h3>
+<p><strong>Duplicate table</strong>, next to a table in <strong>Manage tables</strong>, makes a new table that works like the
+original: give it a name, and tick <strong>Copy the records</strong> to bring them along.</p>
+<ul>
+<li><strong>Copied:</strong> every field with its type and options, the icon, description, <strong>Sort by</strong>, the
+calendar settings, and the table's views, Filter Sets and form layouts (as the copy's own:
+changing them doesn't change the original's). A form layout's child records are left out,
+since the copy has no children yet.</li>
+<li><strong>With the records:</strong> each record keeps its number (<code>id</code>), so links and child totals still
+line up. <strong>Pictures are left out:</strong> add them to the copy if it needs them.
+A record that left a <em>required</em> field empty (from before it was required) gets that
+field's default in the copy.</li>
+<li><strong>Not copied:</strong> script bindings (add them in <strong>Settings → Automation</strong> if the copy needs
+them), and each device's own grid arrangement.</li>
+<li>Dropdowns and links to other tables point at the same tables; a link from the table to
+itself points at the copy.</li>
+</ul>
+<p>A copy is a good starting point for a variation, a test table, or an example to share.</p>
+<h3 id="table-icons">Table icons</h3>
+<p>In <strong>New table</strong> (Change button) or <strong>Manage tables</strong> (selecting a table), <strong>Change</strong> offers a built-in icon or <strong>Upload image</strong>
+(camera or gallery on Android, Browse on Windows).</p>
+<p><strong>Remove icon</strong> goes back
+to the plain default. An uploaded icon's picture reaches other devices the first time they
+show it.</p>
+<p><strong>The best image for a table icon</strong> is a square PNG of <strong>96 × 96</strong> pixels (128 × 128 at most),
+with a transparent background and simple shapes. Secluse draws icons at 24 × 24, which a
+Windows screen at 200% or a phone turns into 48 to 72 real pixels, so 96 stays sharp
+everywhere. A non-square image is cropped to fill the square. Secluse stores and syncs the file
+as it is, so keep it small (a few KB). Built-in icons follow the theme's colors and uploaded
+images don't, which is why a transparent background looks best on both light and dark themes.
+PNG, JPG, WEBP, GIF and HEIC are accepted.</p>
+<h2 id="changing-a-tables-fields">Changing a table's fields</h2>
+<p><strong>Settings → Tables and fields → Manage fields</strong>, then select a table:</p>
+<ul>
+<li><strong>Add a field</strong> (the button at the top).</li>
+<li><strong>Rename</strong> a field, or <strong>change its field type and options</strong> (see
+<a href="Field_Types.html">Field Types</a>). Changing a field type never loses the data.</li>
+<li><strong>Reorder</strong> fields. This is the order of the form's fields, and of the grid's columns
+until you rearrange them on a device (each device keeps its own grid arrangement). To reorder the fields use the double drag bars at the right.</li>
+<li><strong>Delete</strong> a field: (see <a href="#deleting-a-table-or-a-field">Deleting a table or field</a>).</li>
+</ul>
+<p><strong>Every field in a table needs its own name</strong> (capitals and spaces around it don't count). No
+field can be called <em>id</em>, which Secluse uses for the record's number, and a name can't contain
+<code>{</code> or <code>}</code>, which formulas put around field names. Scripts and formulas find fields by these
+names (see <a href="Scripts_and_Events.html#tables-and-fields-by-name">Scripts and Events</a> and
+<a href="Field_Types.html#formulas">Formulas</a>). A deleted field can't be restored while another field
+has its name: rename that one first.</p>
+<h2 id="relating-tables-parents-and-children">Relating tables: parents and children</h2>
+<p>Most tables that belong together are defined by a <strong>parent-child</strong> relationship: a <em>Project</em> (the parent) has many <em>Tasks</em> (children), and each Task belongs to exactly one Project. This is the main way to connect tables in Secluse.</p>
+<h3 id="setting-it-up">Setting it up</h3>
+<p>The link always goes in the <strong>child</strong> table:</p>
+<ol>
+<li>In <strong>Manage fields</strong>, choose the child table (<em>Tasks</em>) and <strong>Add a field</strong>.</li>
+<li>Choose the field type <strong>Belongs to (parent record)</strong>, and pick:
+<ul>
+<li><strong>the parent table</strong> (<em>Projects</em>);</li>
+<li><strong>which field to show</strong> for the parent (usually its name);</li>
+<li><strong>when a parent is deleted</strong>: <strong>Block</strong>, <strong>Cascade</strong> or <strong>Ignore</strong> (see below).</li>
+</ul>
+</li>
+</ol>
+<p>The setup then says it in words: <em>Each &quot;Tasks&quot; record belongs to one &quot;Projects&quot; record. A
+&quot;Projects&quot; record can have many &quot;Tasks&quot; records.</em> Turn on <strong>Required</strong> if every Task must have a
+Project.</p>
+<p>Nothing needs adding to the parent table: it knows its children automatically.</p>
+<h3 id="working-with-parents-and-children">Working with parents and children</h3>
+<ul>
+<li><strong>Giving a child its parent:</strong> in the child's form or grid, pick the parent in its
+<em>Belongs to</em> field. To move a Task to another Project, pick the other Project.</li>
+<li><strong>A parent's children</strong> are listed at the bottom of the parent's form, for example
+<em>Tasks (3)</em>. Tap or click one to open it (see <a href="Forms.html#linked-records">Forms</a>).</li>
+<li><strong>In the child, show something from its parent</strong> with the field type <strong>Show a value from a
+linked record</strong>: for example the Project's due date on every Task.</li>
+<li><strong>In the parent, total its children</strong> with the field type <strong>Calculate from child records</strong>:
+the sum, average, minimum, maximum or count of a field across its children, for example
+a Project's total hours. It updates as children are added, changed, moved or deleted.</li>
+</ul>
+<h3 id="when-a-parent-is-deleted">When a parent is deleted</h3>
+<p>Chosen in the child's <em>Belongs to</em> field:</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Deleting a Project that has Tasks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Block</strong> (the default)</td>
+<td>Isn't allowed. Secluse names the table that still has children: move or delete them first.</td>
+</tr>
+<tr>
+<td><strong>Cascade</strong></td>
+<td>Deletes its Tasks too.</td>
+</tr>
+<tr>
+<td><strong>Ignore</strong></td>
+<td>Deletes only the Project. Its Tasks stay, with no parent.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lookups-are-different">Lookups are different</h3>
+<p>A <strong>Choose one (dropdown lookup)</strong> field also picks a record from another table, but it's
+meant for <strong>reference lists</strong>: a <em>Status</em>, <em>Category</em> or <em>Priority</em> table that many tables
+share. Use it when the other table is a list of choices, and <strong>Belongs to</strong> when the records
+really belong to a parent. Only <em>Belongs to</em> lists a parent's children in its form and allows
+<em>Calculate from child records</em>.</p>
+<h3 id="offering-only-some-choices">Offering only some choices</h3>
+<p>A reference list grows old: an <em>Event Type</em> you no longer use can't simply be deleted, because
+older Agenda items still use it. Instead, <strong>retire</strong> it, and let each dropdown offer only the
+choices that are still current. The same works for any list, and for <em>Belongs to</em> and <em>Link to
+several records</em> fields.</p>
+<p><strong>Setting it up, with Agenda's Event Type as the example:</strong></p>
+<ol>
+<li><strong>Give the list a way to tell current from retired.</strong> Event Type has an <strong>Active</strong> field
+(True/False); tick it for current types and untick it for retired ones.</li>
+<li><strong>Save a Filter Set on the list's own grid.</strong> Open <strong>Event Type</strong>, open <strong>Filters</strong> from the
+Active column's menu, add <em>Active</em> <strong>Equals</strong> <code>true</code>, and <strong>Save as Filter Set…</strong> with the
+name <em>Active</em> (see <a href="Filters.html#filter-sets">Filter Sets</a>). A list can have several Filter
+Sets for different needs, such as <em>Active</em> or <em>Holidays only</em>.</li>
+<li><strong>Point the dropdown at it.</strong> In <strong>Manage fields</strong>, choose <strong>Agenda</strong>, open its <strong>Event Type</strong>
+field, and set <strong>Offer only</strong> (under <em>Which field to show</em>) to <strong>Active</strong>. Each dropdown
+chooses for itself: another table's Event Type field can offer <em>All records</em>, or a different
+Filter Set.</li>
+</ol>
+<p><strong>What changes, and what doesn't:</strong></p>
+<ul>
+<li><strong>Choosing:</strong> the dropdown, in the form and in the grid, offers only the records the Filter
+Set lets through. To retire <em>Errand</em>, untick its Active box: it disappears from every
+dropdown set to <em>Active</em>, on every device.</li>
+<li><strong>Records that already use a retired choice keep it.</strong> An old Agenda item still shows
+<em>Errand</em> and can be saved unchanged; its dropdown includes <em>Errand</em> so the value isn't lost.
+In the grid, a dropdown column also offers any value still used elsewhere in that table.</li>
+<li><strong>Everything else still sees every value:</strong> grid cells, List and Kanban cards, filters,
+Search, Export to CSV and scripts.</li>
+<li><strong>Kanban:</strong> a column for a retired choice appears only while some record still uses it.</li>
+<li><strong>Changing the Filter Set</strong> (for example adding <em>Category</em> <strong>Equals</strong> <code>work</code>) changes every
+dropdown that uses it. <strong>Deleting it</strong> makes those dropdowns offer all records again.</li>
+<li><em>Offer only</em> lists the linked table's Filter Sets; if it has none, save one first as in
+step 2. It combines with <strong>Only records with the same parent</strong> (below) when both are set.</li>
+</ul>
+<h3 id="several-links-advanced">Several links (advanced)</h3>
+<p><strong>Link to several records</strong> lets one record link to several records in another table, and
+each of those to be linked from other records too (what databases call <em>many-to-many</em>): for
+example a <em>Recipe</em> linked to several <em>Ingredients</em>, each used in many Recipes. Secluse doesn't
+keep these tidy for you in the way it does parents and children, so use it only when records
+really are shared that way. <em>Show a value from a linked record</em> and <em>Calculate from linked
+records</em> work across it.</p>
+<p><strong>Only records with the same parent:</strong> when the table and the one it links to both <em>Belong to</em>
+the same parent, the link field can offer only the records with the same parent. For example, a
+<em>Projects</em> table has two children, <em>Images</em> (photos taken while walking the job) and <em>Tasks</em>.
+Give Tasks a <strong>Photos</strong> field, <em>Link to several records</em> to Images, and tick <strong>Only records with
+the same Projects</strong>: each Task's Photos then lists only its own Project's Images, never another
+job's. Choose the Task's Project first; images it already links to always stay in the list.</p>
+<p><strong>Pictures:</strong> when the linked table has a picture field, each choice shows its picture (in the
+form, and in the grid's picker). Tap a picture to see it larger.</p>
+<p><strong>For database users:</strong> <em>Belongs to</em> is a foreign key on the child (one-to-many, seen from
+the parent). <em>Choose one</em> is a foreign key to a lookup table. <em>Link to several records</em> is
+many-to-many, stored as a list on the field itself.</p>
+<h2 id="deleting-a-table-or-a-field">Deleting a table or a field</h2>
+<p>Deleting happens in two steps, so nothing is lost by accident.</p>
+<ol>
+<li><strong>Delete</strong> (the trash can next to the table in <strong>Manage tables</strong>, or next to the field in
+<strong>Manage fields</strong>). It asks first. The table or field disappears from every device, but
+nothing is removed yet: it moves to the <strong>Deleted</strong> section at the bottom of that screen,
+with all its data.</li>
+<li>In <strong>Deleted</strong>, either:
+<ul>
+<li><strong>Restore</strong> it, exactly as it was (if another table has taken its name meanwhile, Secluse
+asks you for a new one); or</li>
+<li><strong>Permanently delete</strong> it, which removes it and its data for good, on every device. This
+can't be undone. With a hub, it's only offered once the first deletion has reached the
+hub, so no device can bring it back.</li>
+</ul>
+</li>
+</ol>
+<p>Make a backup first if you might want the data later (see
+<a href="Backup_and_Restore.html">Backup and Restore</a>).</p>
+<h2 id="organizing-tables-in-the-sidebar">Organizing tables in the sidebar</h2>
+<p>The sidebar (Windows) or drawer (Android) lists, from top to bottom: your tables (in groups,
+if you've made any), <strong>Search</strong>, <strong>Calendar</strong>, <strong>Scripts</strong>, and <strong>Settings</strong>. Everything to do
+with one table (its fields, views, import and export) is on that table's own screen or in
+Settings.</p>
+<ul>
+<li><strong>Groups:</strong> right-click (Windows) or long-press and drag (Android) a table to move it into a
+group, or drag it onto another table to reorder within a group. The <strong>A-Z</strong> icon on a group
+header sorts that group's tables.</li>
+<li><strong>Reordering groups:</strong> long-press and drag one group header onto another. <strong>Sort groups A-Z</strong>
+(an icon in the sidebar on Windows, a menu item at the top of the drawer on Android) sorts
+every group alphabetically. The <em>Ungrouped</em> bucket can be moved like any group.</li>
+<li><strong>Table icons</strong> show next to each table's name (see <a href="#table-icons">Table icons</a>).</li>
+</ul>
+<hr />
+<h1 id="records">Records</h1>
+<p>Open a table from the sidebar to see its records. Every table has a <strong>Grid</strong> view,
+spreadsheet-style, plus any List, Kanban or Calendar views you add (see <a href="Views.html">Views</a>).</p>
+<h2 id="adding-a-record">Adding a record</h2>
+<p><strong>Add Record</strong> (<img src="images/new_record.png" alt="" width="22" align="absmiddle"> in the title bar of the grid, a List or a Kanban view) opens a blank
+<a href="Forms.html">form</a>. Fill it in and leave the form: it saves itself. Fields with a <strong>Default
+value</strong> start filled in (see <a href="Field_Types.html#field-options">Field options</a>).</p>
+<p>Many records at once can be brought in from a CSV file (see
+<a href="Import_and_Export.html">Import and Export</a>).</p>
+<h2 id="copying-a-record">Copying a record</h2>
+<p><strong>Copy Record</strong> <img src="images/icons/Copy_Record.png" alt="" width="22" align="absmiddle"> opens a new form filled in from an existing record: in the grid, copies the selected row; in List and Kanban views, each record has its own copy icon.
+Change what's different and leave the form to create the copy.</p>
+<p>Fields with <strong>Carry value forward when copying</strong> turned off start empty, or at their default
+(see <a href="Field_Types.html#field-options">Field options</a>). The original record is never changed.</p>
+<h2 id="editing-a-record">Editing a record</h2>
+<ul>
+<li><strong>In its form:</strong> open the record (in the grid, the <strong>Open form</strong> <img src="images/icons/Open_Form.png" alt="" width="22" align="absmiddle"> icon at the end of its
+row; in a List, Kanban or Calendar view, or a Search result, tap or click it). Changes are
+saved when you leave the form, and <strong>Cancel</strong> throws them away. See <a href="Forms.html">Forms</a>.</li>
+<li><strong>In the grid:</strong> click a cell to select it, click again (or double-click) to edit.
+Dropdown cells edit with a dropdown; linked-record cells with a picker (the link icon in the
+cell). <strong>Date</strong> cells take a typed date (<code>2026-10-05</code>, or <code>2026-10-05 09:30</code> with a time) or
+a date word (<em>Today</em>, <em>Tomorrow</em>, <em>Today + 7</em>, <em>Now</em>), or use the calendar button in the
+cell; press <strong>Enter</strong> (which stays on the cell) or <strong>Tab</strong> (which moves to the next one), or click
+elsewhere, to save it. Something that isn't a date
+is outlined in red and not saved. To clear a date, delete the cell's text and save it the same
+way; a required date can't be left empty (it's outlined in red). Every grid edit is saved
+straight away.</li>
+</ul>
+<h2 id="deleting-a-record">Deleting a record</h2>
+<ul>
+<li><strong>From the grid:</strong> the trash can at the start of the record's row.</li>
+<li><strong>From the form:</strong> <strong>Delete Record</strong> <img src="images/icons/Delete_Record.png" alt="" width="22" align="absmiddle">, the trash can at the right of the form's title bar.
+Every view opens the form, so this works from anywhere.</li>
+</ul>
+<p>Both ask first. <strong>A parent with children</strong> follows its children's <em>Belongs to</em> choice:
+<strong>Block</strong> refuses, <strong>Cascade</strong> deletes the children too, <strong>Ignore</strong> leaves them without a
+parent (see <a href="#when-a-parent-is-deleted">When a parent is deleted</a>). A lookup or a link to
+several records set to Block or Cascade works the same way. A deleted record can't be brought
+back, except by restoring a backup.</p>
+<h2 id="finding-records">Finding records</h2>
+<ul>
+<li><strong>Search</strong> in the sidebar looks through every table at once (see <a href="Search.html">Search</a>).</li>
+<li><strong>Within a table:</strong> sort, group and arrange the grid, or show the records another way, in a
+List, Kanban or Calendar view (see <a href="Views.html">Views</a>).</li>
+<li><strong>Show only some records</strong> with filters, and save them as <strong>Filter Sets</strong> for every view
+(see <a href="Filters.html">Filters</a>).</li>
+</ul>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Tables_and_Records.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>
