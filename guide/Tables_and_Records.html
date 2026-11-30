@@ -62,7 +62,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="tables-and-records">Tables and Records</h1>
-<p>Last Reviewed: 2026-10-03</p>
+<p>Last Reviewed: 2026-11-30</p>
 <p><em>The team recommends that before starting to create a table in Secluse you take a moment to work  out any connections the new table will have to other tables, to make sure they exist.</em></p>
 <p>A <strong>table</strong> holds one kind of thing (tasks, contacts, recipes) and a <strong>record</strong> is one of them.
 A table's <strong>fields</strong> are the pieces of information each record has. Changes to tables, fields
@@ -121,6 +121,10 @@ Formulas, fixed lists, <em>Show a value</em>, <em>Calculate from…</em> and tim
 <strong>Default</strong> unless you pick another. See <a href="Styles.html">Styles</a>.</p>
 </li>
 <li>
+<p><strong>Remember the window size for this table</strong> (Windows only): see
+<a href="#a-tables-own-window-size">A table's own window size</a>.</p>
+</li>
+<li>
 <p><strong>Sort by:</strong> the field that orders this table's records wherever they're offered in a
 dropdown or link (for example a <em>Position</em> field), instead of alphabetical order. Numbers sort
 as numbers (1, 2 … 10).</p>
@@ -141,27 +145,36 @@ them doesn't matter.</p>
 <strong>Capture the location when a new record opens</strong>, which fills them as soon as a new record or
 a copy opens (see <a href="Field_Types.html#location-capture">Location capture</a>).</p>
 </li>
-<li>
-<p><strong>Form layout button:</strong> arranges the table's form: sections, tabs, fields side by side, help
-text, Show when and child records (see <a href="Forms.html#form-layout">Form layout</a>).</p>
-</li>
-<li>
-<p><strong>Duplicate table button:</strong> makes a copy of the table, with or without its records (see
-<a href="#duplicating-a-table">Duplicating a table</a>).</p>
-</li>
-<li>
-<p><strong>Save as Template button:</strong> keeps this table's design (its fields, form layouts, views and Filter Sets, not its records) as a template
-for new tables (see <a href="Templates.html">Templates</a>).</p>
-</li>
-<li>
-<p><strong>Export template pack button:</strong> saves this table, the tables it links to, and (if you
+</ul>
+<p>The buttons below sit beside each table in <strong>Manage tables</strong>; on a phone they're in the table's
+<strong>⋮</strong> menu instead.</p>
+<ul>
+<li><strong>Form layout button:</strong> arranges the table's form: sections, tabs, fields side by side, help
+text, Show when and child records (see <a href="Forms.html#form-layout">Form layout</a>).</li>
+<li><strong>Duplicate table button:</strong> makes a copy of the table, with or without its records (see
+<a href="#duplicating-a-table">Duplicating a table</a>).</li>
+<li><strong>Save as Template button:</strong> keeps this table's design (its fields, form layouts, views and Filter Sets, not its records) as a template
+for new tables (see <a href="Templates.html">Templates</a>).</li>
+<li><strong>Export template pack button:</strong> saves this table, the tables it links to, and (if you
 choose) their records and scripts as a file to share with someone else. <strong>Import template
 pack</strong>, the download button at the top of Manage tables, adds a pack someone shared with you
-(see <a href="Templates.html#template-packs">Template packs</a>).</p>
-</li>
-<li>
-<p><strong>Delete button</strong> deletes the table.(see <a href="#deleting-a-table-or-a-field">Deleting a table</a>)</p>
-</li>
+(see <a href="Templates.html#template-packs">Template packs</a>).</li>
+<li><strong>Delete button</strong> deletes the table.(see <a href="#deleting-a-table-or-a-field">Deleting a table</a>)</li>
+</ul>
+<h3 id="a-tables-own-window-size">A table's own window size</h3>
+<p>Some tables work best in a narrow window (a List view such as an agenda), others in a wide
+one (a grid with many columns). On Windows, tick <strong>Remember the window size for this table</strong>
+in its Edit dialogue, and the window takes the size it last had for that table each time you
+open it:</p>
+<ul>
+<li><strong>Turning it on</strong> keeps the size the window has at that moment. After that, whenever you
+resize the window while the table is open, the new size is kept. A table left maximized opens
+maximized.</li>
+<li><strong>Only the size changes,</strong> not the position. If the size would run off the screen, the window
+moves just enough to stay on it.</li>
+<li><strong>A table without it</strong> leaves the window as it is.</li>
+<li><strong>Per PC:</strong> each PC keeps its own setting and sizes, since screens differ; nothing syncs. On
+Android, the window always fills the screen, so the setting isn't shown.</li>
 </ul>
 <h3 id="duplicating-a-table">Duplicating a table</h3>
 <p><strong>Duplicate table</strong>, next to a table in <strong>Manage tables</strong>, makes a new table that works like the
