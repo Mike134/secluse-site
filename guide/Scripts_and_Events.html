@@ -267,6 +267,20 @@ if (reply.indexOf('&lt;&lt;') === 0) {
   record.save();
 }
 </code></pre>
+<p><strong>Example:</strong> a button that sends a record's reading to a service that collects them, and keeps
+the number the service gives it back:</p>
+<pre><code class="language-javascript">var reply = httpPost('https://readings.example.com/add?key=abc', {
+  sensor: record.get('Sensor'),
+  reading: record.get('Reading'),
+  taken: record.get('Date')
+});
+if (reply.indexOf('&lt;&lt;') === 0) {
+  notify('Not sent: ' + reply);
+} else {
+  record.set('Receipt', JSON.parse(reply).id);
+  record.save();
+}
+</code></pre>
 <h2 id="binding-a-script">Binding a script</h2>
 <p>In Settings → Automation</p>
 <ul>
