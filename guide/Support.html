@@ -82,7 +82,72 @@
 <p>Not every idea will be built. Secluse aims to stay simple, private and local, so an idea that needs a cloud service or an account likely will not happen. You'll get a short reason either way.</p>
 <p>Problems caused by editing Secluse's data files outside the app can't be supported. The fix is to restore an unmodified backup, or <strong>Settings → Backup and restore → Take the hub's data…</strong>.</p>
 <hr />
-<h2 id="labels-youll-see">Labels you'll see</h2>
+<h2 id="how-an-issue-is-tracked">How an issue is tracked</h2>
+<p>Each issue has a <strong>type</strong>, a <strong>status</strong> and a few labels, shown beside it on GitHub.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bug</td>
+<td>Something doesn't work as it should.</td>
+</tr>
+<tr>
+<td>Feature</td>
+<td>A suggestion for something new or better.</td>
+</tr>
+<tr>
+<td>Task</td>
+<td>Work on Secluse itself, such as publishing it somewhere.</td>
+</tr>
+<tr>
+<td>Pack</td>
+<td>A template pack sent in for the catalog.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backlog</td>
+<td>Accepted, not yet planned for a release.</td>
+</tr>
+<tr>
+<td>Todo</td>
+<td>Planned for the release named in its milestone.</td>
+</tr>
+<tr>
+<td>In progress</td>
+<td>Being worked on now.</td>
+</tr>
+<tr>
+<td>In review</td>
+<td>Done, and ships in the next release.</td>
+</tr>
+<tr>
+<td>Done</td>
+<td>Shipped: the closing comment names the release.</td>
+</tr>
+<tr>
+<td>Not planned</td>
+<td>Not going to be done; the reason is given in the issue.</td>
+</tr>
+<tr>
+<td>Duplicate</td>
+<td>Already reported in another issue, which is linked.</td>
+</tr>
+</tbody>
+</table>
 <table>
 <thead>
 <tr>
@@ -92,16 +157,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>bug</code></td>
-<td>Something doesn't work as it should.</td>
+<td><code>P1</code></td>
+<td>Fixed first, in a release of its own: lost or damaged data, sync broken, or Secluse unusable.</td>
 </tr>
 <tr>
-<td><code>feature</code></td>
-<td>A suggestion for something new or better.</td>
+<td><code>P2</code></td>
+<td>Planned for the next release.</td>
 </tr>
 <tr>
-<td><code>question</code></td>
-<td>A question about how to use Secluse.</td>
+<td><code>P3</code></td>
+<td>Nice to have, some day.</td>
 </tr>
 <tr>
 <td><code>documentation</code></td>
@@ -116,31 +181,13 @@
 <td>More detail is needed from you before it can go further. Issues left like this for 30 days may be closed.</td>
 </tr>
 <tr>
-<td><code>planned</code></td>
-<td>Accepted, and planned for a future release.</td>
-</tr>
-<tr>
-<td><code>fixed-in-next-release</code></td>
-<td>Fixed. The fix ships in the next release.</td>
-</tr>
-<tr>
-<td><code>duplicate</code></td>
-<td>Already reported in another issue, which is linked.</td>
-</tr>
-<tr>
-<td><code>wontfix</code></td>
-<td>Not going to be done; the reason is given in the issue.</td>
-</tr>
-<tr>
-<td><code>pack: submitted</code></td>
-<td>A template pack sent in for the catalog, waiting for review.</td>
-</tr>
-<tr>
 <td><code>pack: reviewed</code></td>
-<td>Reviewed and added to the catalog.</td>
+<td>A pack reviewed and added to the catalog.</td>
 </tr>
 </tbody>
 </table>
+<p>Questions belong in <a href="https://github.com/Mike134/secluse/discussions">Discussions</a>; an issue that turns
+out to be a question is moved there.</p>
 <hr />
 
 <p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Support.md">View this page on GitHub</a></p>
