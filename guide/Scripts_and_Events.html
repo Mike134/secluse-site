@@ -66,7 +66,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="scripts-and-events">Scripts and Events</h1>
-<p>Last Reviewed: 2026-10-26</p>
+<p>Last Reviewed: 2026-12-01</p>
 <p>Scripts are small pieces of JavaScript that run when something happens in Secluse: a record
 is saved, a button is pressed, a schedule comes round.</p>
 <ul>
@@ -134,6 +134,8 @@ writeFile('C:\\some\\path.txt', 'one\ntwo')      // replace a file's contents
 
 httpGet('https://example.com/data')              // a web page or service's reply, as text
 httpGet(url, {headers: {Authorization: 'Token abc'}})  // with request headers
+httpPost(url, {reading: 21.5})                   // send data (an object goes as JSON); the reply, as text
+httpPost(url, 'a=1&amp;b=2', {headers: {'Content-Type': 'application/x-www-form-urlencoded'}})
 </code></pre>
 <h3 id="tables-and-fields-by-name">Tables and fields by name</h3>
 <ul>
@@ -205,26 +207,56 @@ not an error.</p>
 <h3 id="web-requests">Web requests</h3>
 <p><code>httpGet</code> asks a web address for its reply, for example a price service for today's stock
 prices, and gives the script the reply as text (use <code>JSON.parse</code> on a JSON reply).</p>
+<p><code>httpPost</code> sends data to a web address and gives back its reply the same way, for services
+that only take a POST, or to send a reading somewhere:</p>
 <ul>
-<li><strong>Off until you allow it, on each device:</strong> <strong>Settings → Automation → Allow scripts to use
+<li>
+<p><code>httpPost(url, body)</code> or <code>httpPost(url, body, {headers: {…}})</code>.</p>
+</li>
+<li>
+<p><strong>An object or array body</strong> is sent as JSON, with <code>Content-Type: application/json</code>.
+<strong>Text</strong> is sent as it is, as <code>text/plain</code>. A <code>Content-Type</code> in the headers replaces either.</p>
+</li>
+<li>
+<p><strong>A body of at most 1 MB.</strong> A redirect isn't followed: it comes back as
+<code>&lt;&lt;HTTP 302: redirected to …&gt;&gt;</code>, so you can see where the service wanted to send it.</p>
+</li>
+<li>
+<p>Everything else below applies to both.</p>
+</li>
+<li>
+<p><strong>Off until you allow it, on each device:</strong> <strong>Settings → Automation → Allow scripts to use
 the internet on this device.</strong> Scripts and their bindings reach every device, but the
 switch doesn't, so a script can use the internet only where you've turned it on. With it
-off, <code>httpGet</code> returns <code>&lt;&lt;Scripts can't use the internet on this device: …&gt;&gt;</code>.</li>
-<li><strong>Only where the script says:</strong> Secluse requests exactly the address written, with the
-headers given, and adds nothing about you or your data. A redirect is followed only to the
-same site. <code>http://</code> and <code>https://</code> addresses work; with <code>http://</code>, anything in the request
-(a key, say) crosses the internet unencrypted, so use <code>https://</code> when the service has it.</li>
-<li><strong>Errors come back as text,</strong> like the file commands: <code>&lt;&lt;HTTP 401 Unauthorized: …&gt;&gt;</code> (the
+off, <code>httpGet</code> and <code>httpPost</code> return <code>&lt;&lt;Scripts can't use the internet on this device: …&gt;&gt;</code>.</p>
+</li>
+<li>
+<p><strong>Only where the script says:</strong> Secluse requests exactly the address written, with the
+headers and body given, and adds nothing about you or your data. A redirect is followed only
+to the same site (<code>httpGet</code> only). <code>http://</code> and <code>https://</code> addresses work; with <code>http://</code>, anything in the request
+(a key, say) crosses the internet unencrypted, so use <code>https://</code> when the service has it.</p>
+</li>
+<li>
+<p><strong>Errors come back as text,</strong> like the file commands: <code>&lt;&lt;HTTP 401 Unauthorized: …&gt;&gt;</code> (the
 service's own explanation follows the colon), <code>&lt;&lt;Timed out after 20 seconds&gt;&gt;</code>, or the
-network's error. Check <code>result.startsWith('&lt;&lt;')</code>.</li>
-<li><strong>Waiting doesn't count</strong> toward the 5 seconds: a script waits for each reply as long as it
-takes, up to the limits below.</li>
-<li><strong>Limits, per run of a script:</strong> each request 20 seconds, 25 requests and 60 seconds of
-waiting in all, and a reply of at most 2 MB.</li>
-<li><strong>A key from a service</strong> (most price services give one free) can go in the address or a
-header, as the service says. It's part of the script, so it reaches every device with it.</li>
-<li><strong>Scheduled scripts</strong> can use it too, on devices with the switch on. On Android, a request
-can fail while the phone is asleep; it comes back as an error like any other.</li>
+network's error. Check <code>result.startsWith('&lt;&lt;')</code>.</p>
+</li>
+<li>
+<p><strong>Waiting doesn't count</strong> toward the 5 seconds: a script waits for each reply as long as it
+takes, up to the limits below.</p>
+</li>
+<li>
+<p><strong>Limits, per run of a script:</strong> each request 20 seconds, 25 requests (<code>httpGet</code> and
+<code>httpPost</code> together) and 60 seconds of waiting in all, and a reply of at most 2 MB.</p>
+</li>
+<li>
+<p><strong>A key from a service</strong> (most price services give one free) can go in the address or a
+header, as the service says. It's part of the script, so it reaches every device with it.</p>
+</li>
+<li>
+<p><strong>Scheduled scripts</strong> can use it too, on devices with the switch on. On Android, a request
+can fail while the phone is asleep; it comes back as an error like any other.</p>
+</li>
 </ul>
 <p><strong>Example:</strong> a button that sets a record's price from a service that answers with JSON:</p>
 <pre><code class="language-javascript">var reply = httpGet('https://prices.example.com/quote?symbol=' + record.get('Symbol') + '&amp;key=abc');
