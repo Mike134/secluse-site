@@ -124,6 +124,22 @@ arriving from devices.</p>
 the hub. Check the Hub PC is on and the Hub is running, that the device is on your home
 network (not off Wi-Fi or on a VPN), and, on the Hub, the <strong>Windows setup</strong> card's firewall
 line.</li>
+<li><strong>Sync stopped after a new router.</strong> Devices find the hub by the address they were paired
+with (for example <code>192.168.1.50:1340</code>), so check two things on the Hub PC:
+<ul>
+<li><strong>Its network may now be Public.</strong> Windows often treats a new router as a new network.
+The Hub's <strong>Windows setup</strong> card then says the network is Public: set it to <em>Private</em> in
+Windows Settings, and sync resumes by itself.</li>
+<li><strong>Its address may have changed.</strong> Compare the address in the Hub's <strong>Pair a device</strong>
+window with the one in <strong>Settings → Hub and sync</strong> on a device. If they differ, the
+simplest fix is to give the Hub PC its old address again in the router's settings (often
+called a <em>DHCP reservation</em>): every device then syncs as before, changes made while apart
+included. Otherwise, on each device choose <strong>Leave this hub</strong> and
+<a href="Hub_and_Sync.html#pairing-a-device">pair it again</a>. Pairing replaces the device's data
+with the hub's copy, so anything changed on that device since sync stopped is set aside
+in the safety copy rather than synced.</li>
+</ul>
+</li>
 <li><strong>&quot;Restore required&quot;.</strong> The hub was rolled back to a backup, or this device was restored on
 its own. See <a href="Backup_and_Restore.html#restoring">Backup and Restore</a>.</li>
 <li><strong>A picture doesn't show on another device.</strong> It's downloaded from the hub the first time
