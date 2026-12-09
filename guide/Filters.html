@@ -69,7 +69,7 @@
 <p>Last Reviewed: 2026-10-03</p>
 <p>Filters show only the records you want to see: <em>Status</em> is <em>open</em>, <em>Due date</em> is in the next 7
 days, and so on. You build them in the grid, and save them as <strong>Filter Sets</strong> to use in List,
-Kanban and Calendar views too (see <a href="Views.html">Views</a>).</p>
+Kanban, Tree and Calendar views too (see <a href="Views.html">Views</a>).</p>
 <h2 id="filtering-the-grid">Filtering the grid</h2>
 <p>Open <strong>Filters</strong> from a column's menu. Build one or more conditions with <strong>Add Filter</strong>,
 <strong>Remove Filter</strong> and <strong>Clear Filters</strong>, then <strong>Close</strong> to apply them.</p>
@@ -82,6 +82,9 @@ To match one of several values in a single condition, use the <strong>Regex</str
 don't matter). An unticked box is false, so <strong>Is Empty</strong> never matches one: use <strong>Equals
 false</strong>.</li>
 <li><strong>Not equals</strong> is right after Equals in the type list.</li>
+<li><strong>Has tag</strong> is for a <a href="Field_Types.html#the-field-types">Tags field</a>: <strong>Has tag</strong> <em>finance</em>
+matches a record tagged <em>finance</em> or any tag under it, such as <em>finance/bank</em>. Capitals don't
+matter.</li>
 <li><strong>Is Empty</strong> and <strong>Is Not Empty</strong> need no value: leave the value box blank. For example,
 <em>Received Date</em> <strong>Is Empty</strong> shows only the records with no received date yet.</li>
 <li>A column with a filter shows a small filter icon <img src="images/icons/Filter_Set.png" alt="" width="22" align="absmiddle"> next to its title. It's only an indicator;
@@ -101,7 +104,7 @@ week.</li>
 </ul>
 <h2 id="filter-sets">Filter Sets</h2>
 <p><strong>Save as Filter Set…</strong> names and saves the current conditions. Each Filter Set becomes a
-button on the view bar above the grid, and can be used by List, Kanban and Calendar views
+button on the view bar above the grid, and can be used by List, Kanban, Tree and Calendar views
 (see <a href="Views.html">Views</a>).</p>
 <p><strong>To change a Filter Set:</strong> press its button to load its conditions, change them in
 <strong>Filters</strong>, then <strong>Save as Filter Set…</strong> with the <strong>same name</strong> (capitals don't matter). It's
@@ -109,7 +112,7 @@ updated in place, and every view using it follows. A different name creates a ne
 <p><strong>To reorder, rename or delete Filter Sets:</strong> use <strong>Manage views</strong> <img src="images/icons/Manage_Views.png" alt="" width="22" align="absmiddle"> on the view bar. Filter Sets have their own section there; drag them into the order you want their buttons to appear.</p>
 <p><strong>Using a Filter Set in other views:</strong></p>
 <ul>
-<li><strong>List and Kanban:</strong> once a table has at least one Filter Set, <strong>Configure view</strong> <img src="images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> has a <strong>Filter</strong> choice: <strong>None</strong> (every record) or one of the table's Filter Sets. The
+<li><strong>List, Kanban and Tree:</strong> once a table has at least one Filter Set, <strong>Configure view</strong> <img src="images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> has a <strong>Filter</strong> choice: <strong>None</strong> (every record) or one of the table's Filter Sets. The
 choice belongs to the view and reaches every device, so an <em>Active items</em> view and an <em>All
 items</em> view of the same table each keep their own filter.</li>
 <li><strong>Calendar:</strong> under each table in <strong>Lists</strong>, choose <strong>None</strong> or a Filter Set; this is kept <em>per
