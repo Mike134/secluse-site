@@ -66,7 +66,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="backup-and-restore">Backup and Restore</h1>
-<p>Last Reviewed: 2026-10-04</p>
+<p>Last Reviewed: 2026-12-09</p>
 <h2 id="who-backs-up">Who backs up</h2>
 <ul>
 <li><strong>With a hub, the Hub does the backups.</strong> The hub holds every device's changes; a device's own backup
@@ -161,7 +161,11 @@ local folder: OneDrive doesn't sync it, and Windows doesn't copy it between PCs.
 <li><strong>Secluse Hub:</strong> <code>%LOCALAPPDATA%\Secluse Hub</code>: the hub's database <code>hub.db</code>, its certificate,
 the paired devices, its settings and its log.</li>
 <li><strong>Android:</strong> Secluse's private app storage. No other app can see it, and Secluse needs no
-storage permission. Uninstalling the app deletes it, so make a backup first.</li>
+storage permission. Uninstalling the app deletes it, so make a backup first. Android's Google
+backup and its copy to a new phone during setup are turned off for Secluse (since 1.2.1), so
+to move to a new phone, use the Hub or <strong>Backup and restore</strong>. Earlier versions may have left
+a copy in Google's backup: Google deletes it after about two months, or delete it now in
+Google One → <strong>Backups</strong>.</li>
 </ul>
 <p><strong>Don't open, edit, copy or delete the files in these folders, even while Secluse and the Hub
 are closed.</strong> They're a synced database: every record carries hidden version stamps that
