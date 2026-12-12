@@ -54,6 +54,7 @@
 <li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
 <li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
 <li><a href="Settings.html">Settings</a></li>
+<li><a href="Security.html">Security</a></li>
 <li><a href="Styles.html">Styles</a></li>
 <li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
 <li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
@@ -66,7 +67,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="hub-and-sync">Hub and Sync</h1>
-<p>Last Reviewed: 2026-10-04</p>
+<p>Updated: 2026-12-11</p>
 <p>Keeping several devices in sync takes two programs:</p>
 <ul>
 <li><strong>Secluse</strong>, the app you use on each device (Windows and Android).</li>
@@ -123,6 +124,9 @@ the next time Secluse is opened there.</li>
 <li>Android shows a quiet <strong>Secluse</strong> notification, <em>Connected to the Hub</em>, with no sound. Android
 requires it for an app that stays connected. To hide it, long-press it and turn off <strong>Hub
 connection</strong> (Secluse keeps working).</li>
+<li>Allow notifications when Secluse asks. Without them Android hides this notification and the
+reminders from your other devices. If you said no, turn them on in Android's Settings →
+Apps → Secluse → Notifications.</li>
 <li>After a restart or an update, Secluse reconnects by itself, without being opened.</li>
 <li>Allow Secluse to ignore battery optimization when the card asks, or Android may stop the
 connection.</li>
@@ -134,6 +138,12 @@ Less often saves battery, but if the connection drops without warning, for examp
 PC goes to sleep, the phone notices later, up to twice the time you chose. A reminder set on
 another device in that gap reaches the phone once it reconnects. On screen, Secluse always
 checks every 20 seconds.</p>
+<p><strong>With <a href="Security.html#with-a-hub">encryption</a> on,</strong> a locked or closed Secluse can't read your
+data. On Android it still syncs, in short visits at the <strong>Check in</strong> interval: each time, the hub
+lends the phone your data's key, Secluse syncs, updates the reminders and runs any scheduled
+scripts that are due, then forgets the key. The lock screen stays up, and the notification says
+when it last synced. On Windows the hidden process stays off while Secluse is locked, unless
+<strong>Let Windows hold the key for background tasks</strong> is on.</p>
 <h3 id="images">Images</h3>
 <p>Pictures travel differently from other fields:</p>
 <ul>
@@ -197,9 +207,12 @@ second time just brings its window forward.</li>
 <li><strong>Status:</strong> whether the hub server is running, its port, how long it's been up, the size of
 its data and its <strong>Restore ID</strong>, with <strong>Start</strong>, <strong>Stop</strong> and <strong>Restart</strong>. <strong>Change port</strong>
 moves it from the default 1340; Windows Firewall must allow the new port, and paired devices
-need <strong>Pair again</strong> afterwards.</li>
+need <strong>Pair again</strong> afterwards. With <a href="Security.html#with-a-hub">encryption</a> on, it says the
+hub's data is encrypted, or <em>Locked: waiting for a device</em> after a restart until a device
+unlocks it.</li>
 <li><strong>Paired devices:</strong> every device allowed to sync, when it was paired and last connected, and
-<strong>Pair a device</strong>. <strong>Remove</strong> stops that device syncing at once, until it's paired again.</li>
+<strong>Pair a device</strong>. <strong>Remove</strong> stops that device syncing at once, until it's paired again. A
+device that pairs again replaces its earlier entry, matched by its name.</li>
 <li><strong>Connected devices:</strong> who is connected right now, by name.</li>
 <li><strong>Log:</strong> the hub's own log.</li>
 <li><strong>Hub backups</strong> and <strong>Restore:</strong> see <a href="Backup_and_Restore.html">Backup and Restore</a>.</li>

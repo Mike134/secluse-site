@@ -54,6 +54,7 @@
 <li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
 <li><a href="Backup_and_Restore.html" aria-current="page">Backup and Restore</a></li>
 <li><a href="Settings.html">Settings</a></li>
+<li><a href="Security.html">Security</a></li>
 <li><a href="Styles.html">Styles</a></li>
 <li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
 <li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
@@ -66,7 +67,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="backup-and-restore">Backup and Restore</h1>
-<p>Last Reviewed: 2026-12-09</p>
+<p>Updated: 2026-12-09</p>
 <h2 id="who-backs-up">Who backs up</h2>
 <ul>
 <li><strong>With a hub, the Hub does the backups.</strong> The hub holds every device's changes; a device's own backup
@@ -76,6 +77,44 @@ restores happen on the Hub&quot;</em>, and <strong>Take the hub's data…</stron
 <li><strong>A device on its own</strong> (no hub) makes its own backups and restores with the controls below.
 Every backup is a complete copy of the data, not just the changes, so restoring only ever needs one file. <em>There are no incremental backups.</em> To save part of your data, use <a href="Import_and_Export.html#export-to-csv">Export to CSV</a>: it saves one table, as the grid shows it, and isn't a backup (bring it back with Import from CSV).</li>
 </ul>
+<h2 id="the-backup-password">The backup password</h2>
+<p><strong>Backups are encrypted with a backup password,</strong> so nobody who gets hold of a backup file can
+read it without the password. The data on the device itself isn't changed.</p>
+<ul>
+<li><strong>You choose it</strong> when you first choose a backup folder (or make a manual backup): at least
+12 characters, typed twice. A few words together are easy to remember, and a bar shows how
+strong it looks.</li>
+<li><strong>The device remembers it,</strong> so daily backups need nothing from you. On Windows only your
+Windows account can read it back; on Android it's kept in the phone's secure key store. It
+never syncs to your other devices.</li>
+<li><strong>You need it to restore a backup on another device,</strong> or after reinstalling. Keep it
+somewhere safe, such as a password manager. <strong>Show backup password…</strong> (in Settings →
+<a href="Security.html">Security</a>) shows it again on the device that remembers it.</li>
+<li><strong>Change backup password…</strong> (in Settings → Security) sets a new one and re-encrypts the
+automatic backups in the backup folder. Backups saved anywhere else (manual backups, copies)
+keep the password they were made with.</li>
+<li><strong>With <a href="Security.html">encryption</a> on,</strong> backups are encrypted with your data's key instead, and
+the backup password isn't used. A small file, <code>secluse_backup_key_….json</code>, is saved beside
+them: it lets your <strong>passphrase or recovery key</strong> open them on any device, even if this one is
+lost. It's useless without one of those; leave it with the backups. When you restore, type
+the backup password, your passphrase or your recovery key, whichever the backup was made
+with.</li>
+<li><strong>The Hub has its own backup password,</strong> set in its <strong>Hub backups</strong> card, because it's a
+separate program. Restoring a hub backup asks for that one.</li>
+<li><strong>With encryption on for your devices,</strong> the hub's backups are encrypted with your data's
+key too, and its backup password isn't used. Turning encryption on re-encrypts the hub
+backups already in its folder. Restoring a hub backup then asks for your passphrase or
+recovery key.</li>
+<li><strong>Backups made before Secluse 2.0 aren't encrypted,</strong> and still restore. A device or Hub that
+was already making backups keeps making them, unencrypted, until a password is set: Secluse
+asks once when it starts, and Settings and Health say <em>&quot;Backups are not encrypted&quot;</em> until
+then. When you set the first password, Secluse offers to encrypt the automatic backups
+already in the folder.</li>
+<li><strong>Forgotten it?</strong> If the device still remembers it, <strong>Show backup password…</strong> shows it.
+Otherwise a backup can't be opened without it: nobody, not even Secluse's maker, can recover
+it. Set a new password so that new backups use one you know.</li>
+</ul>
+<p>To open a backup with another tool, see <a href="Advanced_Topics.html">Advanced Topics</a>.</p>
 <h2 id="backups-on-the-hub">Backups on the Hub</h2>
 <p>In the Hub's <strong>Hub backups</strong> card:</p>
 <ul>
@@ -88,6 +127,8 @@ never touched.</li>
 fails. An encrypted, synced folder such as a Cryptomator vault works too: see
 <a href="Advanced_Topics.html">Advanced Topics</a>.</li>
 <li><strong>Check a backup file…</strong> tests a backup without changing anything.</li>
+<li><strong>Set backup password…</strong> (later <strong>Change backup password…</strong> and <strong>Show backup password…</strong>):
+see <a href="#the-backup-password">The backup password</a>.</li>
 </ul>
 <h2 id="backups-on-a-device-on-its-own">Backups on a device on its own</h2>
 <p>In <strong>Settings → Backup and restore</strong>:</p>
@@ -96,7 +137,8 @@ fails. An encrypted, synced folder such as a Cryptomator vault works too: see
 closed that day), into a folder you choose on that device. Files are named
 <code>secluse_db_backup_YYYY-MM-DD_HHMMSS.db</code>. The last 5 are kept (<strong>Keep the last</strong>: 3, 5, 7, 10,
 14 or 30), and older ones are deleted; only files with that name are ever deleted.
-<strong>Back up now</strong> makes one straight away.</li>
+<strong>Back up now</strong> makes one straight away. Backups are encrypted with the
+<a href="#the-backup-password">backup password</a>.</li>
 <li>The card shows the folder, the last backup, how many are kept, the oldest, and any error
 from the last attempt (for example, the folder is missing).</li>
 <li><strong>Until a folder is chosen,</strong> a red card says the device's data is unprotected, and a
@@ -111,7 +153,8 @@ Backups</strong>.</li>
 <h2 id="checking-a-backup">Checking a backup</h2>
 <p><strong>Check a backup file…</strong> (on a device on its own, and on the Hub) opens a backup read-only and
 tells you whether it's a complete, undamaged backup that this version of Secluse can restore.
-Nothing is changed, so it's the way to test a backup.</p>
+Nothing is changed, so it's the way to test a backup. For an encrypted backup it tries the
+remembered backup password first, and asks only if that doesn't open it.</p>
 <h2 id="restoring">Restoring</h2>
 <h3 id="a-device-on-its-own">A device on its own</h3>
 <p><strong>Settings → Backup and restore → Restore from a backup file…</strong> replaces everything on the
@@ -119,7 +162,8 @@ device with the backup. Afterward the device is back at the backup's moment: any
 changed since is gone from it.</p>
 <ol>
 <li><strong>Choose the file.</strong> Secluse checks it first: it must be an undamaged Secluse backup, and
-it can't be the live database itself.</li>
+it can't be the live database itself. An encrypted backup needs its backup password:
+Secluse tries the one it remembers, and asks if that doesn't open it.</li>
 <li><strong>Confirm.</strong> The restore happens the next time Secluse starts: press <strong>Close Secluse</strong> (or
 close it yourself) and open it again. Until then, <strong>Cancel the pending restore</strong> undoes the
 choice.</li>

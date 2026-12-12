@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Security.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Security.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Security · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Security.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1796129120">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a href="../guide/Support.html">Support</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Support.html">Support</a></li>
+<li><a href="Privacy_Statement.html">Privacy Statement</a></li>
+<li><a href="Security_Policy.html">Security Policy</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Security.html" aria-current="page">Security</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="security">Security</h1>
+<p>Updated: 2026-12-11</p>
+<p>Settings → <strong>Security</strong> holds encryption and the backup password.</p>
+<h2 id="encryption">Encryption</h2>
+<p><strong>Encryption is off to begin with.</strong> Your data is then stored as ordinary files, protected by
+your Windows or Android account: anyone who can sign in as you, or who takes the disk out, can
+read it. Turn encryption on to protect it with a passphrase of its own.</p>
+<p><strong>With encryption on,</strong> everything Secluse keeps on the device is encrypted: your records,
+search, pictures, table icons, custom fonts and backups. Secluse asks for your passphrase each
+time it opens.</p>
+<h3 id="turning-it-on">Turning it on</h3>
+<p><strong>Turn on encryption…</strong> takes you through four steps:</p>
+<ol>
+<li><strong>What it means.</strong> Read it: if you lose both your passphrase and your recovery key, nobody
+can get your data back, not even from a backup.</li>
+<li><strong>Choose a passphrase,</strong> typed twice: at least 12 characters. A few words together are easy
+to remember, and a bar shows how strong it looks.</li>
+<li><strong>Your recovery key,</strong> shown once: 52 letters and digits in groups of four, like
+<code>K7QF-2M9D-…</code>. <strong>Copy</strong> it or <strong>Save as text file…</strong>, and keep it somewhere safe, away from
+the device: a password manager, or printed and put away. To go on, tick <em>I've saved my
+recovery key</em> and type its last group of four.</li>
+<li><strong>Your existing backups.</strong> If the backup folder already has backups, Secluse offers to
+encrypt them with your new key (ticked).</li>
+</ol>
+<p>Secluse then encrypts your data, which takes a few seconds to a minute. Keep it open until it
+says <em>Encryption is on</em>.</p>
+<h3 id="with-a-hub">With a hub</h3>
+<p><strong>Encryption covers all your devices and the hub together.</strong> Turning it on, on any paired
+device, encrypts the hub first, then that device. The hub must be running. The first page then
+says so.</p>
+<ul>
+<li><strong>Every device uses the same passphrase and recovery key.</strong> Each other device notices the
+next time it connects: it asks for the passphrase (or the recovery key, then a new
+passphrase), encrypts itself, and syncs again. <strong>Not now</strong> leaves it unsynced until you do:
+Settings → <strong>Hub connection</strong> and Health show why, with an <strong>Encrypt this device…</strong> button.</li>
+<li><strong>The hub never stores the key.</strong> When the hub PC restarts, the hub is locked: it holds your
+data encrypted and syncs nothing. The first device you unlock unlocks it too. Secluse Hub
+shows <em>Locked: waiting for a device</em> until then.</li>
+<li><strong>An Android phone keeps syncing while it's locked,</strong> with <strong>Stay connected to the Hub</strong> on.
+When you unlock it, the phone registers a key with the hub. That key is kept in the Android key
+store, where other apps can't use it and it can't be copied off the phone. While the phone is
+locked, it proves it holds that key and the hub lends it your data's key for a short sync (see
+<a href="Hub_and_Sync.html#staying-connected-with-secluse-closed">Hub and Sync</a>). This doesn't work
+while the hub is locked. The hub's <strong>Paired devices</strong> list marks such a phone <em>syncs while
+locked</em>, and <strong>Remove</strong> ends it.</li>
+<li><strong>While the hub is unlocked,</strong> your data's key is in the hub server's memory. A program
+running as your Windows account on the hub PC could read it with effort, just as it could on
+an unlocked device.</li>
+<li><strong>Changing the passphrase</strong> on one device changes it on all of them. A device that was off
+takes the new one the next time it connects. If it's locked with the old passphrase still on
+it, type the new one: Secluse fetches it from the hub.</li>
+<li><strong>Turning encryption off</strong> on any device turns it off for the hub and every device. The hub
+must be running. Each other device switches back the next time it's unlocked and says so.</li>
+<li><strong>A device that was encrypted on its own</strong> with a different passphrase asks for your other
+devices' passphrase and switches to their key.</li>
+<li><strong>Pairing a new device</strong> with an encrypted hub asks for the passphrase before it takes the
+hub's data. Pairing an encrypted device with a hub that isn't encrypted either encrypts the
+hub (an empty hub, which this device fills) or turns encryption off on this device (when it
+takes the hub's data).</li>
+</ul>
+<h3 id="unlocking">Unlocking</h3>
+<p>When Secluse opens, or after it locks, it shows <em>Secluse is locked</em>. Type your passphrase and
+press <strong>Unlock</strong>.</p>
+<ul>
+<li><strong>Forgot your passphrase?</strong> Choose <strong>Use recovery key</strong>, type the key (spaces, dashes and
+capitals don't matter), then choose a new passphrase. The recovery key stays the same.</li>
+<li><strong>There's no limit on tries.</strong> Each try takes about a second, which is what makes guessing
+slow.</li>
+</ul>
+<h3 id="unlocking-with-your-fingerprint-or-windows-hello">Unlocking with your fingerprint or Windows Hello</h3>
+<p>Instead of typing the passphrase each time, you can unlock with your fingerprint on Android, or
+with Windows Hello on Windows (your face, fingerprint or Hello PIN). It's off unless you turn it
+on, for each device, in <strong>Settings → Security → Unlock with fingerprint</strong> (or <strong>Unlock with
+Windows Hello</strong>). Turning it on asks for your passphrase, then for your fingerprint or Hello.</p>
+<ul>
+<li><strong>The lock screen asks by itself</strong> when Secluse opens, and when you come back to it after it
+locked. After <strong>Lock now</strong> it waits: press <strong>Use fingerprint</strong> (or <strong>Use Windows Hello</strong>). The
+passphrase box is always below, and <strong>Use recovery key</strong> too.</li>
+<li><strong>It works after a restart too,</strong> and nothing leaves the device: the phone's secure hardware or
+the PC's security chip keeps the key that opens Secluse's copy, and only releases it after your
+fingerprint or Hello. The copy isn't synced and isn't in backups.</li>
+<li><strong>Your passphrase is needed instead</strong> after too many failed tries (Android or Windows pauses
+the fingerprint or Hello for a while), and once after a fingerprint is added to the phone,
+Windows Hello is reset, or your data's key changes (joining a hub encrypted with another key).
+That way someone who adds their own fingerprint can't open Secluse with it. After that
+passphrase unlock, Secluse asks for your fingerprint or Hello to set it up again.</li>
+<li><strong>Turning encryption off</strong> turns this off too.</li>
+<li><strong>The Settings switch is greyed</strong> until a fingerprint or Windows Hello is set up in Android's
+or Windows' own settings.</li>
+</ul>
+<h3 id="locking">Locking</h3>
+<ul>
+<li><strong>Lock now</strong> locks straight away.</li>
+<li><strong>Lock after</strong> sets how long Secluse waits without use before it locks: 15 minutes unless you
+change it. <em>Only when Secluse closes</em> never locks while it's open. On Android, time with
+Secluse in the background counts, so leaving it for that long locks it.</li>
+<li><strong>Closing Secluse</strong> locks it on Windows. On Android, closing its window doesn't lock it: only
+the <em>Lock after</em> time or <strong>Lock now</strong> does. Secluse keeps the key only in memory, though, so
+after the phone restarts, or if Android stops Secluse completely, it asks for the passphrase,
+or your fingerprint if you've turned that on.</li>
+</ul>
+<p><strong>While Secluse is locked,</strong> nothing can read your data, including Secluse's own background
+work. Scheduled scripts and backups wait until you next unlock; then any that are due run once.
+Reminders still come (see below).</p>
+<h3 id="reminders-and-scheduled-scripts">Reminders and scheduled scripts</h3>
+<ul>
+<li><strong>Reminders keep coming while Secluse is locked or closed.</strong> While it's unlocked, Secluse
+hands the next 14 days' reminders (up to 100) to Windows or Android, which show them at their
+time. Tapping one shows the lock screen; after you unlock, the record opens (or the Snooze
+dialog, for <strong>Snooze…</strong>). Left locked longer than 14 days, the reminders stop until you next
+unlock, when the latest missed one of each record shows once.</li>
+<li><strong>Show reminder titles:</strong> off, reminders say <em>&quot;Secluse reminder&quot;</em>; on, they show the record,
+as with encryption off. Windows or Android keeps the text of the reminders handed to it
+outside the encryption, which is why it's off unless you turn it on.</li>
+<li><strong>Scheduled scripts run only while Secluse is open and unlocked,</strong> once a minute. Settings →
+Automation → <strong>Background processes</strong> says so.</li>
+<li><strong>Let Windows hold the key for background tasks</strong> (Windows only, off unless you turn it on,
+after your passphrase). Windows keeps a copy of your data's key that only your Windows account
+can read, so reminders and scheduled scripts run with Secluse closed, as with encryption off.
+The cost: your data is then protected from someone who takes the disk, but not from someone
+signed in to Windows as you. Turning encryption off deletes the copy.</li>
+</ul>
+<h3 id="change-passphrase">Change passphrase…</h3>
+<p>Type your current passphrase, then the new one twice. It changes at once; the recovery key
+stays the same.</p>
+<h3 id="show-backup-key">Show backup key…</h3>
+<p>With encryption on, backups are encrypted with your data's key instead of a backup password.
+<strong>Show backup key…</strong> (after your passphrase) shows that key, for opening a backup with another
+program: see <a href="Advanced_Topics.html">Advanced Topics</a>. Anyone with this key and a backup can read
+your data.</p>
+<h3 id="turn-off-encryption">Turn off encryption…</h3>
+<p>After your passphrase, Secluse stores your data readable again. Backups made while encryption
+was on stay encrypted, and your passphrase or recovery key still opens them. New backups use a
+backup password, which Secluse asks you to set.</p>
+<h3 id="what-encryption-doesnt-cover">What encryption doesn't cover</h3>
+<ul>
+<li><strong>Old copies on the disk.</strong> Turning encryption on deletes the readable files, but on an SSD
+their contents can stay on the disk until it's reused. For full protection, also turn on the
+device's own encryption: BitLocker on Windows; Android encrypts storage when a screen lock is
+set.</li>
+<li><strong>Secluse's logs</strong> stay readable. They hold no record contents, only what happened.</li>
+<li><strong>While Secluse is unlocked,</strong> anyone using the device can see your data, as before.</li>
+<li><strong>File names</strong> of pictures show the table and field they belong to, not their contents.</li>
+</ul>
+<h2 id="backup-password">Backup password</h2>
+<p>With encryption off, backups are encrypted with a backup password: see
+<a href="Backup_and_Restore.html#the-backup-password">Backup and Restore</a>. <strong>Set / Change backup
+password…</strong> and <strong>Show backup password…</strong> are here. With encryption on, the backup password
+isn't used.</p>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Security.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Donate</h4>
+        <ul>
+          <li><a href="https://buymeacoffee.com/scearp">Buy Me a Coffee</a></li>
+          <li><a href="https://ko-fi.com/secluse">Ko-fi</a></li>
+          <li><a href="https://www.paypal.com/donate/?hosted_button_id=WA2YZSKGV4LZ6">PayPal</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

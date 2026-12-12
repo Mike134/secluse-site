@@ -54,6 +54,7 @@
 <li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
 <li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
 <li><a href="Settings.html">Settings</a></li>
+<li><a href="Security.html">Security</a></li>
 <li><a href="Styles.html">Styles</a></li>
 <li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
 <li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
@@ -66,7 +67,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="secluse-advanced-topics">Secluse Advanced Topics</h1>
-<p>Last Reviewed: 2026-10-01</p>
+<p>Updated: 2026-12-09</p>
 <p>Questions about less common ways of using Secluse, for people who like to set things up
 their own way. For everyday use, start with the <a href="./">User Guide</a>.</p>
 <h2 id="can-i-keep-an-off-device-copy-of-my-backups-without-giving-up-privacy">Can I keep an off-device copy of my backups without giving up privacy?</h2>
@@ -105,6 +106,7 @@ offers <strong>Back up this device first</strong>); its old data stays in that b
 <h2 id="can-i-open-or-edit-secluses-database-with-another-tool">Can I open or edit Secluse's database with another tool?</h2>
 <p><strong>Safe:</strong>
 Make a copy of a backup file and open the copy with a SQLite tool, to look at your data or build reports. Nothing you do to it affects Secluse.</p>
+<p>Backups are encrypted with your <a href="Backup_and_Restore.html#the-backup-password">backup password</a>. They're in SQLCipher 4 format, so the tool must support SQLCipher. <strong>DB Browser for SQLite</strong> installs two programs: open <strong>DB Browser for SQLCipher</strong> (the plain <em>DB Browser for SQLite</em> can't read encrypted files). Choose <em>Open Database</em> and pick the copy. In the box that appears, type the backup password, leave the key type as <strong>Passphrase</strong>, and choose <strong>SQLCipher 4 defaults</strong>. Other tools need SQLCipher support added, for example a SQLCipher driver in DBeaver. Backups made with <a href="Security.html">encryption</a> on open the same way, with the key from Settings → Security → <strong>Show backup key…</strong> as the password. Backups made before Secluse 2.0 aren't encrypted, and open in any SQLite tool.</p>
 <p>Once a file has been opened in another tool, don't use it with Secluse again. Tools such as DBeaver, Letos and others can make small changes to a database just by opening it, whether or not you save anything.</p>
 <p><strong>Keep the original backup untouched for restoring, and treat the copy of the backup as yours for anything else.</strong></p>
 <p><strong>Not safe:</strong></p>
