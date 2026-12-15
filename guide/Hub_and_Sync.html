@@ -69,7 +69,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="hub-and-sync">Hub and Sync</h1>
-<p>Updated: 2026-12-14</p>
+<p>Updated: 2026-12-15</p>
 <p>Keeping several devices in sync takes two programs:</p>
 <ul>
 <li><strong>Secluse</strong>, the app you use on each device (Windows, Linux and Android).</li>
@@ -92,9 +92,11 @@ run the hub.</li>
 </ul>
 <h3 id="how-sync-behaves">How sync behaves</h3>
 <ul>
-<li><strong>Changes merge field by field.</strong> Two devices changing <em>different</em> fields of the same record,
-even while offline, merge cleanly.</li>
-<li><strong>The same field changed on two offline devices:</strong> the later change wins, without asking.</li>
+<li><strong>Changes merge record by record.</strong> Changes to different records always merge cleanly, even
+when made offline.</li>
+<li><strong>The same record changed on two devices while apart:</strong> the later change to that record
+wins, without asking, including any fields only the other device changed. If you edit a
+record on a device that's offline, sync it before editing that record somewhere else.</li>
 <li><strong>A device catches up as soon as it can reach the hub:</strong> Wi-Fi back, Secluse reopened, a VPN
 turned off.</li>
 <li><strong>With Secluse closed,</strong> a phone (on Wi-Fi) or a PC stays connected, so changes from your
