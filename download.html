@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download Secluse for Windows and Android</title>
-<meta name="description" content="Download Secluse free for Windows 11 and Android 10 or later. Which file to choose, how to install it, and how to add the optional Secluse Hub.">
+<title>Download Secluse for Windows, Linux and Android</title>
+<meta name="description" content="Download Secluse free for Windows 11, Linux and Android 10 or later. Which file to choose, how to install it, and how to add the optional Secluse Hub.">
 <meta name="referrer" content="no-referrer">
 <!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
@@ -12,8 +12,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:title" content="Download Secluse for Windows and Android">
-<meta property="og:description" content="Download Secluse free for Windows 11 and Android 10 or later. Which file to choose, how to install it, and how to add the optional Secluse Hub.">
+<meta property="og:title" content="Download Secluse for Windows, Linux and Android">
+<meta property="og:description" content="Download Secluse free for Windows 11, Linux and Android 10 or later. Which file to choose, how to install it, and how to add the optional Secluse Hub.">
 <meta property="og:image" content="https://secluse.app/assets/icon-256.png">
 <meta name="theme-color" content="#092241">
 <link rel="stylesheet" href="assets/style.css?v=1797259117">
@@ -38,7 +38,7 @@
 <section class="hero page-hero">
   <div class="wrap">
     <h1>Download Secluse</h1>
-    <p class="lead">Free for Windows 11 and Android 10 or later. Every release is published on GitHub,
+    <p class="lead">Free for Windows 11, Linux (64-bit Intel and AMD) and Android 10 or later. Every release is published on GitHub,
       with its release notes and checksums.</p>
     <div class="buttons">
       <a class="btn btn-primary" href="https://github.com/Mike134/secluse/releases/latest">Go to the latest release</a>
@@ -71,8 +71,25 @@
         <div class="note">
           <p><strong>Android only?</strong> Secluse works fully on a single phone or tablet. To share
             data between two or more devices, though, you need a Secluse Hub, and the Hub runs on a
-            Windows PC.</p>
+            Windows PC or a Linux computer.</p>
         </div>
+      </div>
+      <div class="card">
+        <h2>Linux</h2>
+        <p>64-bit Intel or AMD. On the release page, under <strong>Assets</strong>, download
+          <code>Secluse-&lt;version&gt;-x86_64.AppImage</code>, allow it to run as a program (its
+          Properties → Permissions), and open it. Secluse offers to add itself to your app menu.</p>
+        <p>Nothing else to install, and no administrator password. Your data stays in your home
+          folder.</p>
+      </div>
+      <div class="card">
+        <h2>Secluse Hub on Linux</h2>
+        <p>For a home server, a Raspberry Pi or any always-on Linux computer: download
+          <code>secluse-hub-&lt;version&gt;-linux-x64.tar.gz</code> (or <code>-arm64</code>) and run
+          its installer, or use the Docker image <code>ghcr.io/mike134/secluse-hub</code>.</p>
+        <p>There's no window: you manage it from any paired device, in <strong>Settings → Hub and
+          sync → Hub settings</strong>. <a href="guide/Hub_on_Linux.html">Hub on Linux</a> has the
+          steps.</p>
       </div>
     </div>
   </div>
@@ -86,6 +103,9 @@
       <tbody>
         <tr><td><code>Secluse-Setup-&lt;version&gt;.exe</code></td><td>Windows 11 (64-bit). Installs Secluse and, if you choose, Secluse Hub.</td></tr>
         <tr><td><code>Secluse-&lt;version&gt;.apk</code></td><td>Android 10 or later.</td></tr>
+        <tr><td><code>Secluse-&lt;version&gt;-x86_64.AppImage</code></td><td>Linux, 64-bit Intel and AMD.</td></tr>
+        <tr><td><code>secluse-&lt;version&gt;-linux-x64.tar.gz</code></td><td>The same Linux app, unpacked, for those who package it themselves.</td></tr>
+        <tr><td><code>secluse-hub-&lt;version&gt;-linux-x64.tar.gz</code>, <code>…-arm64.tar.gz</code></td><td>Secluse Hub for Linux, with its installer (arm64: ARM, such as a Raspberry Pi).</td></tr>
         <tr><td><code>SHA256SUMS.txt</code></td><td>Checksums, to confirm a download is intact.</td></tr>
         <tr><td>Source code (zip, tar.gz)</td><td>Ignore these: GitHub adds them to every release, and here they hold only documents, not the app.</td></tr>
       </tbody>
