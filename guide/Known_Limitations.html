@@ -38,6 +38,7 @@
 <div class="wrap guide">
 <nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
 <li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Choosing_Your_Setup.html">Choosing your setup</a></li>
 <li><a href="Support.html">Support</a></li>
 <li><a href="Privacy_Statement.html">Privacy Statement</a></li>
 <li><a href="Security_Policy.html">Security Policy</a></li>
@@ -51,6 +52,7 @@
 <li><a href="Search.html">Search</a></li>
 <li><a href="Import_and_Export.html">Import and Export</a></li>
 <li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="Hub_on_Linux.html">Hub on Linux</a></li>
 <li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
 <li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
 <li><a href="Settings.html">Settings</a></li>
@@ -67,7 +69,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="known-limitations">Known Limitations</h1>
-<p>Updated: 2026-12-09</p>
+<p>Updated: 2026-12-14</p>
 <p>Things Secluse doesn't do, or does differently, so you know before you look for them.</p>
 <h2 id="privacy-and-security">Privacy and security</h2>
 <ul>
@@ -85,9 +87,13 @@ never directly with each other.</li>
 <li><strong>Sync happens on your home network.</strong> Away from home, a device's changes wait, and go
 through when it's back on your home network (or on a VPN that reaches it). See
 <a href="Hub_and_Sync.html">Hub and Sync</a>.</li>
-<li><strong>One hub per group of devices, on a Windows PC.</strong> Android can't run the hub.</li>
-<li><strong>Windows 11 and Android 10 or later only.</strong> There's no version for Windows 10, Apple
-devices or a web browser.</li>
+<li><strong>One hub per group of devices,</strong> on a Windows PC or a Linux computer. Android can't run the
+hub.</li>
+<li><strong>Windows 11, Linux (x64) and Android 10 or later only.</strong> There's no version for Windows 10,
+Apple devices or a web browser, and the Linux app is for 64-bit Intel and AMD computers
+only (the Linux hub also runs on ARM).</li>
+<li><strong>On Linux,</strong> <strong>Capture current location</strong> is greyed out, and on desktops that use Wayland
+the desktop, not Secluse, chooses where the window opens.</li>
 </ul>
 <h2 id="fields">Fields</h2>
 <ul>
@@ -103,7 +109,7 @@ a phone's GPS, and without altitude.</li>
 </ul>
 <h2 id="scripts">Scripts</h2>
 <ul>
-<li><strong>On Windows, a scheduled script can run up to about a minute late;</strong> Android runs them to the
+<li><strong>On Windows and Linux, a scheduled script can run up to about a minute late;</strong> Android runs them to the
 second.</li>
 <li><strong>The script editor colors your code but doesn't suggest Secluse's commands;</strong> this guide is
 the reference.</li>

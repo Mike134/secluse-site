@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub on Linux · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Hub on Linux.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Hub_on_Linux.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Hub on Linux · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Hub on Linux.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1797259117">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a href="../guide/Support.html">Support</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Choosing_Your_Setup.html">Choosing your setup</a></li>
+<li><a href="Support.html">Support</a></li>
+<li><a href="Privacy_Statement.html">Privacy Statement</a></li>
+<li><a href="Security_Policy.html">Security Policy</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="Hub_on_Linux.html" aria-current="page">Hub on Linux</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Security.html">Security</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="hub-on-linux">Hub on Linux</h1>
+<p>Updated: 2026-12-14</p>
+<p>From Secluse 2.2, the hub can run on a Linux computer instead of a Windows PC: a home server,
+a NAS, a Raspberry Pi or a small always-on box. It does everything the Windows hub does. It
+has no window of its own: you manage it from any paired device, in <strong>Settings → Hub and sync →
+Hub settings…</strong> (see <a href="Hub_and_Sync.html#hub-settings">Hub and Sync</a>).</p>
+<p>What the Secluse Hub window does on Windows is done here from a paired device, or with a
+command on the hub's computer: see <a href="Choosing_Your_Setup.html#where-things-are">Where things are</a>.
+To set up a Linux hub from the start, see <a href="Choosing_Your_Setup.html#setup-3-hub-on-a-linux-computer-or-nas">Choosing your setup</a>.</p>
+<p>There are two ways to run it:</p>
+<ul>
+<li><strong><a href="#in-docker">Docker</a></strong>, on anything that runs Docker (most NAS boxes included).</li>
+<li><strong><a href="#the-plain-download">The plain download</a></strong>, on a Linux computer with systemd (Ubuntu,
+Debian, Raspberry Pi OS, Fedora and most others).</li>
+</ul>
+<p>Both come for 64-bit Intel and AMD computers (x64) and for 64-bit ARM (ARM64, for example a
+Raspberry Pi 4 or 5 running a 64-bit system).</p>
+<p>Only one hub per group of devices. If you move from a Windows hub to a Linux one, see
+<a href="#moving-the-hub-to-another-computer">Moving the hub to another computer</a>.</p>
+<h2 id="in-docker">In Docker</h2>
+<ol>
+<li>
+<p>In an empty folder, save this as <code>docker-compose.yml</code>:</p>
+<pre><code class="language-yaml">services:
+  hub:
+    image: ghcr.io/mike134/secluse-hub:latest
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - secluse-hub-data:/data
+    stop_grace_period: 60s
+
+volumes:
+  secluse-hub-data:
+</code></pre>
+</li>
+<li>
+<p>Start it: <code>docker compose up -d</code>. It starts again by itself after a restart.</p>
+</li>
+<li>
+<p>Get the code for your first device, then pair it (see <a href="#pairing">Pairing</a>):
+<code>docker compose exec hub secluse-hub pair</code></p>
+</li>
+</ol>
+<ul>
+<li><strong>The host network</strong> (<code>network_mode: host</code>) lets devices find the hub by themselves and
+gives it your computer's own address, port 1340. Without it (<code>ports: [&quot;1340:1340&quot;]</code>
+instead), the hub works, but devices must type its address, and <code>pair</code> may show the
+container's address: add <code>--address</code> and your computer's address.</li>
+<li><strong>Its data</strong> (the database, its certificate, the pairings and backups) is in the
+<code>secluse-hub-data</code> volume, at <code>/data</code> inside the container. Keep the volume: deleting it
+deletes the hub's data.</li>
+<li><strong>The log:</strong> <code>docker compose logs hub</code>, or <strong>Show the Hub's log</strong> in Hub settings.</li>
+<li><strong>Update:</strong> <code>docker compose pull &amp;&amp; docker compose up -d</code>. The data and pairings are kept.</li>
+<li><strong>A backup folder elsewhere</strong> (another disk, a NAS share): mount it into the container, for
+example add <code>- /mnt/disk/secluse-backups:/backups</code> under <code>volumes:</code>, make that folder
+writable by the hub (<code>sudo chown 1340:1340 /mnt/disk/secluse-backups</code>), then
+<code>docker compose up -d</code> and choose <code>/backups</code> in Hub settings → <strong>Change folder…</strong>. Not
+<code>/data</code>: that's the hub's own data, and the hub refuses it.</li>
+</ul>
+<h2 id="the-plain-download">The plain download</h2>
+<ol>
+<li>From the <a href="https://github.com/Mike134/secluse/releases/latest">release page</a>, download
+<code>secluse-hub-&lt;version&gt;-linux-x64.tar.gz</code>, or <code>…-linux-arm64.tar.gz</code> for ARM64.
+(<code>uname -m</code> says which: <code>x86_64</code> is x64, <code>aarch64</code> is ARM64.)</li>
+<li>Unpack it and run the installer:<pre><code>tar -xzf secluse-hub-*-linux-*.tar.gz
+cd secluse-hub
+sudo ./install.sh
+</code></pre>
+</li>
+<li>It starts the hub and shows the pairing code for your first device: pair it now (see
+<a href="#pairing">Pairing</a>). The code lasts until a device uses it.</li>
+</ol>
+<ul>
+<li><strong>What it installs:</strong> the program in <code>/opt/secluse-hub</code>, a <code>secluse-hub</code> command, a
+<code>secluse-hub</code> system user it runs as, and a systemd service that starts it with the computer
+and restarts it if it stops.</li>
+<li><strong>Its data</strong> is in <code>/var/lib/secluse-hub</code>, readable only by that user. Its backups go to
+<code>/var/lib/secluse-hub/backups</code> unless you choose another folder in Hub settings → <strong>Change
+folder…</strong>. The hub must be able to write there: for a folder it can't, that dialog shows the
+command that gives it one, such as
+<code>sudo install -d -o secluse-hub -g secluse-hub '/mnt/backup/Secluse Hub Backups'</code>.</li>
+<li><strong>Check it:</strong> <code>secluse-hub status</code>, or <code>systemctl status secluse-hub</code>.</li>
+<li><strong>The log:</strong> <code>journalctl -u secluse-hub</code>, <code>/var/lib/secluse-hub/hub.log</code>, or <strong>Show the
+Hub's log</strong> in Hub settings.</li>
+<li><strong>Update:</strong> download the new version and run its <code>install.sh</code> the same way. It says
+<em>Updating</em>, and the data and pairings are kept: there's nothing to pair again.</li>
+<li><strong>Another port:</strong> <code>sudo systemctl edit secluse-hub</code>, add<pre><code>[Service]
+Environment=SECLUSE_HUB_PORT=1341
+</code></pre>
+then <code>sudo systemctl restart secluse-hub</code>, and pair the devices again.</li>
+<li><strong>Uninstall:</strong> <code>sudo /opt/secluse-hub/uninstall.sh</code> removes the program and keeps the data,
+so installing again carries on with the same pairings and needs no new pairing.
+<code>sudo ./uninstall.sh --purge</code> (in the
+unpacked download) deletes the data and the backups in <code>/var/lib/secluse-hub</code> too, after
+you type <code>DELETE</code>.</li>
+</ul>
+<h2 id="pairing">Pairing</h2>
+<p>There's no screen on the hub, so the <strong>first device</strong> is paired with a code from the hub's
+computer. After that, every other device is paired from a device that's already paired.</p>
+<p><strong>The first device:</strong></p>
+<ol>
+<li>
+<p><strong>Get the code.</strong> <code>install.sh</code> shows it when it finishes. Later, or for Docker, ask for it:</p>
+<ul>
+<li><strong>The plain download:</strong> <code>secluse-hub pair</code></li>
+<li><strong>Docker:</strong> <code>docker compose exec hub secluse-hub pair</code></li>
+</ul>
+<p>It shows a 6-digit code, the hub's address (for example <code>192.168.1.50:1340</code>) and a QR code.
+While no device is paired, the code lasts until a device uses it, and asking again shows
+the same one.</p>
+</li>
+<li>
+<p><strong>On the device,</strong> open Secluse: <strong>Settings → Hub and sync → Pair with a hub…</strong> (or
+<strong>Connect to a hub…</strong> on a new install's first screen).</p>
+</li>
+<li>
+<p><strong>Choose the hub</strong> under <strong>Hubs on this network</strong> (<em>Secluse Hub on</em> and the computer's
+name). If it isn't listed, type its address. An Android phone can <strong>Scan the QR code</strong>
+instead.</p>
+</li>
+<li>
+<p><strong>Type the code</strong> and press <strong>Pair</strong>. The device's data becomes the hub's starting data.</p>
+</li>
+<li>
+<p><strong>Restart Secluse</strong> when it asks (on Windows it opens again by itself). It then syncs.</p>
+</li>
+</ol>
+<p><strong>Every other device:</strong> on a paired device, <strong>Settings → Hub and sync → Hub settings… → Pair
+another device…</strong> shows a code and a QR for 5 minutes. On the new device, do steps 2 to 5 with
+that code. It takes the hub's data (see <a href="Hub_and_Sync.html#pairing-a-device">Hub and Sync</a>).</p>
+<p><code>secluse-hub pair</code> also works once devices are paired; its code then lasts 5 minutes.</p>
+<h2 id="the-firewall">The firewall</h2>
+<p>Most Linux computers have no firewall on. If yours does, let devices reach port 1340 (and
+port 5353, so they find the hub by themselves). With ufw:</p>
+<pre><code>sudo ufw allow 1340/tcp
+sudo ufw allow 5353/udp
+</code></pre>
+<h2 id="encryption-on-a-linux-hub">Encryption on a Linux hub</h2>
+<p><a href="Security.html#with-a-hub">Encryption</a> works the same as on Windows. After the hub's computer or
+the container restarts, the hub is <strong>locked</strong> until a device with the key connects. That
+happens by itself within seconds while Secluse is open and unlocked on any device.
+<code>secluse-hub status</code> and Hub settings say whether it's locked.</p>
+<h2 id="the-backup-password-on-linux">The backup password on Linux</h2>
+<p>With encryption off, the hub's backups are encrypted with its backup password (set in Hub
+settings). On Linux the hub keeps that password in a file readable only by the hub's user
+(<code>backup_password.txt</code> in its data folder), where Windows locks it to the Windows account.
+Anyone with administrator (root) access to the hub's computer can read it, and the hub's data
+too. Turning encryption on avoids this: the hub then keeps no key at all.</p>
+<h2 id="moving-the-hub-to-another-computer">Moving the hub to another computer</h2>
+<p>To move from a Windows hub to a Linux one (or between any two computers):</p>
+<ol>
+<li>Make sure every device has synced (each shows it's connected).</li>
+<li>Install the new hub. It starts empty.</li>
+<li>On each device, <strong>Settings → Hub and sync → Leave this hub</strong>, then pair it with the new
+hub. The first device fills the new hub with its data; every later device takes the hub's
+data (see <a href="Hub_and_Sync.html#pairing-a-device">Hub and Sync</a>).</li>
+<li>Uninstall the old hub when everything is across.</li>
+</ol>
+<p>The old hub's backups stay where they were: keep them until the new hub has backups of its
+own.</p>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Hub_on_Linux.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Donate</h4>
+        <ul>
+          <li><a href="https://buymeacoffee.com/scearp">Buy Me a Coffee</a></li>
+          <li><a href="https://ko-fi.com/secluse">Ko-fi</a></li>
+          <li><a href="https://www.paypal.com/donate/?hosted_button_id=WA2YZSKGV4LZ6">PayPal</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -38,6 +38,7 @@
 <div class="wrap guide">
 <nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
 <li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Choosing_Your_Setup.html">Choosing your setup</a></li>
 <li><a href="Support.html">Support</a></li>
 <li><a href="Privacy_Statement.html" aria-current="page">Privacy Statement</a></li>
 <li><a href="Security_Policy.html">Security Policy</a></li>
@@ -51,6 +52,7 @@
 <li><a href="Search.html">Search</a></li>
 <li><a href="Import_and_Export.html">Import and Export</a></li>
 <li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="Hub_on_Linux.html">Hub on Linux</a></li>
 <li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
 <li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
 <li><a href="Settings.html">Settings</a></li>
@@ -67,7 +69,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="secluse-privacy-statement">Secluse Privacy Statement</h1>
-<p>Updated: 2026-12-09</p>
+<p>Updated: 2026-12-14</p>
 <p>Secluse is built so that your data is yours alone.</p>
 <p><strong>How Secluse protects your privacy:</strong></p>
 <ul>
@@ -80,6 +82,9 @@
 Secluse and, if you use one, on the PC running the Secluse Hub:</p>
 <ul>
 <li>Windows: <code>%LOCALAPPDATA%\Secluse</code>, and <code>%LOCALAPPDATA%\Secluse Hub</code> on the hub PC.</li>
+<li>Linux: <code>~/.local/share/Secluse</code>, or <code>~/.var/app/app.secluse.Secluse/data/Secluse</code> for the
+Flatpak, readable only by your account; and the hub's own folder on a Linux hub computer (see
+<a href="Hub_on_Linux.html">Hub on Linux</a>).</li>
 <li>Android: Secluse's private app storage. Android's own Google backup and its copy to a new
 phone are turned off for Secluse, so none of it goes to Google Drive.</li>
 </ul>
@@ -87,7 +92,9 @@ phone are turned off for Secluse, so none of it goes to Google Drive.</li>
 paste it, and holds records only for the tables you tick.</p>
 <p><strong>How it travels.</strong> Devices sync only with a Secluse Hub they have been paired with on your
 own network, over an encrypted connection. The hub accepts no device that hasn't been
-paired.</p>
+paired. So devices can find it, the hub announces itself on your home network (never beyond
+it) with its computer's name, its version and its certificate's fingerprint; nothing about
+your data.</p>
 <p><strong>When Secluse uses the internet.</strong> Only when you ask it to:</p>
 <ul>
 <li><strong>Check for updates:</strong> one request to GitHub, where Secluse is published, when you press
@@ -121,7 +128,7 @@ or added to any list. Ask, and they're deleted.</p>
 <li>notifications (reminders and scheduled scripts);</li>
 <li>exact alarms on Android (on-time reminders).</li>
 </ul>
-<p><strong>Under Your control.</strong> Everything Secluse stores is in the folders mentioned above. Uninstalling Secluse keeps your data on Windows, so you don't lose it by accident; delete those folders to
+<p><strong>Under Your control.</strong> Everything Secluse stores is in the folders mentioned above. Uninstalling Secluse keeps your data on Windows and Linux, so you don't lose it by accident; delete those folders to
 remove it. On Android, uninstalling deletes it, so back it up first.</p>
 
 <p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Privacy_Statement.md">View this page on GitHub</a></p>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing your setup · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Choosing your setup.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Choosing_Your_Setup.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Choosing your setup · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Choosing your setup.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1797259117">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a href="../guide/Support.html">Support</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Choosing_Your_Setup.html" aria-current="page">Choosing your setup</a></li>
+<li><a href="Support.html">Support</a></li>
+<li><a href="Privacy_Statement.html">Privacy Statement</a></li>
+<li><a href="Security_Policy.html">Security Policy</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="Hub_on_Linux.html">Hub on Linux</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Security.html">Security</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="choosing-your-setup">Choosing your setup</h1>
+<p>Updated: 2026-12-14</p>
+<p>Secluse works on one device by itself. To use it on several devices, they sync through a
+<strong>hub</strong>: a small program on one computer in your home that keeps a shared copy of your data.
+Pick your setup below, then follow its steps from the start.</p>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>For you if…</th>
+<th>You need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#setup-1-one-device">1. One device</a></td>
+<td>You use Secluse on one computer or one phone</td>
+<td>Just Secluse</td>
+</tr>
+<tr>
+<td><a href="#setup-2-hub-on-a-windows-pc">2. Hub on a Windows PC</a></td>
+<td>Your devices are Windows PCs and Android phones</td>
+<td>A Windows PC that's on while you use Secluse</td>
+</tr>
+<tr>
+<td><a href="#setup-3-hub-on-a-linux-computer-or-nas">3. Hub on a Linux computer or NAS</a></td>
+<td>You have an always-on Linux computer, home server or NAS</td>
+<td>That computer, with Docker or with systemd</td>
+</tr>
+<tr>
+<td><a href="#setup-4-everything-on-linux">4. Everything on Linux</a></td>
+<td>Your computers run Linux, with Android phones alongside</td>
+<td>A Linux computer that's on while you use Secluse</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not sure?</strong></p>
+<ul>
+<li><strong>Only one device?</strong> Setup 1. You can add a hub later and keep everything.</li>
+<li><strong>Several devices, and a Windows PC that's usually on?</strong> Setup 2.</li>
+<li><strong>Several devices, and a Linux computer or NAS that's always on?</strong> Setup 3. The hub needs no
+screen there, and you manage it from your devices.</li>
+<li><strong>Your computers run Linux, and there's no Windows PC?</strong> Setup 4.</li>
+</ul>
+<p>Every setup keeps your data on your own devices: no account, no cloud.</p>
+<h2 id="setup-1-one-device">Setup 1: One device</h2>
+<p><img src="images/setup_one_device.svg" alt="One device and its backups" /></p>
+<ol>
+<li><strong>Install Secluse</strong> on the computer or phone (see
+<a href="Getting_Started.html#installing-on-windows">Installing on Windows</a>,
+<a href="Getting_Started.html#installing-on-linux">Installing on Linux</a> or
+<a href="Getting_Started.html#installing-on-android">Installing on Android</a>). On Windows, choose
+<strong>Secluse only</strong>.</li>
+<li><strong>Start</strong> from a template, your own table, or the sample data (see
+<a href="Getting_Started.html#the-first-screen">The first screen</a>).</li>
+<li><strong>Turn on backups:</strong> <strong>Settings → Backup and restore → Automatic backups</strong>, and choose a
+folder, best on another disk or in a synced folder. They're the only other copy of your data.</li>
+<li><strong>Encryption</strong> is optional: <strong>Settings → Security → Turn on encryption…</strong> (see
+<a href="Security.html">Security</a>).</li>
+</ol>
+<p><strong>You're done when</strong> Settings → Backup and restore shows a recent backup.</p>
+<p><strong>Adding a device later:</strong> set up a hub (setup 2, 3 or 4), then pair this device <strong>first</strong>: its data
+becomes the hub's, and every other device takes a copy.</p>
+<h2 id="setup-2-hub-on-a-windows-pc">Setup 2: Hub on a Windows PC</h2>
+<p><img src="images/setup_windows_hub.svg" alt="A hub on a Windows PC, with other devices on the home network" /></p>
+<p>Choose the PC that's on your home network the most. Secluse can run on it too.</p>
+<ol>
+<li><strong>Install on the hub PC:</strong> run the Windows setup and choose <strong>Secluse and Secluse Hub</strong> (or
+<strong>Secluse Hub only</strong>). On the options page, tick <strong>Start Secluse Hub when you sign in to
+Windows</strong> and <strong>Allow Secluse Hub through Windows Firewall on private networks</strong>.</li>
+<li><strong>Check the network is Private:</strong> in Windows Settings → Network &amp; internet, your home
+network must be <em>Private</em>. On a <em>Public</em> network Windows blocks your other devices.</li>
+<li><strong>Get a code:</strong> open Secluse Hub and choose <strong>Pair a device</strong>. It shows a 6-digit code, the
+hub's address and a QR code, for 5 minutes.</li>
+<li><strong>Pair the first device,</strong> the one with your data (or the one you'll start on): in Secluse,
+<strong>Settings → Hub and sync → Pair with a hub…</strong> (or <strong>Connect to a hub…</strong> on the first
+screen), choose the hub under <strong>Hubs on this network</strong>, type the code, and <strong>Pair</strong>. Its
+data becomes the hub's. Press <strong>Restart Secluse</strong> when it asks.</li>
+<li><strong>Install Secluse on every other device:</strong> the Windows setup (<strong>Secluse only</strong>) or the
+Android app.</li>
+<li><strong>Pair each one:</strong> on a paired device, <strong>Settings → Hub and sync → Hub settings… → Pair
+another device…</strong> gives a code (or use <strong>Pair a device</strong> in Secluse Hub). On the new device,
+pair as in step 4, choose <strong>Use the hub's data…</strong>, and restart. An Android phone can <strong>Scan
+the QR code</strong> instead of typing.</li>
+<li><strong>Backups:</strong> the hub backs up everything once a day. In Hub settings → <strong>Hub backups</strong>,
+<strong>Change folder…</strong> to another disk or a synced folder, and set a backup password.</li>
+<li><strong>Encryption</strong> is optional, and can be turned on later from any paired device (see
+<a href="Security.html#with-a-hub">Security: With a hub</a>).</li>
+</ol>
+<p><strong>You're done when</strong> every device shows <em>Connected</em> under Settings → Hub and sync, and Hub
+settings lists them all.</p>
+<p>More: <a href="Hub_and_Sync.html">Hub and Sync</a>.</p>
+<h2 id="setup-3-hub-on-a-linux-computer-or-nas">Setup 3: Hub on a Linux computer or NAS</h2>
+<p><img src="images/setup_linux_hub.svg" alt="A hub on a Linux computer or NAS, with devices on the home network" /></p>
+<p>The hub runs with no window: you manage it from any paired device, in <strong>Hub settings</strong>. It
+comes for 64-bit Intel and AMD computers (x64) and 64-bit ARM (such as a Raspberry Pi 4 or 5).</p>
+<ol>
+<li><strong>Choose how to run it:</strong>
+<ul>
+<li><strong>Docker:</strong> on anything that runs Docker, most NAS boxes included.</li>
+<li><strong>The plain download:</strong> on a Linux computer with systemd (Ubuntu, Debian, Raspberry Pi OS,
+Fedora and most others). It installs a service that starts with the computer.</li>
+</ul>
+</li>
+<li><strong>Install it</strong> as <a href="Hub_on_Linux.html">Hub on Linux</a> shows for <a href="Hub_on_Linux.html#in-docker">Docker</a>
+or <a href="Hub_on_Linux.html#the-plain-download">the plain download</a>. It starts the hub.</li>
+<li><strong>Get the first code:</strong> the plain download's <code>install.sh</code> shows it when it finishes. For
+Docker, run <code>docker compose exec hub secluse-hub pair</code>. Until a device is paired, the code
+lasts until it's used.</li>
+<li><strong>Pair the first device,</strong> the one with your data: in Secluse, <strong>Settings → Hub and sync →
+Pair with a hub…</strong>, choose <em>Secluse Hub on</em> and the computer's name under <strong>Hubs on this
+network</strong>, type the code, and <strong>Pair</strong>. Its data becomes the hub's. Press <strong>Restart
+Secluse</strong> when it asks.</li>
+<li><strong>Install Secluse on every other device,</strong> then <strong>pair each one</strong> from a paired device:
+<strong>Settings → Hub and sync → Hub settings… → Pair another device…</strong> gives a code for 5
+minutes. On the new device, pair as in step 4, choose <strong>Use the hub's data…</strong>, and restart.</li>
+<li><strong>Backups:</strong> the hub backs up everything once a day, into its data folder at first. To keep
+them on another disk: with Docker, mount a folder into the container (see
+<a href="Hub_on_Linux.html#in-docker">In Docker</a>); with the plain download, choose a folder the hub can
+write to in Hub settings → <strong>Hub backups → Change folder…</strong>. Then set a backup password.</li>
+<li><strong>If the computer has a firewall on,</strong> let devices reach port 1340 (see
+<a href="Hub_on_Linux.html#the-firewall">The firewall</a>).</li>
+<li><strong>Encryption</strong> is optional, as in setup 2. After the hub's computer restarts, the hub stays
+locked until a device with Secluse unlocked connects, which happens by itself.</li>
+</ol>
+<p><strong>You're done when</strong> every device shows <em>Connected</em>, and Hub settings lists them all.</p>
+<p>More: <a href="Hub_on_Linux.html">Hub on Linux</a>.</p>
+<h2 id="setup-4-everything-on-linux">Setup 4: Everything on Linux</h2>
+<p><img src="images/setup_all_linux.svg" alt="The hub on the Linux computer that is on the most, with Secluse on every device" /></p>
+<p>Secluse on your Linux computers, the Android app on your phones, and the hub on a Linux
+computer. Put the hub on the computer that's on the most: an always-on home server or NAS if
+you have one, otherwise your main Linux desktop.</p>
+<ol>
+<li><strong>Set up the hub</strong> as in <a href="#setup-3-hub-on-a-linux-computer-or-nas">setup 3</a>, steps 1 to 3.
+On a desktop computer, the plain download is the simplest: it starts with the computer, with
+no window.</li>
+<li><strong>Install Secluse on each Linux computer,</strong> as the AppImage, or from Flathub once it's there (see
+<a href="Getting_Started.html#installing-on-linux">Installing on Linux</a>). It can run on the hub's
+computer too. Install the Android app on your phones.</li>
+<li><strong>Pair the first device,</strong> the one with your data, then <strong>pair each other one</strong> from a
+paired device, as in setup 3, steps 4 and 5.</li>
+<li><strong>On each Linux computer,</strong> turn on <strong>Settings → Automation → Background processes → Run
+scheduled events while Secluse is closed</strong>, so reminders and scheduled scripts come with
+Secluse closed, and <strong>Stay connected to the Hub</strong> on the same screen, so a reminder set on
+another device reaches this one on time.</li>
+<li><strong>Backups, the firewall and encryption</strong> as in setup 3, steps 6 to 8. With encryption, a
+Linux computer that should run reminders while Secluse is locked or closed also needs
+<strong>Settings → Security → Let the keyring hold the key for background tasks</strong>.</li>
+<li><strong>Sign in with your password</strong> on each Linux computer, not automatically: your keyring then
+unlocks, and Secluse can keep its backup password there (see
+<a href="Getting_Started.html#installing-on-linux">Installing on Linux</a>).</li>
+</ol>
+<p><strong>You're done when</strong> every device shows <em>Connected</em>, and Hub settings lists them all.</p>
+<p>More: <a href="Hub_on_Linux.html">Hub on Linux</a>, <a href="Getting_Started.html#installing-on-linux">Installing on Linux</a>.</p>
+<h2 id="where-things-are">Where things are</h2>
+<p>The Windows hub has its own window; a Linux hub has none. Hub settings, on any paired device,
+works with both.</p>
+<table>
+<thead>
+<tr>
+<th>To…</th>
+<th>Windows hub: Secluse Hub window</th>
+<th>Any hub: Hub settings on a paired device</th>
+<th>Linux hub: on its computer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pair the first device</td>
+<td><strong>Pair a device</strong></td>
+<td>—</td>
+<td>The code <code>install.sh</code> shows, or <code>secluse-hub pair</code></td>
+</tr>
+<tr>
+<td>Pair another device</td>
+<td><strong>Pair a device</strong></td>
+<td><strong>Pair another device…</strong></td>
+<td><code>secluse-hub pair</code></td>
+</tr>
+<tr>
+<td>See, rename or remove devices</td>
+<td><strong>Paired devices</strong> (no Rename)</td>
+<td><strong>Paired devices</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Back up, restore, backup password</td>
+<td><strong>Hub backups</strong>, <strong>Restore</strong></td>
+<td><strong>Hub backups</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Alerts and the log</td>
+<td><strong>Alerts</strong>, <strong>Log</strong></td>
+<td><strong>Alerts and log</strong></td>
+<td><code>journalctl -u secluse-hub</code>, or <code>docker compose logs hub</code></td>
+</tr>
+<tr>
+<td>Is it running?</td>
+<td><strong>Status</strong></td>
+<td><strong>Status</strong></td>
+<td><code>secluse-hub status</code></td>
+</tr>
+<tr>
+<td>Start with the computer</td>
+<td><strong>Windows setup</strong> card</td>
+<td>—</td>
+<td>Already done (systemd or Docker)</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>Run the new Windows setup</td>
+<td>—</td>
+<td>The new <code>install.sh</code>, or <code>docker compose pull &amp;&amp; docker compose up -d</code></td>
+</tr>
+</tbody>
+</table>
+<p>Hub settings is under <strong>Settings → Hub and sync → Hub settings…</strong>.</p>
+<h2 id="changing-your-setup-later">Changing your setup later</h2>
+<ul>
+<li><strong>From one device to a hub:</strong> set up the hub, and pair this device first (see setup 1).</li>
+<li><strong>From a Windows hub to a Linux one,</strong> or to another computer: see
+<a href="Hub_on_Linux.html#moving-the-hub-to-another-computer">Moving the hub to another computer</a>.</li>
+<li><strong>A new or replacement device:</strong> install Secluse and pair it from a paired device. A device
+you no longer use: <strong>Remove</strong> it in Hub settings → <strong>Paired devices</strong>.</li>
+</ul>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Choosing_Your_Setup.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Donate</h4>
+        <ul>
+          <li><a href="https://buymeacoffee.com/scearp">Buy Me a Coffee</a></li>
+          <li><a href="https://ko-fi.com/secluse">Ko-fi</a></li>
+          <li><a href="https://www.paypal.com/donate/?hosted_button_id=WA2YZSKGV4LZ6">PayPal</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

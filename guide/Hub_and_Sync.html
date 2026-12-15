@@ -38,6 +38,7 @@
 <div class="wrap guide">
 <nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
 <li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Choosing_Your_Setup.html">Choosing your setup</a></li>
 <li><a href="Support.html">Support</a></li>
 <li><a href="Privacy_Statement.html">Privacy Statement</a></li>
 <li><a href="Security_Policy.html">Security Policy</a></li>
@@ -51,6 +52,7 @@
 <li><a href="Search.html">Search</a></li>
 <li><a href="Import_and_Export.html">Import and Export</a></li>
 <li><a href="Hub_and_Sync.html" aria-current="page">Hub and Sync</a></li>
+<li><a href="Hub_on_Linux.html">Hub on Linux</a></li>
 <li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
 <li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
 <li><a href="Settings.html">Settings</a></li>
@@ -67,11 +69,12 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="hub-and-sync">Hub and Sync</h1>
-<p>Updated: 2026-12-11</p>
+<p>Updated: 2026-12-14</p>
 <p>Keeping several devices in sync takes two programs:</p>
 <ul>
-<li><strong>Secluse</strong>, the app you use on each device (Windows and Android).</li>
-<li><strong>Secluse Hub</strong> (the hub), which runs on one Windows PC. It keeps a shared copy of your data,
+<li><strong>Secluse</strong>, the app you use on each device (Windows, Linux and Android).</li>
+<li><strong>Secluse Hub</strong> (the hub), which runs on one Windows PC or Linux computer (see
+<a href="Hub_on_Linux.html">Hub on Linux</a>). It keeps a shared copy of your data,
 and every device, including Secluse on the Hub PC itself, connects to it over your home
 network. Changes travel between devices through the hub, encrypted.</li>
 </ul>
@@ -83,7 +86,8 @@ same time: each one catches up with the hub whenever it can reach it.</li>
 <li><strong>If the hub can't be reached</strong> (the PC is off, or a device is away from home), nothing
 breaks: each device keeps working and keeps its changes, and everything catches up by itself
 once the hub is reachable again.</li>
-<li><strong>Only one hub per group of devices,</strong> on a Windows PC. Android can't run the hub.</li>
+<li><strong>Only one hub per group of devices,</strong> on a Windows PC or a Linux computer. Android can't
+run the hub.</li>
 <li><strong>Put the hub on the PC that's on your home network the most.</strong></li>
 </ul>
 <h3 id="how-sync-behaves">How sync behaves</h3>
@@ -105,11 +109,11 @@ connected to the hub since the item was deleted, so no device can bring it back.
 <p>So that a reminder set on another device still reaches each device and comes on time, Secluse
 stays connected to the hub with the app closed. It's on unless you turn it off, in <strong>Settings →
 Automation → Background processes → Stay connected to the Hub</strong>.</p>
-<p><strong>On Windows</strong> it's a switch. While Secluse is closed, a hidden Secluse process stays connected;
+<p><strong>On Windows and Linux</strong> it's a switch. While Secluse is closed, a hidden Secluse process stays connected;
 it starts within a minute of closing Secluse, and steps aside when you open it again. It's started
 by the background task, so it needs <strong>Run scheduled events while Secluse is closed</strong> on (see
 <a href="Scripts_and_Events.html#running-in-the-background">Scripts and Events</a>). In Task Manager it shows
-as a second <em>secluse.exe</em>.</p>
+as a second <em>secluse.exe</em>; on Linux, as a second <em>secluse</em> process.</p>
 <p><strong>On Android</strong> Android normally stops an app's connections once it's closed. Choose:</p>
 <ul>
 <li><strong>On home Wi-Fi</strong> (the usual choice): connected while the phone is on Wi-Fi. Away from home the
@@ -142,8 +146,9 @@ checks every 20 seconds.</p>
 data. On Android it still syncs, in short visits at the <strong>Check in</strong> interval: each time, the hub
 lends the phone your data's key, Secluse syncs, updates the reminders and runs any scheduled
 scripts that are due, then forgets the key. The lock screen stays up, and the notification says
-when it last synced. On Windows the hidden process stays off while Secluse is locked, unless
-<strong>Let Windows hold the key for background tasks</strong> is on.</p>
+when it last synced. On Windows and Linux the hidden process stays off while Secluse is locked,
+unless <strong>Let Windows hold the key for background tasks</strong> (on Linux, <strong>Let the keyring hold the
+key</strong>) is on.</p>
 <h3 id="images">Images</h3>
 <p>Pictures travel differently from other fields:</p>
 <ul>
@@ -173,14 +178,19 @@ restore safety copies, and Secluse Hub's own settings.</p>
 <p>A device only syncs with a hub it has been <strong>paired</strong> with; the hub refuses everything else.
 Pairing is the one task that uses both programs.</p>
 <ol>
-<li><strong>On the Hub PC,</strong> open Secluse Hub and choose <strong>Pair a device</strong>. It shows a <strong>6-digit
-code</strong>, the hub's <strong>address</strong> (for example <code>192.168.1.50:1340</code>) and a <strong>QR code</strong>. The code
-works once and expires after 5 minutes (<strong>New code</strong> makes another).</li>
+<li><strong>On the Hub PC,</strong> open Secluse Hub and choose <strong>Pair a device</strong>, or on a device that's
+already paired, <strong>Settings → Hub and sync → Hub settings… → Pair another device…</strong>. It
+shows a <strong>6-digit code</strong>, the hub's <strong>address</strong> (for example <code>192.168.1.50:1340</code>) and a
+<strong>QR code</strong>. The code works once and expires after 5 minutes (<strong>New code</strong> makes another).
+A hub on Linux with no device paired yet gives a code that lasts until a device uses it:
+see <a href="Hub_on_Linux.html#pairing">Hub on Linux</a>.</li>
 <li><strong>On the device,</strong> in Secluse: <strong>Settings → Hub and sync → Pair with a hub…</strong> (or <strong>Connect
-to a hub…</strong> on a new install's first screen). On Android you can <strong>Scan the QR code</strong>;
-otherwise type the address and the code, then <strong>Pair</strong>.</li>
-<li>When it says <strong>Paired with the hub</strong>, close and reopen Secluse. Secluse Hub lists the device
-under <strong>Paired devices</strong>.</li>
+to a hub…</strong> on a new install's first screen). Under <strong>Hubs on this network</strong>, choose your
+hub, then type the code and <strong>Pair</strong>. On Android you can also <strong>Scan the QR code</strong>. If the
+hub isn't listed, type its address and the code.</li>
+<li>When it says <strong>Paired with the hub</strong>, press <strong>Restart Secluse</strong>: it closes and opens again by
+itself (on Android, press <strong>Close Secluse</strong> and open it again). The device is then listed
+under <strong>Paired devices</strong>, in Secluse Hub and in Hub settings.</li>
 </ol>
 <p><strong>What happens to the device's data:</strong></p>
 <ul>
@@ -194,7 +204,22 @@ Secluse opens. Pictures come from the hub as they're needed, and <strong>Undo la
 the device's previous data back.</li>
 </ul>
 <p><strong>A mistyped code</strong> is caught before anything is sent. After 5 wrong tries the hub drops that
-code; start again at <strong>Pair a device</strong>.</p>
+code; get a new one the same way as the first.</p>
+<p><strong>Devices with the same name</strong> are fine: two phones of one model, or two Linux laptops called
+<code>ubuntu</code>, are two separate devices to the hub. <strong>Rename</strong> in Hub settings tells them apart.</p>
+<h3 id="finding-the-hub-on-the-network">Finding the hub on the network</h3>
+<p>From Secluse 2.2 the hub announces itself on your home network, so devices find it without
+an address.</p>
+<ul>
+<li><strong>Hubs on this network</strong> lists every hub announced there, by the name of its computer.</li>
+<li><strong>When the hub's address changes</strong> (a new router, or the router gives the Hub PC a different
+address), each device looks for its hub on the network, finds it by its certificate, and
+carries on at the new address, with no pairing again. It only switches if the hub there
+proves it's the same one.</li>
+<li><strong>Not listed:</strong> a hub from before Secluse 2.2, a hub in Docker that isn't on the host
+network, or a network that blocks these announcements (some guest Wi-Fi networks, or a VPN).
+Typing the address always works.</li>
+</ul>
 <h2 id="in-secluse-hub-on-the-hub-pc">In Secluse Hub (on the Hub PC)</h2>
 <p>Secluse Hub is installed by the Secluse installer (the <em>Secluse Hub</em> part). With <strong>Start the
 Hub when I sign in to Windows</strong> on, it starts at sign-in and waits in the system tray. It runs
@@ -212,7 +237,8 @@ hub's data is encrypted, or <em>Locked: waiting for a device</em> after a restar
 unlocks it.</li>
 <li><strong>Paired devices:</strong> every device allowed to sync, when it was paired and last connected, and
 <strong>Pair a device</strong>. <strong>Remove</strong> stops that device syncing at once, until it's paired again. A
-device that pairs again replaces its earlier entry, matched by its name.</li>
+device that pairs again replaces its earlier entry, and keeps the name given to it in Hub
+settings. Two devices with the same name stay two devices.</li>
 <li><strong>Connected devices:</strong> who is connected right now, by name.</li>
 <li><strong>Log:</strong> the hub's own log.</li>
 <li><strong>Hub backups</strong> and <strong>Restore:</strong> see <a href="Backup_and_Restore.html">Backup and Restore</a>.</li>
@@ -222,8 +248,9 @@ after one Windows permission prompt (private networks only). If this PC's networ
 <strong>Public</strong>, the card says so: Windows blocks other devices on a public network, so set your
 home network to <em>Private</em> in Windows Settings.</li>
 <li><strong>Alerts:</strong> if the hub server stops unexpectedly, Secluse Hub restarts it; after 5 failed
-restarts in a row it stops trying. You get a Windows notification when that happens, or when
-a device's background checks keep failing (at most once every 4 hours per problem). The card
+restarts in a row it stops trying. You get a Windows notification when that happens, when the
+hub's data can't be opened, or when a device's background checks keep failing (at most once
+every 4 hours per problem). The card
 lists current problems, turns the notifications on or off, and <strong>Send test notification</strong>
 shows what one looks like. With <strong>Start the Hub when I sign in to Windows</strong> on, Secluse Hub
 is back at the next sign-in if it was closed.</li>
@@ -233,8 +260,36 @@ is back at the next sign-in if it was closed.</li>
 <h3 id="settings--hub-and-sync">Settings → Hub and sync</h3>
 <p>Shows which hub this device uses.</p>
 <ul>
+<li><strong>Hub settings…</strong> opens the hub's own settings, from any paired device (below).</li>
 <li><strong>Leave this hub</strong> makes the device work on its own again (nothing on it is deleted).</li>
 <li><strong>Pair again…</strong> re-pairs it, for example after Secluse Hub was reinstalled.</li>
+</ul>
+<h3 id="hub-settings">Hub settings</h3>
+<p>The hub's settings, on any paired device, whether the hub runs on Windows or Linux. A hub from
+before Secluse 2.2 shows <em>&quot;Update the Hub to see its settings here&quot;</em> instead.</p>
+<ul>
+<li><strong>Status:</strong> the hub's version and where it runs, how many devices are connected, whether
+encryption is on and the hub locked, and its restore ID. If this device has a newer Secluse
+than the hub, it says <strong>A newer Hub is available</strong> and how to update that kind of hub.</li>
+<li><strong>Paired devices:</strong> each device with what it runs on (Windows, Android or Linux), whether it's
+connected now or when it was last seen. <strong>Rename</strong> (the pencil) changes the name the hub
+shows for a device, for example <em>Anna's phone</em>; empty goes back to the device's own name.
+<strong>Remove</strong> stops another device syncing at once (nothing on it is deleted; it can pair
+again). To remove this device, use <strong>Leave this hub</strong>. <strong>Pair another device…</strong> shows a
+one-time code and a QR for 5 minutes, as <strong>Pair a device</strong> does on the Secluse Hub.</li>
+<li><strong>Hub backups:</strong> the same as the Hub's own card (see <a href="Backup_and_Restore.html">Backup and Restore</a>):
+<strong>Back up now</strong>, <strong>Change folder…</strong>, how many to keep, and the backup password.
+<strong>Change folder…</strong> browses the hub's computer: likely places first (the default folder, other
+drives, and on Linux <code>/media</code>, <code>/mnt</code> and <code>/srv</code>), then every folder from the top. Each says
+whether the hub can write there; <strong>Use this folder</strong> works only where it can. <strong>New folder…</strong>
+makes one where the hub can already write, and <strong>Type a path…</strong> lets you type it instead. On
+Linux, a folder the hub can't write to shows a command to run on the hub's computer that makes
+a folder there for the hub; run it, then choose that folder. The hub's own data folder can't
+be chosen. Only folder names are shown, never files. The hub's backups are listed; each one's menu offers <strong>Roll
+everything back to this…</strong> and <strong>Repair the hub only from this…</strong>, and <strong>Undo last restore…</strong>
+appears once there's a safety copy. Only the hub's own backups can be restored from here.</li>
+<li><strong>Alerts and log:</strong> the hub's current problems, and <strong>Show the Hub's log</strong> (its last few
+hundred lines).</li>
 </ul>
 <h3 id="if-a-devices-data-looks-wrong">If a device's data looks wrong</h3>
 <p><strong>Settings → Backup and restore → Take the hub's data…</strong> replaces it with the hub's. Anything

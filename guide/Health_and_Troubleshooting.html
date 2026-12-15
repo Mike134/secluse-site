@@ -38,6 +38,7 @@
 <div class="wrap guide">
 <nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
 <li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Choosing_Your_Setup.html">Choosing your setup</a></li>
 <li><a href="Support.html">Support</a></li>
 <li><a href="Privacy_Statement.html">Privacy Statement</a></li>
 <li><a href="Security_Policy.html">Security Policy</a></li>
@@ -51,6 +52,7 @@
 <li><a href="Search.html">Search</a></li>
 <li><a href="Import_and_Export.html">Import and Export</a></li>
 <li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="Hub_on_Linux.html">Hub on Linux</a></li>
 <li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
 <li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
 <li><a href="Settings.html">Settings</a></li>
@@ -67,7 +69,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="health-and-troubleshooting">Health and Troubleshooting</h1>
-<p>Updated: 2026-12-09</p>
+<p>Updated: 2026-12-13</p>
 <h2 id="the-health-screen">The Health screen</h2>
 <p><strong>Settings → General → Health</strong> shows how this device is doing, in plain words, with a fix
 beside anything that's wrong:</p>
@@ -131,8 +133,11 @@ with (for example <code>192.168.1.50:1340</code>), so check two things on the Hu
 <li><strong>Its network may now be Public.</strong> Windows often treats a new router as a new network.
 The Hub's <strong>Windows setup</strong> card then says the network is Public: set it to <em>Private</em> in
 Windows Settings, and sync resumes by itself.</li>
-<li><strong>Its address may have changed.</strong> Compare the address in the Hub's <strong>Pair a device</strong>
-window with the one in <strong>Settings → Hub and sync</strong> on a device. If they differ, the
+<li><strong>Its address may have changed.</strong> From Secluse 2.2 each device finds its hub again by
+itself, within a few minutes (see
+<a href="Hub_and_Sync.html#finding-the-hub-on-the-network">Finding the hub on the network</a>). If one
+doesn't, compare the address in the Hub's <strong>Pair a device</strong> window with the one in
+<strong>Settings → Hub and sync</strong> on a device. If they differ, the
 simplest fix is to give the Hub PC its old address again in the router's settings (often
 called a <em>DHCP reservation</em>): every device then syncs as before, changes made while apart
 included. Otherwise, on each device choose <strong>Leave this hub</strong> and

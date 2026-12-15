@@ -38,6 +38,7 @@
 <div class="wrap guide">
 <nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
 <li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Choosing_Your_Setup.html">Choosing your setup</a></li>
 <li><a href="Support.html">Support</a></li>
 <li><a href="Privacy_Statement.html">Privacy Statement</a></li>
 <li><a href="Security_Policy.html">Security Policy</a></li>
@@ -51,6 +52,7 @@
 <li><a href="Search.html">Search</a></li>
 <li><a href="Import_and_Export.html">Import and Export</a></li>
 <li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="Hub_on_Linux.html">Hub on Linux</a></li>
 <li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
 <li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
 <li><a href="Settings.html">Settings</a></li>
@@ -67,7 +69,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="reminders-and-timers">Reminders and Timers</h1>
-<p>Updated: 2026-12-09</p>
+<p>Updated: 2026-12-14</p>
 <h2 id="recurring-reminders">Recurring reminders</h2>
 <p>A table gets recurring reminders when it has a Start, a Timeframe and a Notify field. Choose
 which fields they are in <strong>Manage tables → Recurring reminders</strong> (once chosen, renaming them
@@ -119,6 +121,8 @@ a device was off for several occurrences, it shows the current one instead of al
 ones. Click or tap the notification to open the record.</p>
 <ul>
 <li><strong>On Windows</strong> a reminder stays on screen until you close it, snooze it or click it.</li>
+<li><strong>On Linux</strong> a reminder is an urgent desktop notification, with <strong>Snooze</strong>; most desktops keep
+it on screen until you close it.</li>
 <li><strong>On Android</strong> reminders pop up on screen, and have their own <strong>Reminders</strong> notification
 setting, separate from script notifications.
 <ul>
@@ -165,7 +169,9 @@ the 1st of every month.</p>
 <p>Reminders use the same background mechanism as scheduled scripts, which needs a one-time setup
 on each device: see <a href="Scripts_and_Events.html#running-in-the-background">Scripts and Events</a>.
 With <a href="Security.html#reminders-and-scheduled-scripts">encryption</a> on, Secluse hands them to
-Windows or Android ahead of time instead, so they still come while it's locked.</p>
+Windows or Android ahead of time instead, so they still come while it's locked. Linux takes
+none ahead: there, reminders come while Secluse is open and unlocked, or with <strong>Let the keyring
+hold the key for background tasks</strong> on.</p>
 <h2 id="creating-the-next-occurrence-as-its-own-record">Creating the next occurrence as its own record</h2>
 <p>A reminder always works from the same record: it doesn't create a new record for each
 occurrence. If you'd like each occurrence as a separate record (to keep a history, or to change

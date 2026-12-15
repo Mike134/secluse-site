@@ -38,6 +38,7 @@
 <div class="wrap guide">
 <nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
 <li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Choosing_Your_Setup.html">Choosing your setup</a></li>
 <li><a href="Support.html">Support</a></li>
 <li><a href="Privacy_Statement.html">Privacy Statement</a></li>
 <li><a href="Security_Policy.html">Security Policy</a></li>
@@ -51,6 +52,7 @@
 <li><a href="Search.html">Search</a></li>
 <li><a href="Import_and_Export.html">Import and Export</a></li>
 <li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="Hub_on_Linux.html">Hub on Linux</a></li>
 <li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
 <li><a href="Backup_and_Restore.html" aria-current="page">Backup and Restore</a></li>
 <li><a href="Settings.html">Settings</a></li>
@@ -67,7 +69,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="backup-and-restore">Backup and Restore</h1>
-<p>Updated: 2026-12-09</p>
+<p>Updated: 2026-12-14</p>
 <h2 id="who-backs-up">Who backs up</h2>
 <ul>
 <li><strong>With a hub, the Hub does the backups.</strong> The hub holds every device's changes; a device's own backup
@@ -85,7 +87,8 @@ read it without the password. The data on the device itself isn't changed.</p>
 12 characters, typed twice. A few words together are easy to remember, and a bar shows how
 strong it looks.</li>
 <li><strong>The device remembers it,</strong> so daily backups need nothing from you. On Windows only your
-Windows account can read it back; on Android it's kept in the phone's secure key store. It
+Windows account can read it back; on Linux it's kept in your desktop's keyring; on Android
+it's kept in the phone's secure key store. It
 never syncs to your other devices.</li>
 <li><strong>You need it to restore a backup on another device,</strong> or after reinstalling. Keep it
 somewhere safe, such as a password manager. <strong>Show backup password…</strong> (in Settings →
@@ -103,8 +106,9 @@ with.</li>
 separate program. Restoring a hub backup asks for that one.</li>
 <li><strong>With encryption on for your devices,</strong> the hub's backups are encrypted with your data's
 key too, and its backup password isn't used. Turning encryption on re-encrypts the hub
-backups already in its folder. Restoring a hub backup then asks for your passphrase or
-recovery key.</li>
+backups already in its folder. Restoring one needs nothing more while the hub is unlocked;
+while it's locked (no device has unlocked it since it started), the Hub asks for your
+passphrase or recovery key.</li>
 <li><strong>Backups made before Secluse 2.0 aren't encrypted,</strong> and still restore. A device or Hub that
 was already making backups keeps making them, unencrypted, until a password is set: Secluse
 asks once when it starts, and Settings and Health say <em>&quot;Backups are not encrypted&quot;</em> until
@@ -116,11 +120,12 @@ it. Set a new password so that new backups use one you know.</li>
 </ul>
 <p>To open a backup with another tool, see <a href="Advanced_Topics.html">Advanced Topics</a>.</p>
 <h2 id="backups-on-the-hub">Backups on the Hub</h2>
-<p>In the Hub's <strong>Hub backups</strong> card:</p>
+<p>In the Hub's <strong>Hub backups</strong> card, or on any paired device in <strong>Settings → Hub and sync → Hub
+settings…</strong>:</p>
 <ul>
-<li>The Hub makes a full backup <strong>once a day</strong>, into a folder (by default
-<code>Documents\Secluse Hub Backups</code>; <strong>Change folder</strong> to pick another), and keeps the last 5
-(<strong>Keep the last</strong>). <strong>Back up now</strong> makes one straight away.</li>
+<li>The Hub makes a full backup <strong>once a day</strong> while it's running, into a folder (by default
+<code>Documents\Secluse Hub Backups</code>; <strong>Change folder</strong> to pick another, one the Hub can write to),
+and keeps the last 5 (<strong>Keep the last</strong>). <strong>Back up now</strong> makes one straight away.</li>
 <li>Files are named <code>secluse_hub_backup_YYYY-MM-DD_HHMMSS.db</code>. Other files in the folder are
 never touched.</li>
 <li><strong>Keep them on another disk or in a synced folder,</strong> so they survive if the Hub PC's disk
@@ -164,9 +169,9 @@ changed since is gone from it.</p>
 <li><strong>Choose the file.</strong> Secluse checks it first: it must be an undamaged Secluse backup, and
 it can't be the live database itself. An encrypted backup needs its backup password:
 Secluse tries the one it remembers, and asks if that doesn't open it.</li>
-<li><strong>Confirm.</strong> The restore happens the next time Secluse starts: press <strong>Close Secluse</strong> (or
-close it yourself) and open it again. Until then, <strong>Cancel the pending restore</strong> undoes the
-choice.</li>
+<li><strong>Confirm.</strong> The restore happens the next time Secluse starts. On Windows and Linux, press
+<strong>Restart Secluse</strong>: it closes and opens again by itself. On Android, press <strong>Close Secluse</strong> and open
+it again. Until then, <strong>Cancel the pending restore</strong> undoes the choice.</li>
 <li><strong>Search catches up by itself</strong> after a restore, which may take a moment.</li>
 </ol>
 <p><strong>A safety copy is always kept:</strong> the data from before the restore is saved as
@@ -174,7 +179,8 @@ choice.</li>
 <strong>Undo last restore…</strong> puts it back exactly as it was, and the data at that moment becomes the
 new safety copy, so an undo can itself be undone.</p>
 <h3 id="with-a-hub-roll-back-on-the-hub">With a hub: roll back on the Hub</h3>
-<p>In the Hub's <strong>Restore</strong> card:</p>
+<p>In the Hub's <strong>Restore</strong> card, or on any paired device in <strong>Settings → Hub and sync → Hub
+settings…</strong> (from the hub's own backups; see <a href="Hub_and_Sync.html">Hub and Sync</a>):</p>
 <ul>
 <li><strong>Roll everything back to a backup file…</strong> puts the hub back to a backup (a hub backup or a
 device backup). This takes your whole setup back to that moment, and gives the hub a new
@@ -188,8 +194,11 @@ done: they send the hub anything newer as they reconnect.</li>
 Restore ID included. Devices that had already taken the rolled-back data then show <em>Restore
 required</em> until they're undone too.</li>
 </ul>
-<p>Each of these stops the hub, replaces its data and starts it again by itself, and keeps a
-safety copy of what it replaced.</p>
+<p>Each of these pauses syncing for a moment while the hub's data is replaced, then carries on by
+itself, and keeps a safety copy of what it replaced.</p>
+<p><strong>If the hub's data is damaged</strong> so that it can't be opened, the hub keeps running but syncs
+nothing, and <strong>Alerts</strong> says so. <strong>Roll everything back to a backup file…</strong> with one of its
+backups puts it right.</p>
 <p><strong>Why a device can't just restore on its own:</strong> restoring one device from a file would leave
 it out of step with the hub. So a paired device can't restore from a file; if its data looks
 wrong, <strong>Take the hub's data…</strong> replaces it with the hub's.</p>
@@ -202,6 +211,9 @@ The last 3 are kept.</p>
 the database <code>secluse.db</code>, the search index, cached pictures in <code>files</code>, the hub pairing, and
 the logs <code>secluse.log</code> and <code>secluse_background.log</code>. Each Windows user has their own. It's a
 local folder: OneDrive doesn't sync it, and Windows doesn't copy it between PCs.</li>
+<li><strong>Linux:</strong> <code>~/.local/share/Secluse</code> (the AppImage) or
+<code>~/.var/app/app.secluse.Secluse/data/Secluse</code> (the Flatpak), with the same files. Only your
+account can read it.</li>
 <li><strong>Secluse Hub:</strong> <code>%LOCALAPPDATA%\Secluse Hub</code>: the hub's database <code>hub.db</code>, its certificate,
 the paired devices, its settings and its log.</li>
 <li><strong>Android:</strong> Secluse's private app storage. No other app can see it, and Secluse needs no
