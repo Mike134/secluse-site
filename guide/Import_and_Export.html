@@ -16,7 +16,7 @@
 <meta property="og:description" content="The Secluse User Guide: Import and Export.">
 <meta property="og:image" content="https://secluse.app/assets/icon-256.png">
 <meta name="theme-color" content="#092241">
-<link rel="stylesheet" href="../assets/style.css?v=1797259117">
+<link rel="stylesheet" href="../assets/style.css?v=1797365069">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +38,7 @@
 <div class="wrap guide">
 <nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
 <li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Build_Your_First_Tables.html">Build your first tables</a></li>
 <li><a href="Choosing_Your_Setup.html">Choosing your setup</a></li>
 <li><a href="Support.html">Support</a></li>
 <li><a href="Privacy_Statement.html">Privacy Statement</a></li>
@@ -69,7 +70,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="import-and-export">Import and Export</h1>
-<p>Updated: 2026-12-09</p>
+<p>Updated: 2026-12-15</p>
 <p>Export to CSV <img src="images/icons/Export_to_CSV.png" alt="" width="22" align="absmiddle"> and Import from CSV <img src="images/icons/Import_from_CSV.png" alt="" width="22" align="absmiddle"> are on the toolbar of a table's grid.</p>
 <h2 id="export-to-csv">Export to CSV</h2>
 <p>Saves exactly what the grid shows as a CSV file, which spreadsheet programs can open:</p>
@@ -79,16 +80,38 @@
 <li>without hidden columns.</li>
 </ul>
 <h2 id="import-from-csv">Import from CSV</h2>
-<p>Brings rows from a CSV file into Secluse, step by step:</p>
+<p>Brings rows from a CSV file into Secluse. From a spreadsheet, first save the sheet as <strong>CSV
+(UTF-8)</strong>, with the column names in its first row.</p>
+<ol>
+<li>
+<p>Open any table's grid and press <strong>Import from CSV</strong> <img src="images/icons/Import_from_CSV.png" alt="" width="22" align="absmiddle"> in the title bar.</p>
+</li>
+<li>
+<p>Choose <strong>Existing table</strong> and pick the table, or <strong>New table</strong> to make one from the file.</p>
+</li>
+<li>
+<p>Press <strong>Pick CSV file...</strong>.</p>
+</li>
+<li>
+<p>Say where each column goes:</p>
 <ul>
-<li><strong>Into this table:</strong> match each CSV column to one of the table's fields.</li>
-<li><strong>Or into a new table:</strong> made from the CSV's column headings.</li>
+<li><strong>Existing table:</strong> match each CSV column to one of the table's fields, or leave it at <em>Don't
+import this column</em>.</li>
+<li><strong>New table:</strong> check each field's name and type. Every field starts as <em>Text</em>, so choose
+<em>Date</em>, <em>Currency</em> and so on now.</li>
 </ul>
+</li>
+<li>
+<p>Look over the preview, then import. A summary says what came in and what didn't.</p>
+</li>
+</ol>
 <p>Values are converted to each field's type (dates, numbers, true/false and so on). A value that
 doesn't fit its field is kept as plain text and listed in the summary at the end; a row whose
 required field is empty is skipped and listed too.</p>
-<p><strong>When creating a new table,</strong> the import offers the plain field types (text, number, date and
-so on). Fields that link to another table are added afterward, in <strong>Manage fields</strong>.</p>
+<p><strong>Fields that choose from or link to another table can't be imported,</strong> into a new table or an
+existing one. Add them in <strong>Manage fields</strong>, and choose their values in Secluse. For a column like
+<em>Category</em>, you can import it as plain text first, add the dropdown beside it, fill it in, then
+delete the text field.</p>
 
 <p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Import_and_Export.md">View this page on GitHub</a></p>
 </article>

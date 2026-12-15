@@ -16,7 +16,7 @@
 <meta property="og:description" content="The Secluse User Guide: Views.">
 <meta property="og:image" content="https://secluse.app/assets/icon-256.png">
 <meta name="theme-color" content="#092241">
-<link rel="stylesheet" href="../assets/style.css?v=1797259117">
+<link rel="stylesheet" href="../assets/style.css?v=1797365069">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +38,7 @@
 <div class="wrap guide">
 <nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
 <li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Build_Your_First_Tables.html">Build your first tables</a></li>
 <li><a href="Choosing_Your_Setup.html">Choosing your setup</a></li>
 <li><a href="Support.html">Support</a></li>
 <li><a href="Privacy_Statement.html">Privacy Statement</a></li>
@@ -69,7 +70,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="views">Views</h1>
-<p>Updated: 2026-12-09</p>
+<p>Updated: 2026-12-15</p>
 <p>Views provide different ways of looking at a table's records. Every table has a <strong>Grid</strong>; you can add
 <strong>List</strong>, <strong>Kanban</strong> and <strong>Tree</strong> views to any table, and the <strong>Calendar</strong> shows records from several
 tables at once. Views reach every device. To show only some records in a view, use
@@ -80,7 +81,7 @@ Filter Sets, in that order.</p>
 <ul>
 <li><strong>New view</strong> <img src="images/icons/New_View.png" alt="" width="22" align="absmiddle"> (after the view
 buttons) adds a List, Kanban or Tree view.</li>
-<li><strong>Right-click</strong> (Windows) or <strong>long-press</strong> (Android) a View or Filter Set button for
+<li><strong>Right-click</strong> (Windows and Linux) or <strong>long-press</strong> (Android) a View or Filter Set button for
 <strong>Rename</strong> and <strong>Delete</strong> options.</li>
 <li><strong>Manage views</strong> <img src="images/icons/Manage_Views.png" alt="" width="22" align="absmiddle"> provides reorder, rename, delete and restore options for views and, in their own section, Filter Sets.</li>
 <li><strong>Configure view</strong> <img src="images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> (List, Kanban and Tree, next to Manage views) sets the open view's fields, sorting, grouping, Filter and Form, and for a List view its <strong>Style</strong> (see <a href="Styles.html">Styles</a>).</li>
@@ -91,6 +92,50 @@ to open <strong>Manage events</strong>.</li>
 <li>When there are more buttons than fit, the bar shows a scrollbar you can drag (on Android you
 can also swipe).</li>
 </ul>
+<h2 id="adding-a-view">Adding a view</h2>
+<ol>
+<li>
+<p>Open the table and press <strong>New view</strong> <img src="images/icons/New_View.png" alt="" width="22" align="absmiddle"> in the View Bar.</p>
+</li>
+<li>
+<p>Choose <strong>List</strong>, <strong>Kanban</strong> or <strong>Tree</strong>, type a <strong>View name</strong>, and press <strong>Create</strong>.</p>
+</li>
+<li>
+<p>The new view has nothing to show until you say which fields to use. Press <strong>Configure view</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Choose at least</th>
+<th>Also useful</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>List</strong></td>
+<td><strong>Primary field (Line 1)</strong></td>
+<td><strong>Group by primary field</strong>; a <strong>Secondary field (Line 2)</strong> and more fields for the second line</td>
+</tr>
+<tr>
+<td><strong>Kanban</strong></td>
+<td><strong>Group field (columns)</strong>, a <em>Fixed list of options</em> or <em>dropdown lookup</em> field, and <strong>Primary field (card title)</strong></td>
+<td>A <strong>Secondary field (subtitle)</strong>, more card fields, and <strong>Card color</strong></td>
+</tr>
+<tr>
+<td><strong>Tree</strong></td>
+<td>Its levels, or a Tags field</td>
+<td>The <strong>Title field</strong></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Press <strong>Save</strong>. Press <strong>Configure view</strong> <img src="images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> at any time to change it.</p>
+</li>
+</ol>
+<p>A view is only a way of looking: every view of a table shows the same records, and deleting a view
+deletes none of them. The <strong>Calendar</strong> isn't added here; it's in the sidebar (see
+<a href="#calendar">Calendar</a>).</p>
 <h2 id="grid">Grid</h2>
 <p>Spreadsheet-style: one row per record, one column per field. Click a cell to select it and
 again (or double-click) to edit it; every grid edit is saved straight away (see
@@ -182,8 +227,23 @@ phone. Keyboard shortcuts for the grid are in
 <p>Records in a list, grouped by one field, with two levels of sorting, an optional extra line
 under each record, and groups you can expand or collapse.</p>
 <ul>
-<li><strong>Group by date only</strong> (in <strong>Configure view</strong>, when grouping by a date-and-time field)
-groups records by day instead of by exact time. Within a day, records stay in time order.</li>
+<li>
+<p><strong>Primary field (Line 1)</strong> is the field the list is sorted by first, and each record's first line.
+With <strong>Group by primary field</strong> ticked, each of its values is also a heading with its records
+under it.</p>
+</li>
+<li>
+<p><strong>Secondary field (Line 2)</strong> sorts the records after that, and shows with any <strong>Additional Line 2
+fields</strong>.</p>
+</li>
+<li>
+<p>For example, a list of tasks under each status: Primary field <em>Status</em>, <strong>Group by primary
+field</strong> ticked, Secondary field <em>Task</em>.</p>
+</li>
+<li>
+<p><strong>Group by date only</strong> (in <strong>Configure view</strong>, when grouping by a date-and-time field)
+groups records by day instead of by exact time. Within a day, records stay in time order.</p>
+</li>
 </ul>
 <h2 id="kanban">Kanban</h2>
 <p>A board: one <strong>Fixed list of options</strong> or <strong>dropdown lookup</strong> field becomes the columns, and

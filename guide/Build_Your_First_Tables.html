@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your First Tables, Step by Step · Secluse User Guide</title>
+<meta name="description" content="The Secluse User Guide: Build Your First Tables, Step by Step.">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own files may load: no scripts, no outside fonts or images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://secluse.app/guide/Build_Your_First_Tables.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Build Your First Tables, Step by Step · Secluse User Guide">
+<meta property="og:description" content="The Secluse User Guide: Build Your First Tables, Step by Step.">
+<meta property="og:image" content="https://secluse.app/assets/icon-256.png">
+<meta name="theme-color" content="#092241">
+<link rel="stylesheet" href="../assets/style.css?v=1797365069">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/favicon-64.png" alt=""><span class="brand-text">Secluse<span class="tagline">No account, no cloud, no analytics.</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href=".././#features">Features</a>
+      <a href=".././#sync">Sync</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../about.html">About</a>
+      <a href="../guide/" aria-current="page">User Guide</a>
+      <a href="../guide/Support.html">Support</a>
+      <a class="nav-download" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap guide">
+<nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
+<li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Build_Your_First_Tables.html" aria-current="page">Build your first tables</a></li>
+<li><a href="Choosing_Your_Setup.html">Choosing your setup</a></li>
+<li><a href="Support.html">Support</a></li>
+<li><a href="Privacy_Statement.html">Privacy Statement</a></li>
+<li><a href="Security_Policy.html">Security Policy</a></li>
+<li><a href="Tables_and_Records.html">Tables and Records</a></li>
+<li><a href="Forms.html">Forms</a></li>
+<li><a href="Field_Types.html">Field Types</a></li>
+<li><a href="Views.html">Views</a></li>
+<li><a href="Filters.html">Filters</a></li>
+<li><a href="Reminders_and_Timers.html">Reminders and Timers</a></li>
+<li><a href="Scripts_and_Events.html">Scripts and Events</a></li>
+<li><a href="Search.html">Search</a></li>
+<li><a href="Import_and_Export.html">Import and Export</a></li>
+<li><a href="Hub_and_Sync.html">Hub and Sync</a></li>
+<li><a href="Hub_on_Linux.html">Hub on Linux</a></li>
+<li><a href="What_Is_Shared.html">What Is Shared and What Is Not</a></li>
+<li><a href="Backup_and_Restore.html">Backup and Restore</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Security.html">Security</a></li>
+<li><a href="Styles.html">Styles</a></li>
+<li><a href="Health_and_Troubleshooting.html">Health and Troubleshooting</a></li>
+<li><a href="Keyboard_Shortcuts.html">Keyboard Shortcuts</a></li>
+<li><a href="Templates.html">Templates</a></li>
+<li><a href="Advanced_Topics.html">Advanced Topics</a></li>
+<li><a href="Known_Limitations.html">Known Limitations</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="README.html">README</a></li>
+</ul></nav>
+<article class="prose guide-page">
+<p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
+<h1 id="build-your-first-tables-step-by-step">Build Your First Tables, Step by Step</h1>
+<p>Updated: 2026-12-15</p>
+<p>This page builds something real from nothing: a tracker for a small club's <strong>members</strong>, their
+<strong>membership types</strong> and their <strong>payments</strong>. Follow it once, and you can build almost anything
+else the same way: customers and orders, projects and tasks, plants and waterings.</p>
+<p>You need no experience with databases. Stop after any part: what you have by then works.</p>
+<ul>
+<li><a href="#before-you-start-plan-it">Before you start: plan it</a></li>
+<li><a href="#part-1-a-list-to-choose-from">Part 1: a list to choose from</a></li>
+<li><a href="#part-2-the-main-table">Part 2: the main table</a></li>
+<li><a href="#part-3-payments-that-belong-to-a-member">Part 3: payments that belong to a member</a></li>
+<li><a href="#part-4-let-secluse-do-the-adding-up">Part 4: let Secluse do the adding up</a></li>
+<li><a href="#part-5-payments-on-the-members-form">Part 5: payments on the member's form</a></li>
+<li><a href="#part-6-who-needs-to-renew">Part 6: who needs to renew?</a></li>
+<li><a href="#part-7-other-ways-to-look-at-it">Part 7: other ways to look at it</a></li>
+<li><a href="#part-8-a-button-that-does-the-work-optional">Part 8: a button that does the work (optional)</a></li>
+<li><a href="#make-it-your-own">Make it your own</a></li>
+<li><a href="#if-something-doesnt-look-right">If something doesn't look right</a></li>
+</ul>
+<h2 id="before-you-start-plan-it">Before you start: plan it</h2>
+<p>If you've kept this in a spreadsheet, it was probably one big sheet. In Secluse, each <em>kind of
+thing</em> gets its own table, so you type each fact only once. Ask three questions:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>For the club</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What kinds of things do I keep track of?</strong> Each is a <strong>table</strong>.</td>
+<td>Members, payments, membership types</td>
+</tr>
+<tr>
+<td><strong>What do I want to know about each one?</strong> Each is a <strong>field</strong>.</td>
+<td>A member's name, email, phone, when they're paid until</td>
+</tr>
+<tr>
+<td><strong>Does one have many of another?</strong> The &quot;many&quot; side <strong>belongs to</strong> the &quot;one&quot; side.</td>
+<td>One member has many payments, so each payment <em>belongs to</em> a member</td>
+</tr>
+</tbody>
+</table>
+<p>Then there's a fourth kind of link: <strong>a short list you pick from</strong>. A member's membership type
+(Adult, Family, Student) is chosen from a list, and the list is a small table too, so each type
+can carry its own fee.</p>
+<p><strong>Make the tables in this order: lists first, then the main table, then what belongs to it.</strong> A
+field can only point at a table that already exists.</p>
+<h2 id="part-1-a-list-to-choose-from">Part 1: a list to choose from</h2>
+<ol>
+<li>
+<p>Open <strong>Settings → Tables and fields → New table</strong>.</p>
+</li>
+<li>
+<p><strong>Table name:</strong> <code>Membership Types</code>.</p>
+</li>
+<li>
+<p>Under <strong>Initial fields</strong>, add two fields. For each, type the <strong>Field name</strong>, choose its
+<strong>Field type</strong>, then press the large <strong>+</strong> to its right:</p>
+<table>
+<thead>
+<tr>
+<th>Field name</th>
+<th>Field type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Text</td>
+</tr>
+<tr>
+<td>Yearly Fee</td>
+<td>Currency</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Press <strong>Create Table</strong>.</p>
+</li>
+<li>
+<p>Open <strong>Membership Types</strong> in the sidebar (on Android, the drawer: the <strong>☰</strong> button at the top
+left). It says <em>No records yet</em>.</p>
+</li>
+<li>
+<p>Press <strong>Add Record</strong> <img src="images/new_record.png" alt="" width="22" align="absmiddle"> in the title bar. Type <code>Adult</code> and <code>60</code>, then leave the form with
+the back arrow. <strong>There's no Save button: leaving the form saves it.</strong></p>
+</li>
+<li>
+<p>Add two more the same way: <code>Family</code>, <code>100</code> and <code>Student</code>, <code>25</code>.</p>
+</li>
+</ol>
+<h2 id="part-2-the-main-table">Part 2: the main table</h2>
+<ol>
+<li>
+<p><strong>Settings → Tables and fields → New table</strong> again. <strong>Table name:</strong> <code>Members</code>.</p>
+</li>
+<li>
+<p>Add these fields, pressing <strong>+</strong> after each:</p>
+<table>
+<thead>
+<tr>
+<th>Field name</th>
+<th>Field type</th>
+<th>Also choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Text</td>
+<td></td>
+</tr>
+<tr>
+<td>Email</td>
+<td>Text</td>
+<td></td>
+</tr>
+<tr>
+<td>Phone</td>
+<td>Text</td>
+<td></td>
+</tr>
+<tr>
+<td>Joined</td>
+<td>Date</td>
+<td></td>
+</tr>
+<tr>
+<td>Membership</td>
+<td>Choose one (dropdown lookup)</td>
+<td><strong>Linked to table:</strong> <em>Membership Types</em>. <strong>Which field to show:</strong> <em>Name</em></td>
+</tr>
+<tr>
+<td>Paid Until</td>
+<td>Date</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Leave <strong>When the linked record is deleted</strong> at <strong>Block</strong>: it stops you deleting a membership
+type that someone still has.</p>
+</li>
+<li>
+<p>Press <strong>Create Table</strong>, open <strong>Members</strong> in the sidebar, and add two or three members. Use
+made-up ones if you like. <strong>Membership</strong> is a dropdown of the types you made. Give one of them
+a <strong>Paid Until</strong> two weeks from now, and another one a date last month, so there's something to
+find in Part 6.</p>
+</li>
+</ol>
+<p><strong>Already have the members in a spreadsheet?</strong> Save it as a CSV file, open the Members table, and
+use <strong>Import from CSV</strong> in the grid's title bar (see <a href="Import_and_Export.html">Import and Export</a>).
+Dropdowns such as Membership can't be imported, so choose those afterwards.</p>
+<h2 id="part-3-payments-that-belong-to-a-member">Part 3: payments that belong to a member</h2>
+<ol>
+<li>
+<p><strong>New table</strong> once more. <strong>Table name:</strong> <code>Payments</code>.</p>
+</li>
+<li>
+<p>Add these fields, pressing <strong>+</strong> after each:</p>
+<table>
+<thead>
+<tr>
+<th>Field name</th>
+<th>Field type</th>
+<th>Also choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Member</td>
+<td>Belongs to (parent record)</td>
+<td><strong>Parent table:</strong> <em>Members</em>. <strong>Which field to show:</strong> <em>Name</em></td>
+</tr>
+<tr>
+<td>Date</td>
+<td>Date</td>
+<td></td>
+</tr>
+<tr>
+<td>Amount</td>
+<td>Currency</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>When you choose the parent table, Secluse says what you've set up: <em>Each &quot;Payments&quot; record
+belongs to one &quot;Members&quot; record. A &quot;Members&quot; record can have many &quot;Payments&quot; records.</em></p>
+</li>
+<li>
+<p>Press <strong>Create Table</strong>.</p>
+</li>
+</ol>
+<p><strong>Now two finishing touches,</strong> in <strong>Settings → Tables and fields → Manage fields</strong>. Choose
+<strong>Payments</strong> at the top.</p>
+<ul>
+<li>
+<p><strong>Fill in today's date by itself:</strong> click <strong>Date</strong> in the list. In <strong>Default (optional)</strong>, type
+<code>Today</code>, then <strong>Save</strong>.</p>
+</li>
+<li>
+<p><strong>Add how it was paid:</strong> press <strong>Add a field</strong>. <strong>Field name:</strong> <code>Method</code>. <strong>Field type:</strong> <em>Fixed
+list of options</em>. Press <strong>Add option</strong> three times and fill in <strong>both boxes</strong> of each, with the
+same word:</p>
+<table>
+<thead>
+<tr>
+<th>Stored value</th>
+<th>Shown as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cash</td>
+<td>Cash</td>
+</tr>
+<tr>
+<td>Check</td>
+<td>Check</td>
+</tr>
+<tr>
+<td>Card</td>
+<td>Card</td>
+</tr>
+</tbody>
+</table>
+<p>Then press <strong>Add Field</strong>. (An option with only one box filled in isn't kept.)</p>
+</li>
+</ul>
+<p>Open <strong>Payments</strong> and add a payment or two.</p>
+<h2 id="part-4-let-secluse-do-the-adding-up">Part 4: let Secluse do the adding up</h2>
+<p>Two fields on Members fill themselves in. In <strong>Manage fields</strong>, choose <strong>Members</strong>, and press
+<strong>Add a field</strong> for each:</p>
+<table>
+<thead>
+<tr>
+<th>Field name</th>
+<th>Field type</th>
+<th>Also choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yearly Fee</td>
+<td>Show a value from a linked record</td>
+<td><strong>Which link field:</strong> <em>Membership</em>. <strong>Which field on the linked table:</strong> <em>Yearly Fee</em></td>
+</tr>
+<tr>
+<td>Total Paid</td>
+<td>Calculate from child records</td>
+<td><strong>Which children:</strong> <em>Payments (via Member)</em>. <strong>Aggregate:</strong> <em>Sum</em>. <strong>Which of the children's fields:</strong> <em>Amount</em></td>
+</tr>
+</tbody>
+</table>
+<p>Open <strong>Members</strong>. Each member now shows their fee and everything they've paid. You can't type in
+these two: change a fee in Membership Types, or add a payment, and they follow.</p>
+<h2 id="part-5-payments-on-the-members-form">Part 5: payments on the member's form</h2>
+<p>Open a member (in the grid, <strong>Open form</strong> <img src="images/icons/Open_Form.png" alt="" width="22" align="absmiddle"> at the end of the row). Their payments are already listed at the
+bottom. To add one from here too, give the form a layout:</p>
+<ol>
+<li><strong>Settings → Tables and fields → Manage tables</strong>. Beside <strong>Members</strong>, press <strong>Form layout</strong> (on
+a phone it's in the <strong>⋮</strong> menu).</li>
+<li>Press <strong>Add</strong> (the <strong>+</strong> at the top), then <strong>Child records</strong>.</li>
+<li><strong>Child table:</strong> <em>Payments</em>. Tick the <strong>Columns</strong> <em>Date</em>, <em>Amount</em> and <em>Method</em>. Press <strong>OK</strong>,
+then <strong>Save</strong>.</li>
+</ol>
+<p>Open a member again. Their payments are in a small table with its own <strong>Add</strong>, which opens a
+payment already filled in with that member.</p>
+<h2 id="part-6-who-needs-to-renew">Part 6: who needs to renew?</h2>
+<ol>
+<li>Open <strong>Members</strong>, in <strong>Grid</strong>.</li>
+<li>Open the column menu <img src="images/icons/Column_Menu.png" alt="" width="22" align="absmiddle"> at the right of the <strong>Paid Until</strong> title, and choose <strong>Set filter</strong>.</li>
+<li>Press <strong>Add Filter</strong>. The first box says <em>Paid Until</em>. Press the <strong>Next n days</strong> button under
+it, then change the 7 to 30, so the last box reads <code>Next 30 days</code>.</li>
+<li>Press <strong>Save as Filter Set...</strong>, name it <code>Renew soon</code>, and <strong>Save</strong>. Then <strong>Close</strong>.</li>
+</ol>
+<p>The grid now shows only those members, and <strong>Renew soon</strong> is a button in the bar above it. It stays
+right as time passes: next month, it means the 30 days from then.</p>
+<p>Make a second one for the people you missed: <strong>Set filter</strong> again, change the middle box to
+<strong>Less than</strong> and the last to <code>Today</code>, and save it as <code>Overdue</code>.</p>
+<p><strong>To see everyone again:</strong> open <strong>Set filter</strong>, press <strong>Clear Filters</strong>, then <strong>Close</strong>.</p>
+<h2 id="part-7-other-ways-to-look-at-it">Part 7: other ways to look at it</h2>
+<p><strong>A list grouped by membership type:</strong></p>
+<ol>
+<li>In the bar above the grid, press <strong>New view</strong> <img src="images/icons/New_View.png" alt="" width="22" align="absmiddle">. Choose <strong>List</strong>, name it <code>By type</code>, and press <strong>Create</strong>.</li>
+<li>The new view says it needs a Primary field. Press <strong>Configure view</strong>.</li>
+<li><strong>Primary field (Line 1):</strong> <em>Membership</em>. <strong>Secondary field (Line 2):</strong> <em>Name</em>. Tick <strong>Group by
+primary field</strong>, and under <strong>Additional Line 2 fields</strong> tick <em>Paid Until</em>. Press <strong>Save</strong>.</li>
+</ol>
+<p>Each type is a heading you can open or close, with a count. Its members are under it: the type on
+the first line, the name and date on the second.</p>
+<p><strong>A board:</strong> the same, choosing <strong>Kanban</strong>. <strong>Group field (columns):</strong> <em>Membership</em>. <strong>Primary field
+(card title):</strong> <em>Name</em>. Drag a card to another column to change that member's type.</p>
+<p><strong>A calendar of renewals:</strong></p>
+<ol>
+<li><strong>Settings → Tables and fields → Manage tables</strong>, and click <strong>Members</strong>. Under <strong>Calendar
+field</strong>, choose <strong>Single date</strong> and <em>Paid Until</em>; for <strong>Calendar title</strong>, <em>Name</em>. Press
+<strong>Save</strong>.</li>
+<li>Open <strong>Calendar</strong> in the sidebar, press <strong>Lists</strong> <img src="images/icons/Calendar_Lists.png" alt="" width="22" align="absmiddle">, tick <strong>Members</strong>, and press <strong>Done</strong>.</li>
+</ol>
+<h2 id="part-8-a-button-that-does-the-work-optional">Part 8: a button that does the work (optional)</h2>
+<p>When a member renews, you'd move <em>Paid Until</em> a year ahead and add a payment. A <strong>script</strong> can do
+both from one button. You don't need to know how to program: copy this one.</p>
+<p><strong>1. Make the button.</strong> In <strong>Manage fields</strong>, choose <strong>Members</strong> and <strong>Add a field</strong>. <strong>Field name:</strong>
+<code>Renew</code>. <strong>Field type:</strong> <em>Button (runs a script)</em>. <strong>Button label:</strong> <code>Renew for a year</code>. Press <strong>Add
+Field</strong>.</p>
+<p><strong>2. Write the script.</strong> Open <strong>Scripts</strong> in the sidebar and press <strong>+</strong>. <strong>Name:</strong> <code>Renew a member</code>.
+Paste this in the large box, then leave with the back arrow, which saves it:</p>
+<pre><code class="language-javascript">var today = localTime.iso().substring(0, 10);
+var from = record.get('Paid Until') || today;
+var until = (Number(from.substring(0, 4)) + 1) + from.substring(4);
+record.set('Paid Until', until.replace('-02-29', '-02-28'));
+record.save();
+table('Payments').create({
+  Member: [record.get('id')],
+  Date: today,
+  Amount: record.get('Yearly Fee')
+});
+notify(record.get('Name') + ' is paid until ' + record.get('Paid Until'));
+</code></pre>
+<p><strong>3. Connect them.</strong> <strong>Settings → Automation → Manage events</strong>. <strong>Table:</strong> <em>Members</em>. Press <strong>Add
+binding</strong>. <strong>Event:</strong> <em>Button clicked</em>. <strong>Field:</strong> <em>Renew</em>. <strong>Script:</strong> <em>Renew a member</em>. Press
+<strong>Add</strong>.</p>
+<p><strong>Try it on a made-up member.</strong> Press <strong>Renew for a year</strong>: <em>Paid Until</em> moves a year ahead (a year
+from today, if it was empty), and a payment of their yearly fee appears. Every press adds another
+year and another payment, so press it once.</p>
+<p>The script finds tables and fields by name. If you named yours differently, change the names in
+quotes to match. More in <a href="Scripts_and_Events.html">Scripts and Events</a>.</p>
+<h2 id="make-it-your-own">Make it your own</h2>
+<p>The same three shapes cover most things:</p>
+<table>
+<thead>
+<tr>
+<th>You want to track</th>
+<th>A list to choose from</th>
+<th>The main table</th>
+<th>What belongs to it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A club</td>
+<td>Membership Types</td>
+<td>Members</td>
+<td>Payments</td>
+</tr>
+<tr>
+<td>Repairs to a house</td>
+<td>Contractors</td>
+<td>Jobs</td>
+<td>Expenses</td>
+</tr>
+<tr>
+<td>A garden</td>
+<td>Plant Types</td>
+<td>Plants</td>
+<td>Waterings</td>
+</tr>
+<tr>
+<td>Vehicles</td>
+<td>Service Types</td>
+<td>Vehicles</td>
+<td>Services</td>
+</tr>
+<tr>
+<td>Students</td>
+<td>Subjects</td>
+<td>Students</td>
+<td>Lessons</td>
+</tr>
+</tbody>
+</table>
+<p>Good next steps:</p>
+<ul>
+<li><strong>Be reminded</strong> before a date: <a href="Reminders_and_Timers.html#recurring-reminders">Recurring reminders</a>.</li>
+<li><strong>Arrange the form</strong> with sections, tabs and fields side by side:
+<a href="Forms.html#form-layout">Form layout</a>.</li>
+<li><strong>Calculate</strong> one field from others: <a href="Field_Types.html#formulas">Formulas</a>.</li>
+<li><strong>Make a backup</strong> before your real data goes in:
+<a href="Getting_Started.html#protecting-your-data">Protecting your data</a>.</li>
+<li><strong>Someone's private details?</strong> Turn on encryption first: <a href="Security.html">Security</a>.</li>
+</ul>
+<p><strong>Finished with the practice tables?</strong> Delete them in <strong>Manage tables</strong>. Delete Payments first,
+then Members, then Membership Types.</p>
+<h2 id="if-something-doesnt-look-right">If something doesn't look right</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Why, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add Field</strong> or the <strong>+</strong> is grey</td>
+<td>Something is still missing: a name, or the table the field points at.</td>
+</tr>
+<tr>
+<td>A dropdown offers numbers instead of names</td>
+<td>It's showing the record's number. In <strong>Manage fields</strong>, click the field and set <strong>Which field to show</strong> to the name.</td>
+</tr>
+<tr>
+<td>The table you want to link to isn't in the list</td>
+<td>It doesn't exist yet. Make it first.</td>
+</tr>
+<tr>
+<td><em>Calculate from child records</em> has no children to choose</td>
+<td>The other table needs its <strong>Belongs to</strong> field first (Part 3).</td>
+</tr>
+<tr>
+<td>You can't open a column menu or set a filter</td>
+<td>An empty table shows only <em>No records yet</em>. Add a record first.</td>
+</tr>
+<tr>
+<td>A new view is empty and asks for a field</td>
+<td>Press <strong>Configure view</strong> and choose its fields (Part 7).</td>
+</tr>
+<tr>
+<td>A field landed in the wrong place</td>
+<td>In <strong>Manage fields</strong>, drag it by the handle on its right.</td>
+</tr>
+<tr>
+<td>You chose the wrong field type</td>
+<td>Click the field in <strong>Manage fields</strong> and change it. Your data isn't lost, but text already typed doesn't turn into links: choose those again.</td>
+</tr>
+<tr>
+<td>The button does nothing</td>
+<td>Check that its script is connected in <strong>Manage events</strong>, and its switch there is on.</td>
+</tr>
+<tr>
+<td>A message names a script and shows an error</td>
+<td>A table or field name in the script doesn't match yours.</td>
+</tr>
+</tbody>
+</table>
+<p>Still stuck? See <a href="Support.html">Support</a>.</p>
+
+<p class="guide-source"><a href="https://github.com/Mike134/secluse/blob/main/docs/user/en/Build_Your_First_Tables.md">View this page on GitHub</a></p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href=".././"><img src="../assets/favicon-64.png" alt="">Secluse</a>
+        <p class="mt-sm">A database app that runs only on your own devices. Free, with no account, no cloud and no analytics.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="../download.html">Download</a></li>
+          <li><a href="https://github.com/Mike134/secluse/releases">All releases</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/templates/README.md">Template packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="../guide/">User Guide</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://github.com/Mike134/secluse/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Mike134/secluse/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://github.com/Mike134/secluse/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Donate</h4>
+        <ul>
+          <li><a href="https://buymeacoffee.com/scearp">Buy Me a Coffee</a></li>
+          <li><a href="https://ko-fi.com/secluse">Ko-fi</a></li>
+          <li><a href="https://www.paypal.com/donate/?hosted_button_id=WA2YZSKGV4LZ6">PayPal</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© 2026 Mike Nichols, doing business as SCEARP. Secluse™ and the Secluse logo are trademarks of Mike Nichols. This site sets no cookies and loads nothing from anywhere else.</p>
+  </div>
+</footer>
+</body>
+</html>

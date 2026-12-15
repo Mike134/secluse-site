@@ -16,7 +16,7 @@
 <meta property="og:description" content="The Secluse User Guide: Field Types.">
 <meta property="og:image" content="https://secluse.app/assets/icon-256.png">
 <meta name="theme-color" content="#092241">
-<link rel="stylesheet" href="../assets/style.css?v=1797259117">
+<link rel="stylesheet" href="../assets/style.css?v=1797365069">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +38,7 @@
 <div class="wrap guide">
 <nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
 <li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Build_Your_First_Tables.html">Build your first tables</a></li>
 <li><a href="Choosing_Your_Setup.html">Choosing your setup</a></li>
 <li><a href="Support.html">Support</a></li>
 <li><a href="Privacy_Statement.html">Privacy Statement</a></li>
@@ -69,7 +70,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="field-types">Field Types</h1>
-<p>Updated: 2026-12-14</p>
+<p>Updated: 2026-12-15</p>
 <p>A field's <strong>type</strong> is chosen when you add it (<strong>Settings → Tables and fields → Manage fields →
 Add a field</strong>, or during <strong>New table</strong> creation) and can be changed later in <strong>Manage fields</strong>. The field
 type decides what the field holds and how a value is entered; changing it later never loses
@@ -197,6 +198,91 @@ the data.</p>
 parent is deleted</strong>): <strong>Block</strong> stops the deletion while something still points to it;
 <strong>Cascade</strong> deletes the records pointing to it too; <strong>Ignore</strong> keeps them, with the link cleared.
 See <a href="Tables_and_Records.html#when-a-parent-is-deleted">When a parent is deleted</a>.</p>
+<h2 id="setting-up-a-list-to-choose-from">Setting up a list to choose from</h2>
+<p>There are two ways to let someone pick a value instead of typing it:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Fixed list of options</strong></th>
+<th><strong>Choose one (dropdown lookup)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Use it for</strong></td>
+<td>A short list that rarely changes: Low / Medium / High</td>
+<td>A list that grows, is shared by several tables, or has details of its own, such as a fee or a color</td>
+</tr>
+<tr>
+<td><strong>Where the list is</strong></td>
+<td>In the field itself</td>
+<td>In another table, one record per choice</td>
+</tr>
+<tr>
+<td><strong>To add a choice later</strong></td>
+<td>Edit the field in <strong>Manage fields</strong></td>
+<td>Add a record to that table</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A fixed list:</strong></p>
+<ol>
+<li>In <strong>Manage fields</strong>, choose the table and press <strong>Add a field</strong>. Type the <strong>Field name</strong> and
+choose <strong>Fixed list of options</strong>. (It isn't offered while making a new table: create the table
+first.)</li>
+<li>Press <strong>Add option</strong> for each choice, and fill in <strong>both boxes</strong>: <strong>Stored value</strong> is what's kept
+in the record, <strong>Shown as</strong> is what you see. Use the same word in both unless you have a reason
+not to. An option with only one box filled in isn't kept.</li>
+<li>Drag the options into the order you want, then press <strong>Add Field</strong>.</li>
+</ol>
+<p>For a <strong>Default</strong>, type the option's <em>Stored value</em>. To reword a choice later, change only its
+<strong>Shown as</strong>: records that use it then show the new wording.</p>
+<p><strong>A dropdown lookup:</strong></p>
+<ol>
+<li>Make the list's table first, for example <em>Categories</em> with a <strong>Name</strong> field, and add a record
+for each choice.</li>
+<li>In the other table, add a field of type <strong>Choose one (dropdown lookup)</strong>.</li>
+<li><strong>Linked to table:</strong> your list. <strong>Which field to show:</strong> its <em>Name</em> (<em>(row id)</em> would show
+numbers). <strong>When the linked record is deleted:</strong> leave it at <strong>Block</strong> if you're not sure.</li>
+</ol>
+<p>The choices are in alphabetical order. To set your own, see <strong>Sort by</strong> in
+<a href="Tables_and_Records.html#modifying-a-table">Modifying a table</a>.</p>
+<h2 id="showing-and-totaling-linked-records">Showing and totaling linked records</h2>
+<p>Three field types read from records you've linked. The link comes first; then add one of these in
+<strong>Manage fields</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Add this field</th>
+<th>To this table</th>
+<th>Then choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A member's fee, kept in their Membership Type</td>
+<td><strong>Show a value from a linked record</strong></td>
+<td>The one that has the link (<em>Members</em>)</td>
+<td><strong>Which link field</strong> (<em>Membership</em>), then <strong>Which field on the linked table</strong> (<em>Yearly Fee</em>)</td>
+</tr>
+<tr>
+<td>All a member has paid</td>
+<td><strong>Calculate from child records</strong></td>
+<td>The parent (<em>Members</em>)</td>
+<td><strong>Which children</strong> (<em>Payments</em>), <strong>Aggregate</strong> (<em>Sum</em>), <strong>Which of the children's fields</strong> (<em>Amount</em>)</td>
+</tr>
+<tr>
+<td>The total across a <em>Link to several records</em> field</td>
+<td><strong>Calculate from linked records</strong></td>
+<td>The one that has the link</td>
+<td><strong>Which link field</strong>, <strong>Aggregate</strong>, then the field</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aggregate</strong> is <em>Sum</em>, <em>Average</em>, <em>Minimum</em>, <em>Maximum</em> or <em>Count</em>. <em>Count</em> needs no field; for the
+others, when the records have any number fields, only those are offered.</p>
 <h2 id="field-options">Field options</h2>
 <ul>
 <li><strong>Required:</strong> the record can't be saved without a value. The form stays open until you
@@ -239,8 +325,56 @@ don't matter. Or tap the field under <strong>Insert a field</strong>. Example:
 <code>IF({Quantity} = 0, 0, ROUND({Total} / {Quantity}, 2))</code>. Renaming a field later doesn't
 break the formula: it shows the new name the next time you open it. A name the table doesn't
 have is pointed out as you type.</li>
-<li><strong>Result type:</strong> Number or Text. A number result has a decimal-places setting.</li>
+<li><strong>Result type:</strong> Number or Text. A number result has a decimal-places setting. Choose <strong>Text</strong>
+when the answer is words.</li>
 </ul>
+<p><strong>To add one:</strong> in <strong>Manage fields</strong>, choose the table, press <strong>Add a field</strong>, and choose
+<strong>Calculated (formula)</strong>. Type the formula, or build it by tapping fields under <strong>Insert a field</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>To get</th>
+<th>Formula</th>
+<th>Result type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A line's total</td>
+<td><code>{Quantity} * {Price}</code></td>
+<td>Number</td>
+</tr>
+<tr>
+<td>A price with 8% tax</td>
+<td><code>ROUND({Price} * 1.08, 2)</code></td>
+<td>Number</td>
+</tr>
+<tr>
+<td>A full name</td>
+<td><code>{First Name} || ' ' || {Last Name}</code></td>
+<td>Text</td>
+</tr>
+<tr>
+<td>A word that depends on a number</td>
+<td><code>IF({Quantity} &lt; 5, 'Order more', 'OK')</code></td>
+<td>Text</td>
+</tr>
+<tr>
+<td>What's still owed, counting an empty Paid as 0</td>
+<td><code>{Price} - COALESCE({Paid}, 0)</code></td>
+<td>Number</td>
+</tr>
+<tr>
+<td>Days between two dates</td>
+<td><code>ELAPSED({Start}, {End}, 'days')</code></td>
+<td>Number</td>
+</tr>
+</tbody>
+</table>
+<p>Words go in single quotes; field names go in braces.</p>
+<p><strong>What formulas can't do:</strong> they don't know today's date, and can't add days to a date. To find
+what's due or overdue, use a filter with a <a href="Filters.html#date-words">date word</a>. To set a date from
+another one, use a <a href="Scripts_and_Events.html">script</a>.</p>
 <p><code>WEEKDAY({Start})</code> gives the day of the week of a date: <code>Mon</code> by default, or the full name with
 <code>WEEKDAY({Start}, 'dddd')</code> (<code>Monday</code>).</p>
 <p><code>ELAPSED({Start}, {End}, 'minutes')</code> gives the time from one date or date-and-time to another:

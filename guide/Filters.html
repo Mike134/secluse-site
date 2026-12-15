@@ -16,7 +16,7 @@
 <meta property="og:description" content="The Secluse User Guide: Filters.">
 <meta property="og:image" content="https://secluse.app/assets/icon-256.png">
 <meta name="theme-color" content="#092241">
-<link rel="stylesheet" href="../assets/style.css?v=1797259117">
+<link rel="stylesheet" href="../assets/style.css?v=1797365069">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +38,7 @@
 <div class="wrap guide">
 <nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
 <li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Build_Your_First_Tables.html">Build your first tables</a></li>
 <li><a href="Choosing_Your_Setup.html">Choosing your setup</a></li>
 <li><a href="Support.html">Support</a></li>
 <li><a href="Privacy_Statement.html">Privacy Statement</a></li>
@@ -69,12 +70,67 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="filters">Filters</h1>
-<p>Updated: 2026-12-09</p>
+<p>Updated: 2026-12-15</p>
 <p>Filters show only the records you want to see: <em>Status</em> is <em>open</em>, <em>Due date</em> is in the next 7
 days, and so on. You build them in the grid, and save them as <strong>Filter Sets</strong> to use in List,
 Kanban, Tree and Calendar views too (see <a href="Views.html">Views</a>).</p>
+<h2 id="your-first-filter">Your first filter</h2>
+<p>For example, to see only the tasks due in the next 7 days:</p>
+<ol>
+<li>Open the table in <strong>Grid</strong>. Open the column menu <img src="images/icons/Column_Menu.png" alt="" width="22" align="absmiddle"> at the right of the <strong>Due date</strong> title, and
+choose <strong>Set filter</strong>.</li>
+<li>Press <strong>Add Filter</strong>. A condition has three boxes: the <strong>field</strong>, the <strong>comparison</strong> (it starts
+as <em>Contains</em>; click it to choose <em>Equals</em>, <em>Greater than</em> and so on), and the <strong>value</strong>.</li>
+<li>For a date, press one of the buttons under the boxes, such as <strong>Next n days</strong>, and change the
+number if you like. For anything else, type the value.</li>
+<li>Press <strong>Close</strong> to apply it. To keep it as a button above the grid, first press <strong>Save as Filter
+Set...</strong> and name it.</li>
+</ol>
+<p><strong>To see everything again:</strong> <strong>Set filter</strong>, <strong>Clear Filters</strong>, then <strong>Close</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>To see</th>
+<th>Field</th>
+<th>Comparison</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open tasks</td>
+<td>Status</td>
+<td>Equals</td>
+<td><code>open</code></td>
+</tr>
+<tr>
+<td>Overdue</td>
+<td>Due date</td>
+<td>Less than</td>
+<td><code>Today</code></td>
+</tr>
+<tr>
+<td>Not paid yet</td>
+<td>Paid</td>
+<td>Equals</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td>No date given</td>
+<td>Due date</td>
+<td>Is Empty</td>
+<td><em>(leave blank)</em></td>
+</tr>
+<tr>
+<td>Over 100</td>
+<td>Amount</td>
+<td>Greater than</td>
+<td><code>100</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="filtering-the-grid">Filtering the grid</h2>
-<p>Open <strong>Filters</strong> from a column's menu. Build one or more conditions with <strong>Add Filter</strong>,
+<p>Choose <strong>Set filter</strong> in a column's menu to open <strong>Filters</strong>. Build one or more conditions with <strong>Add Filter</strong>,
 <strong>Remove Filter</strong> and <strong>Clear Filters</strong>, then <strong>Close</strong> to apply them.</p>
 <ul>
 <li><strong>Every condition must be true</strong> (they're combined with AND), even two on the same column.

@@ -278,7 +278,7 @@ th { color: var(--muted); font-size: 0.92rem; }
 .guide-source { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.92rem; }
 .guide-source a { color: var(--muted); }
 @media (max-width: 860px) {
-  .guide { grid-template-columns: 1fr; gap: 0; }
+  .guide { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .guide-toc { display: none; }
   .guide-contents-link { display: block; }
 }

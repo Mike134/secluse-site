@@ -16,7 +16,7 @@
 <meta property="og:description" content="The Secluse User Guide: Scripts and Events.">
 <meta property="og:image" content="https://secluse.app/assets/icon-256.png">
 <meta name="theme-color" content="#092241">
-<link rel="stylesheet" href="../assets/style.css?v=1797259117">
+<link rel="stylesheet" href="../assets/style.css?v=1797365069">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +38,7 @@
 <div class="wrap guide">
 <nav class="guide-toc" aria-label="User Guide"><p class="guide-toc-title"><a href="./">User Guide</a></p><ul>
 <li><a href="Getting_Started.html">Getting Started</a></li>
+<li><a href="Build_Your_First_Tables.html">Build your first tables</a></li>
 <li><a href="Choosing_Your_Setup.html">Choosing your setup</a></li>
 <li><a href="Support.html">Support</a></li>
 <li><a href="Privacy_Statement.html">Privacy Statement</a></li>
@@ -69,7 +70,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="scripts-and-events">Scripts and Events</h1>
-<p>Updated: 2026-12-14</p>
+<p>Updated: 2026-12-15</p>
 <p>Scripts are small pieces of JavaScript that run when something happens in Secluse: a record
 is saved, a button is pressed, a schedule comes round.</p>
 <ul>
@@ -81,6 +82,39 @@ after asking. A script needs a name before it can be saved.</li>
 <a href="#binding-a-script">Binding a script</a>).</li>
 <li>Scripts and their bindings reach every device.</li>
 </ul>
+<h2 id="your-first-script">Your first script</h2>
+<p>A button that marks a task as finished and stamps the date. It needs a <em>Tasks</em> table with a
+<strong>Done</strong> field (<em>True/False</em>) and a <strong>Finished</strong> field (<em>Date</em>).</p>
+<ol>
+<li>
+<p><strong>Add the button:</strong> in <strong>Settings → Tables and fields → Manage fields</strong>, choose <em>Tasks</em> and
+<strong>Add a field</strong>. Name it <code>Finish</code>, choose <strong>Button (runs a script)</strong>, type a <strong>Button label</strong>
+such as <code>Mark finished</code>, and press <strong>Add Field</strong>.</p>
+</li>
+<li>
+<p><strong>Write the script:</strong> open <strong>Scripts</strong> in the sidebar and press <strong>+</strong>. Name it <code>Finish a task</code>,
+and type this in the large box:</p>
+<pre><code class="language-javascript">record.set('Done', true);
+record.set('Finished', localTime.iso().substring(0, 10));
+record.save();
+notify('Finished: ' + record.get('Task'));
+</code></pre>
+<p>Change <code>'Task'</code> to your own field's name. Leave with the back arrow: that saves it.</p>
+</li>
+<li>
+<p><strong>Connect them:</strong> <strong>Settings → Automation → Manage events</strong>. Choose the table, press <strong>Add
+binding</strong>, and choose the <strong>Event</strong> (<em>Button clicked</em>), the <strong>Field</strong> (<em>Finish</em>) and the
+<strong>Script</strong> (<em>Finish a task</em>). Press <strong>Add</strong>.</p>
+</li>
+<li>
+<p><strong>Try it:</strong> open a task and press the button.</p>
+</li>
+</ol>
+<p><strong>A script does nothing until it's connected to an event,</strong> so step 3 is the one to check when
+nothing happens. If a message shows an error instead, a name in the script probably doesn't match
+the table's.</p>
+<p><a href="Build_Your_First_Tables.html#part-8-a-button-that-does-the-work-optional">Build your first tables</a>
+has another, which also adds a record to a second table.</p>
 <h2 id="the-language">The language</h2>
 <p>Scripts are ordinary JavaScript: <code>Math</code>, <code>JSON</code>, <code>Date</code>, string, array and object methods,
 regular expressions, <code>if</code>, loops and functions all work as usual. For the language itself, see
@@ -158,8 +192,19 @@ the dropdown's choices stops the script with <em>&quot;… isn't one of the choi
 <li><strong>Calculated fields</strong> (formulas, values shown from a linked record, totals from child or
 linked records) read the same as in the grid, and <code>find()</code> can match them. A script can't
 set one: Secluse works it out. After <code>record.set()</code>, reading a formula gives the new result.</li>
-<li><strong>Fields that link to other records</strong> (<em>Belongs to</em>, <em>Link to several records</em>) hold the
-linked record's <code>id</code> (or a list of them).</li>
+<li><strong>Fields that link to other records</strong> (<em>Belongs to</em>, <em>Link to several records</em>) hold a list of
+the linked records' <code>id</code>s, even when there's only one. (A dropdown doesn't: see above.)
+<ul>
+<li><strong>To link a record you create or update,</strong> put the <code>id</code> in square brackets:
+<code>table('Payments').create({Member: [record.get('id')], Amount: 60})</code>. Without the brackets,
+the record is saved but linked to nothing.</li>
+<li><strong>To set a link with <code>record.set</code>,</strong> give the list as text:
+<code>record.set('Member', JSON.stringify([id]))</code>.</li>
+<li><strong>Reading one gives text,</strong> such as <code>'[123]'</code>. To get the <code>id</code> out:
+<code>JSON.parse(record.get('Member'))[0]</code>. If the field may be empty, check it first:
+<code>if (record.get('Member')) { … }</code>.</li>
+</ul>
+</li>
 <li><strong>A name that doesn't exist</strong> stops the script with <em>&quot;This table has no field called …&quot;</em>
 (or <em>&quot;No table named … found&quot;</em>). Names are unique within a table and among tables, so a
 name always means one thing. If two devices create the same name while apart, the script
@@ -285,10 +330,10 @@ if (reply.indexOf('&lt;&lt;') === 0) {
 }
 </code></pre>
 <h2 id="binding-a-script">Binding a script</h2>
-<p>In Settings → Automation</p>
+<p>In <strong>Settings → Automation</strong>:</p>
 <ul>
-<li><strong>Manage events</strong>: for one table. Choose the table, then the
-event; for <strong>Field changed</strong> also the field, for <strong>Button clicked</strong> the button field, and for
+<li><strong>Manage events</strong>: for one table. Choose the table, press <strong>Add binding</strong>, then choose the
+event and the script, and press <strong>Add</strong>. The switch beside a binding turns it off and on; for <strong>Field changed</strong> also the field, for <strong>Button clicked</strong> the button field, and for
 <strong>Timer started</strong> or <strong>Timer stopped</strong> the Timer field. For a <strong>View bar button</strong>, a label
 and an optional icon (see <a href="#view-bar-buttons">View bar buttons</a>).</li>
 <li><strong>Scheduled events</strong>: not tied to a table.
