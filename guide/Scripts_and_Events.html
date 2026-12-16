@@ -195,14 +195,14 @@ set one: Secluse works it out. After <code>record.set()</code>, reading a formul
 <li><strong>Fields that link to other records</strong> (<em>Belongs to</em>, <em>Link to several records</em>) hold a list of
 the linked records' <code>id</code>s, even when there's only one. (A dropdown doesn't: see above.)
 <ul>
-<li><strong>To link a record you create or update,</strong> put the <code>id</code> in square brackets:
-<code>table('Payments').create({Member: [record.get('id')], Amount: 60})</code>. Without the brackets,
-the record is saved but linked to nothing.</li>
-<li><strong>To set a link with <code>record.set</code>,</strong> give the list as text:
-<code>record.set('Member', JSON.stringify([id]))</code>.</li>
+<li><strong>To set one,</strong> give the <code>id</code>: <code>record.set('Member', id)</code>, or
+<code>table('Payments').create({Member: record.get('id'), Amount: 60})</code>. For several, give a list:
+<code>[id1, id2]</code>. Anything that isn't a record's <code>id</code> stops the script with a message.</li>
+<li><strong>To find the records linked to one,</strong> give its <code>id</code>:
+<code>table('Payments').find({Member: record.get('id')})</code>.</li>
 <li><strong>Reading one gives text,</strong> such as <code>'[123]'</code>. To get the <code>id</code> out:
-<code>JSON.parse(record.get('Member'))[0]</code>. If the field may be empty, check it first:
-<code>if (record.get('Member')) { … }</code>.</li>
+<code>var id = JSON.parse(record.get('Member') || '[]')[0];</code>. If nothing is linked, there's no <code>id</code>,
+so check it before you use it: <code>if (id) { … }</code>.</li>
 </ul>
 </li>
 <li><strong>A name that doesn't exist</strong> stops the script with <em>&quot;This table has no field called …&quot;</em>

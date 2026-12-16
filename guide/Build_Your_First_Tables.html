@@ -267,38 +267,11 @@ belongs to one &quot;Members&quot; record. A &quot;Members&quot; record can have
 <p><strong>Now two finishing touches,</strong> in <strong>Settings → Tables and fields → Manage fields</strong>. Choose
 <strong>Payments</strong> at the top.</p>
 <ul>
-<li>
-<p><strong>Fill in today's date by itself:</strong> click <strong>Date</strong> in the list. In <strong>Default (optional)</strong>, type
-<code>Today</code>, then <strong>Save</strong>.</p>
-</li>
-<li>
-<p><strong>Add how it was paid:</strong> press <strong>Add a field</strong>. <strong>Field name:</strong> <code>Method</code>. <strong>Field type:</strong> <em>Fixed
-list of options</em>. Press <strong>Add option</strong> three times and fill in <strong>both boxes</strong> of each, with the
-same word:</p>
-<table>
-<thead>
-<tr>
-<th>Stored value</th>
-<th>Shown as</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cash</td>
-<td>Cash</td>
-</tr>
-<tr>
-<td>Check</td>
-<td>Check</td>
-</tr>
-<tr>
-<td>Card</td>
-<td>Card</td>
-</tr>
-</tbody>
-</table>
-<p>Then press <strong>Add Field</strong>. (An option with only one box filled in isn't kept.)</p>
-</li>
+<li><strong>Fill in today's date by itself:</strong> click <strong>Date</strong> in the list. In <strong>Default (optional)</strong>, type
+<code>Today</code>, then <strong>Save</strong>.</li>
+<li><strong>Add how it was paid:</strong> press <strong>Add a field</strong>. <strong>Field name:</strong> <code>Method</code>. <strong>Field type:</strong> <em>Fixed
+list of options</em>. Press <strong>Add option</strong> three times, and type <code>Cash</code>, <code>Check</code> and <code>Card</code> in the
+<strong>Shown as</strong> boxes. Leave <strong>Stored value</strong> empty: it uses the same word. Then press <strong>Add Field</strong>.</li>
 </ul>
 <p>Open <strong>Payments</strong> and add a payment or two.</p>
 <h2 id="part-4-let-secluse-do-the-adding-up">Part 4: let Secluse do the adding up</h2>
@@ -385,7 +358,7 @@ var until = (Number(from.substring(0, 4)) + 1) + from.substring(4);
 record.set('Paid Until', until.replace('-02-29', '-02-28'));
 record.save();
 table('Payments').create({
-  Member: [record.get('id')],
+  Member: record.get('id'),
   Date: today,
   Amount: record.get('Yearly Fee')
 });
