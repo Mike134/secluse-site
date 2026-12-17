@@ -70,7 +70,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="field-types">Field Types</h1>
-<p>Updated: 2026-12-15</p>
+<p>Updated: 2026-12-16</p>
 <p>A field's <strong>type</strong> is chosen when you add it (<strong>Settings → Tables and fields → Manage fields →
 Add a field</strong>, or during <strong>New table</strong> creation) and can be changed later in <strong>Manage fields</strong>. The field
 type decides what the field holds and how a value is entered; changing it later never loses
@@ -97,8 +97,12 @@ the data.</p>
 <td>A number with decimals, with an optional number of decimal places.</td>
 </tr>
 <tr>
-<td>True/False</td>
-<td>A checkbox in the grid and the form. Wherever you type its value (a default, a filter) it's <strong>true</strong> or <strong>false</strong>, or <strong>1</strong> or <strong>0</strong>; an unticked box is false. Scripts get a real <code>true</code> or <code>false</code>.</td>
+<td>Currency</td>
+<td>A number shown with a currency symbol and decimal places you choose.</td>
+</tr>
+<tr>
+<td>Percentage</td>
+<td>Typed and shown as a percentage (15), kept as a fraction (0.15) so calculations work.</td>
 </tr>
 <tr>
 <td>Date</td>
@@ -113,12 +117,28 @@ the data.</p>
 <td><code>HH:MM</code>, with a 24-hour clock picker. <code>9:5</code> becomes <code>09:05</code>, and <code>0630</code> or <code>630</code> becomes <code>06:30</code>.</td>
 </tr>
 <tr>
-<td>Choose one (dropdown lookup)</td>
-<td>Picks one record from another table. You choose the table, the field to show, and what happens when that record is deleted (see below).</td>
+<td>True/False</td>
+<td>A checkbox in the grid and the form. Wherever you type its value (a default, a filter) it's <strong>true</strong> or <strong>false</strong>, or <strong>1</strong> or <strong>0</strong>; an unticked box is false. Scripts get a real <code>true</code> or <code>false</code>.</td>
+</tr>
+<tr>
+<td>Tags</td>
+<td>Any number of tags, shown as chips. Type a tag and press <strong>Enter</strong>, space or comma to add it; the form suggests tags already used in the table. A tag can have subtags, written with <strong>/</strong> (<code>finance/bank</code>). Capitals don't matter when matching. A <a href="Views.html#tree">Tree view</a> can build its tree from tags, and the <strong>Has tag</strong> filter finds a tag and its subtags (see <a href="Filters.html">Filters</a>).</td>
+</tr>
+<tr>
+<td>Link (URL)</td>
+<td>A web address you can click.</td>
+</tr>
+<tr>
+<td>Link to a file</td>
+<td><strong>Browse</strong> and <strong>Open</strong> buttons on the form. <strong>Open</strong> opens the file with its usual app, or a link such as <code>obsidian://…</code> in the app it belongs to.</td>
 </tr>
 <tr>
 <td>Fixed list of options</td>
 <td>A dropdown with a short list you type in yourself, such as Low / Medium / High.</td>
+</tr>
+<tr>
+<td>Choose one (dropdown lookup)</td>
+<td>Picks one record from another table. You choose the table, the field to show, and what happens when that record is deleted (see below).</td>
 </tr>
 <tr>
 <td>Belongs to (parent record)</td>
@@ -133,60 +153,40 @@ the data.</p>
 <td>Read-only, on the <strong>parent</strong>: the sum, average, minimum, maximum or count of a field across its children, for example a Project's total hours.</td>
 </tr>
 <tr>
-<td>Link to several records (advanced)</td>
-<td>Links a record to several records in another table, each of which can be linked from other records too (many-to-many). A link icon and picker in the grid, a checkbox list in the form.</td>
-</tr>
-<tr>
-<td>Calculate from linked records (advanced)</td>
-<td>Read-only: the sum, average, minimum, maximum or count of a field across the records a <em>Link to several records</em> field points to.</td>
-</tr>
-<tr>
-<td>Currency</td>
-<td>A number shown with a currency symbol and decimal places you choose.</td>
-</tr>
-<tr>
-<td>Percentage</td>
-<td>Typed and shown as a percentage (15), kept as a fraction (0.15) so calculations work.</td>
-</tr>
-<tr>
-<td>Rating</td>
-<td>Stars you tap, with a maximum you choose.</td>
-</tr>
-<tr>
-<td>Link (URL)</td>
-<td>A web address you can click.</td>
-</tr>
-<tr>
-<td>Link to a file</td>
-<td><strong>Browse</strong> and <strong>Open</strong> buttons on the form. <strong>Open</strong> opens the file with its usual app, or a link such as <code>obsidian://…</code> in the app it belongs to.</td>
+<td>Calculated (formula)</td>
+<td>Read-only: calculated from other fields. See <a href="#formulas">Formulas</a>.</td>
 </tr>
 <tr>
 <td>Image</td>
 <td>A picture: camera or gallery on Android, drag-and-drop or browse on Windows and Linux, with a preview. See <a href="Hub_and_Sync.html#images">Hub and Sync</a> for how pictures reach other devices.</td>
 </tr>
 <tr>
-<td>Color</td>
-<td>A color, with a swatch and a picker.</td>
+<td>Rating</td>
+<td>Stars you tap, with a maximum you choose.</td>
 </tr>
 <tr>
-<td>Tags</td>
-<td>Any number of tags, shown as chips. Type a tag and press <strong>Enter</strong>, space or comma to add it; the form suggests tags already used in the table. A tag can have subtags, written with <strong>/</strong> (<code>finance/bank</code>). Capitals don't matter when matching. A <a href="Views.html#tree">Tree view</a> can build its tree from tags, and the <strong>Has tag</strong> filter finds a tag and its subtags (see <a href="Filters.html">Filters</a>).</td>
+<td>Color</td>
+<td>A color, with a swatch and a picker.</td>
 </tr>
 <tr>
 <td>Barcode / QR code</td>
 <td>Text, with a camera <strong>Scan</strong> button on the Android form.</td>
 </tr>
 <tr>
-<td>Calculated (formula)</td>
-<td>Read-only: calculated from other fields. See <a href="#formulas">Formulas</a>.</td>
+<td>Timer (Start/Stop)</td>
+<td>A running total of time spent. See <a href="Reminders_and_Timers.html#timer-field">Reminders and Timers</a>.</td>
 </tr>
 <tr>
 <td>Button (runs a script)</td>
 <td>A button in the form and the grid that runs a script. See <a href="Scripts_and_Events.html">Scripts and Events</a>.</td>
 </tr>
 <tr>
-<td>Timer (Start/Stop)</td>
-<td>A running total of time spent. See <a href="Reminders_and_Timers.html#timer-field">Reminders and Timers</a>.</td>
+<td>Link to several records (advanced)</td>
+<td>Links a record to several records in another table, each of which can be linked from other records too (many-to-many). A link icon and picker in the grid, a checkbox list in the form.</td>
+</tr>
+<tr>
+<td>Calculate from linked records (advanced)</td>
+<td>Read-only: the sum, average, minimum, maximum or count of a field across the records a <em>Link to several records</em> field points to.</td>
 </tr>
 <tr>
 <td>Geo Location</td>
@@ -228,13 +228,13 @@ See <a href="Tables_and_Records.html#when-a-parent-is-deleted">When a parent is 
 </table>
 <p><strong>A fixed list:</strong></p>
 <ol>
-<li>In <strong>Manage fields</strong>, choose the table and press <strong>Add a field</strong>. Type the <strong>Field name</strong> and
-choose <strong>Fixed list of options</strong>. (It isn't offered while making a new table: create the table
-first.)</li>
+<li>While making a new table, or in <strong>Manage fields → Add a field</strong> for one you have, type the
+<strong>Field name</strong> and choose <strong>Fixed list of options</strong>.</li>
 <li>Press <strong>Add option</strong> for each choice and type it in one of the two boxes. <strong>Stored value</strong> is
 what's kept in the record, <strong>Shown as</strong> is what you see. Leave the other box empty to use the
 same word for both; fill in both only if you want them to differ.</li>
-<li>Drag the options into the order you want, then press <strong>Add Field</strong>.</li>
+<li>Drag the options into the order you want, then press <strong>Add Field</strong> (the large <strong>+</strong> while making a
+new table).</li>
 </ol>
 <p>For a <strong>Default</strong>, type the option's <em>Stored value</em>. To reword a choice later, change only its
 <strong>Shown as</strong>: records that use it then show the new wording.</p>

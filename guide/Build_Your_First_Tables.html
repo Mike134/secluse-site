@@ -70,21 +70,23 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="build-your-first-tables-step-by-step">Build Your First Tables, Step by Step</h1>
-<p>Updated: 2026-12-15</p>
+<p>Updated: 2026-12-16</p>
 <p>This page builds something real from nothing: a tracker for a small club's <strong>members</strong>, their
 <strong>membership types</strong> and their <strong>payments</strong>. Follow it once, and you can build almost anything
 else the same way: customers and orders, projects and tasks, plants and waterings.</p>
-<p>You need no experience with databases. Stop after any part: what you have by then works.</p>
+<p>You need no experience with databases. You'll make the three tables first (Parts 1 to 3), put a few
+records in them (Part 4), and then see what they can tell you (Parts 5 to 9).</p>
 <ul>
 <li><a href="#before-you-start-plan-it">Before you start: plan it</a></li>
-<li><a href="#part-1-a-list-to-choose-from">Part 1: a list to choose from</a></li>
+<li><a href="#part-1-the-list-to-choose-from">Part 1: the list to choose from</a></li>
 <li><a href="#part-2-the-main-table">Part 2: the main table</a></li>
-<li><a href="#part-3-payments-that-belong-to-a-member">Part 3: payments that belong to a member</a></li>
-<li><a href="#part-4-let-secluse-do-the-adding-up">Part 4: let Secluse do the adding up</a></li>
-<li><a href="#part-5-payments-on-the-members-form">Part 5: payments on the member's form</a></li>
-<li><a href="#part-6-who-needs-to-renew">Part 6: who needs to renew?</a></li>
-<li><a href="#part-7-other-ways-to-look-at-it">Part 7: other ways to look at it</a></li>
-<li><a href="#part-8-a-button-that-does-the-work-optional">Part 8: a button that does the work (optional)</a></li>
+<li><a href="#part-3-the-table-that-belongs-to-it">Part 3: the table that belongs to it</a></li>
+<li><a href="#part-4-add-some-records">Part 4: add some records</a></li>
+<li><a href="#part-5-let-secluse-do-the-adding-up">Part 5: let Secluse do the adding up</a></li>
+<li><a href="#part-6-payments-on-the-members-form">Part 6: payments on the member's form</a></li>
+<li><a href="#part-7-who-needs-to-renew">Part 7: who needs to renew?</a></li>
+<li><a href="#part-8-other-ways-to-look-at-it">Part 8: other ways to look at it</a></li>
+<li><a href="#part-9-a-button-that-does-the-work-optional">Part 9: a button that does the work (optional)</a></li>
 <li><a href="#make-it-your-own">Make it your own</a></li>
 <li><a href="#if-something-doesnt-look-right">If something doesn't look right</a></li>
 </ul>
@@ -117,8 +119,9 @@ thing</em> gets its own table, so you type each fact only once. Ask three questi
 (Adult, Family, Student) is chosen from a list, and the list is a small table too, so each type
 can carry its own fee.</p>
 <p><strong>Make the tables in this order: lists first, then the main table, then what belongs to it.</strong> A
-field can only point at a table that already exists.</p>
-<h2 id="part-1-a-list-to-choose-from">Part 1: a list to choose from</h2>
+field can only point at a table that already exists. Add the records in the same order, because a
+payment needs a member to belong to.</p>
+<h2 id="part-1-the-list-to-choose-from">Part 1: the list to choose from</h2>
 <ol>
 <li>
 <p>Open <strong>Settings → Tables and fields → New table</strong>.</p>
@@ -151,22 +154,14 @@ field can only point at a table that already exists.</p>
 <li>
 <p>Press <strong>Create Table</strong>.</p>
 </li>
-<li>
-<p>Open <strong>Membership Types</strong> in the sidebar (on Android, the drawer: the <strong>☰</strong> button at the top
-left). It says <em>No records yet</em>.</p>
-</li>
-<li>
-<p>Press <strong>Add Record</strong> <img src="images/new_record.png" alt="" width="22" align="absmiddle"> in the title bar. Type <code>Adult</code> and <code>60</code>, then leave the form with
-the back arrow. <strong>There's no Save button: leaving the form saves it.</strong></p>
-</li>
-<li>
-<p>Add two more the same way: <code>Family</code>, <code>100</code> and <code>Student</code>, <code>25</code>.</p>
-</li>
 </ol>
 <h2 id="part-2-the-main-table">Part 2: the main table</h2>
 <ol>
 <li>
-<p><strong>Settings → Tables and fields → New table</strong> again. <strong>Table name:</strong> <code>Members</code>.</p>
+<p>Open <strong>Settings → Tables and fields → New table</strong>.</p>
+</li>
+<li>
+<p><strong>Table name:</strong> <code>Members</code>.</p>
 </li>
 <li>
 <p>Add these fields, pressing <strong>+</strong> after each:</p>
@@ -211,23 +206,26 @@ the back arrow. <strong>There's no Save button: leaving the form saves it.</stro
 </tr>
 </tbody>
 </table>
-<p>Leave <strong>When the linked record is deleted</strong> at <strong>Block</strong>: it stops you deleting a membership
-type that someone still has.</p>
 </li>
 <li>
-<p>Press <strong>Create Table</strong>, open <strong>Members</strong> in the sidebar, and add two or three members. Use
-made-up ones if you like. <strong>Membership</strong> is a dropdown of the types you made. Give one of them
-a <strong>Paid Until</strong> two weeks from now, and another one a date last month, so there's something to
-find in Part 6.</p>
+<p>Press <strong>Create Table</strong>.</p>
 </li>
 </ol>
-<p><strong>Already have the members in a spreadsheet?</strong> Save it as a CSV file, open the Members table, and
-use <strong>Import from CSV</strong> in the grid's title bar (see <a href="Import_and_Export.html">Import and Export</a>).
-Dropdowns such as Membership can't be imported, so choose those afterwards.</p>
-<h2 id="part-3-payments-that-belong-to-a-member">Part 3: payments that belong to a member</h2>
+<p><strong>What is &quot;When the linked record is deleted&quot;?</strong> It appears when you choose the Membership field's
+type. It asks what should happen to your members if you ever delete a membership type they have:</p>
+<ul>
+<li><strong>Block:</strong> Secluse won't let you delete that type while a member has it. Nothing can be lost by
+mistake, so <strong>leave it at Block</strong>.</li>
+<li><strong>Cascade:</strong> deleting the type deletes those members too.</li>
+<li><strong>Ignore:</strong> the type is deleted, and those members stay, with no type.</li>
+</ul>
+<h2 id="part-3-the-table-that-belongs-to-it">Part 3: the table that belongs to it</h2>
 <ol>
 <li>
-<p><strong>New table</strong> once more. <strong>Table name:</strong> <code>Payments</code>.</p>
+<p>Open <strong>Settings → Tables and fields → New table</strong>.</p>
+</li>
+<li>
+<p><strong>Table name:</strong> <code>Payments</code>.</p>
 </li>
 <li>
 <p>Add these fields, pressing <strong>+</strong> after each:</p>
@@ -255,28 +253,131 @@ Dropdowns such as Membership can't be imported, so choose those afterwards.</p>
 <td>Currency</td>
 <td></td>
 </tr>
+<tr>
+<td>Method</td>
+<td>Fixed list of options</td>
+<td><code>Cash</code>, <code>Check</code> and <code>Card</code>, as below</td>
+</tr>
 </tbody>
 </table>
 <p>When you choose the parent table, Secluse says what you've set up: <em>Each &quot;Payments&quot; record
-belongs to one &quot;Members&quot; record. A &quot;Members&quot; record can have many &quot;Payments&quot; records.</em></p>
+belongs to one &quot;Members&quot; record. A &quot;Members&quot; record can have many &quot;Payments&quot; records.</em> Leave
+<strong>When a parent is deleted</strong> at <strong>Block</strong> here too.</p>
+<p>For <strong>Method</strong>, press <strong>Add option</strong> and type <code>Cash</code> in the first box, <strong>Stored value</strong>. The
+second box, <strong>Shown as</strong>, uses the same word by itself. Do the same for <code>Check</code> and <code>Card</code>, then
+press the <strong>+</strong>, which is grey until the list has an option.</p>
 </li>
 <li>
 <p>Press <strong>Create Table</strong>.</p>
 </li>
 </ol>
-<p><strong>Now two finishing touches,</strong> in <strong>Settings → Tables and fields → Manage fields</strong>. Choose
-<strong>Payments</strong> at the top.</p>
-<ul>
-<li><strong>Fill in today's date by itself:</strong> click <strong>Date</strong> in the list. In <strong>Default (optional)</strong>, type
-<code>Today</code>, then <strong>Save</strong>.</li>
-<li><strong>Add how it was paid:</strong> press <strong>Add a field</strong>. <strong>Field name:</strong> <code>Method</code>. <strong>Field type:</strong> <em>Fixed
-list of options</em>. Press <strong>Add option</strong> three times, and type <code>Cash</code>, <code>Check</code> and <code>Card</code> in the
-<strong>Shown as</strong> boxes. Leave <strong>Stored value</strong> empty: it uses the same word. Then press <strong>Add Field</strong>.</li>
-</ul>
-<p>Open <strong>Payments</strong> and add a payment or two.</p>
-<h2 id="part-4-let-secluse-do-the-adding-up">Part 4: let Secluse do the adding up</h2>
-<p>Two fields on Members fill themselves in. In <strong>Manage fields</strong>, choose <strong>Members</strong>, and press
-<strong>Add a field</strong> for each:</p>
+<p><strong>One finishing touch: today's date, filled in by itself.</strong> Open <strong>Settings → Tables and fields →
+Manage fields</strong>, and choose <strong>Payments</strong> at the top. Click <strong>Date</strong> in the list. In <strong>Default
+(optional)</strong>, type <code>Today</code>, then press <strong>Save</strong>.</p>
+<p>All three tables are now ready.</p>
+<h2 id="part-4-add-some-records">Part 4: add some records</h2>
+<p>Add them in the order you made the tables. Made-up ones are best while you learn.</p>
+<p><strong>The membership types:</strong></p>
+<ol>
+<li>
+<p>Open <strong>Membership Types</strong> in the sidebar (on Android, the drawer: the <strong>☰</strong> button at the top
+left). It says <em>No records yet</em>.</p>
+</li>
+<li>
+<p>Press <strong>Add Record</strong> <img src="images/new_record.png" alt="" width="22" align="absmiddle"> in the title bar. Type <code>Adult</code> and <code>60</code>.</p>
+</li>
+<li>
+<p>Leave the form with the back arrow. <strong>There's no Save button: leaving the form saves it.</strong></p>
+</li>
+<li>
+<p>Add the other two the same way:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Yearly Fee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adult</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Family</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Student</td>
+<td>25</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<p><strong>The members:</strong> open <strong>Members</strong> in the sidebar, and add these three. <strong>Membership</strong> is a dropdown
+of the types you've just made. You can leave Email, Phone and Joined empty.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Membership</th>
+<th>Paid Until</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ana Ruiz</td>
+<td>Adult</td>
+<td>two weeks from today</td>
+</tr>
+<tr>
+<td>Ben Carter</td>
+<td>Family</td>
+<td>a date last month</td>
+</tr>
+<tr>
+<td>Chloe Park</td>
+<td>Student</td>
+<td>a year from today</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The payments:</strong> open <strong>Payments</strong> in the sidebar, and add these. <strong>Member</strong> is a list of the
+members you've just added, and <strong>Date</strong> is already filled in with today's.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Amount</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ana Ruiz</td>
+<td>60</td>
+<td>Cash</td>
+</tr>
+<tr>
+<td>Ben Carter</td>
+<td>50</td>
+<td>Check</td>
+</tr>
+<tr>
+<td>Ben Carter</td>
+<td>50</td>
+<td>Card</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Already have your members in a spreadsheet?</strong> Save it as a CSV file, open the Members table, and
+use <strong>Import from CSV</strong> in the grid's title bar (see <a href="Import_and_Export.html">Import and Export</a>).
+Dropdowns such as Membership can't be imported, so choose those afterwards.</p>
+<h2 id="part-5-let-secluse-do-the-adding-up">Part 5: let Secluse do the adding up</h2>
+<p>With records in place, you can see what linking the tables gives you. These two fields on Members
+fill themselves in. Open <strong>Settings → Tables and fields → Manage fields</strong>, choose <strong>Members</strong> at the
+top, and press <strong>Add a field</strong> for each:</p>
 <table>
 <thead>
 <tr>
@@ -298,9 +399,10 @@ list of options</em>. Press <strong>Add option</strong> three times, and type <c
 </tr>
 </tbody>
 </table>
-<p>Open <strong>Members</strong>. Each member now shows their fee and everything they've paid. You can't type in
-these two: change a fee in Membership Types, or add a payment, and they follow.</p>
-<h2 id="part-5-payments-on-the-members-form">Part 5: payments on the member's form</h2>
+<p>Open <strong>Members</strong> in the sidebar. Each member now shows their fee and everything they've paid: Ben
+Carter's two payments of 50 show as a total of 100. You can't type in these two. Change a fee in
+Membership Types, or add a payment, and they follow.</p>
+<h2 id="part-6-payments-on-the-members-form">Part 6: payments on the member's form</h2>
 <p>Open a member (in the grid, <strong>Open form</strong> <img src="images/icons/Open_Form.png" alt="" width="22" align="absmiddle"> at the end of the row). Their payments are already listed at the
 bottom. To add one from here too, give the form a layout:</p>
 <ol>
@@ -312,20 +414,20 @@ then <strong>Save</strong>.</li>
 </ol>
 <p>Open a member again. Their payments are in a small table with its own <strong>Add</strong>, which opens a
 payment already filled in with that member.</p>
-<h2 id="part-6-who-needs-to-renew">Part 6: who needs to renew?</h2>
+<h2 id="part-7-who-needs-to-renew">Part 7: who needs to renew?</h2>
 <ol>
-<li>Open <strong>Members</strong>, in <strong>Grid</strong>.</li>
+<li>Open <strong>Members</strong> in the sidebar, in <strong>Grid</strong>.</li>
 <li>Open the column menu <img src="images/icons/Column_Menu.png" alt="" width="22" align="absmiddle"> at the right of the <strong>Paid Until</strong> title, and choose <strong>Set filter</strong>.</li>
 <li>Press <strong>Add Filter</strong>. The first box says <em>Paid Until</em>. Press the <strong>Next n days</strong> button under
 it, then change the 7 to 30, so the last box reads <code>Next 30 days</code>.</li>
 <li>Press <strong>Save as Filter Set...</strong>, name it <code>Renew soon</code>, and <strong>Save</strong>. Then <strong>Close</strong>.</li>
 </ol>
-<p>The grid now shows only those members, and <strong>Renew soon</strong> is a button in the bar above it. It stays
+<p>The grid now shows only those members (Ana Ruiz, if you used the examples), and <strong>Renew soon</strong> is a button in the bar above it. It stays
 right as time passes: next month, it means the 30 days from then.</p>
 <p>Make a second one for the people you missed: <strong>Set filter</strong> again, change the middle box to
-<strong>Less than</strong> and the last to <code>Today</code>, and save it as <code>Overdue</code>.</p>
+<strong>Less than</strong> and the last to <code>Today</code>, and save it as <code>Overdue</code>. That one finds Ben Carter.</p>
 <p><strong>To see everyone again:</strong> open <strong>Set filter</strong>, press <strong>Clear Filters</strong>, then <strong>Close</strong>.</p>
-<h2 id="part-7-other-ways-to-look-at-it">Part 7: other ways to look at it</h2>
+<h2 id="part-8-other-ways-to-look-at-it">Part 8: other ways to look at it</h2>
 <p><strong>A list grouped by membership type:</strong></p>
 <ol>
 <li>In the bar above the grid, press <strong>New view</strong> <img src="images/icons/New_View.png" alt="" width="22" align="absmiddle">. Choose <strong>List</strong>, name it <code>By type</code>, and press <strong>Create</strong>.</li>
@@ -344,7 +446,7 @@ field</strong>, choose <strong>Single date</strong> and <em>Paid Until</em>; for
 <strong>Save</strong>.</li>
 <li>Open <strong>Calendar</strong> in the sidebar, press <strong>Lists</strong> <img src="images/icons/Calendar_Lists.png" alt="" width="22" align="absmiddle">, tick <strong>Members</strong>, and press <strong>Done</strong>.</li>
 </ol>
-<h2 id="part-8-a-button-that-does-the-work-optional">Part 8: a button that does the work (optional)</h2>
+<h2 id="part-9-a-button-that-does-the-work-optional">Part 9: a button that does the work (optional)</h2>
 <p>When a member renews, you'd move <em>Paid Until</em> a year ahead and add a payment. A <strong>script</strong> can do
 both from one button. You don't need to know how to program: copy this one.</p>
 <p><strong>1. Make the button.</strong> In <strong>Manage fields</strong>, choose <strong>Members</strong> and <strong>Add a field</strong>. <strong>Field name:</strong>
@@ -450,6 +552,10 @@ then Members, then Membership Types.</p>
 <td>It doesn't exist yet. Make it first.</td>
 </tr>
 <tr>
+<td>A dropdown has nothing to choose</td>
+<td>The table it points at has no records yet. Add some there first (Part 4).</td>
+</tr>
+<tr>
 <td><em>Calculate from child records</em> has no children to choose</td>
 <td>The other table needs its <strong>Belongs to</strong> field first (Part 3).</td>
 </tr>
@@ -459,7 +565,7 @@ then Members, then Membership Types.</p>
 </tr>
 <tr>
 <td>A new view is empty and asks for a field</td>
-<td>Press <strong>Configure view</strong> and choose its fields (Part 7).</td>
+<td>Press <strong>Configure view</strong> and choose its fields (Part 8).</td>
 </tr>
 <tr>
 <td>A field landed in the wrong place</td>

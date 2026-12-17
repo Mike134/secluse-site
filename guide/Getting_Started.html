@@ -70,7 +70,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="getting-started-with-secluse">Getting Started with Secluse</h1>
-<p>Updated: 2026-12-15</p>
+<p>Updated: 2026-12-16</p>
 <p><strong>First, choose your setup:</strong> Secluse on one device, or several devices syncing through a hub
 on a Windows PC or a Linux computer, or everything on Linux. <a href="Choosing_Your_Setup.html">Choosing your setup</a> helps you
 pick, then takes you through it step by step. This page has the details for each step.</p>
@@ -151,6 +151,9 @@ from Flathub. Secluse is then in your app menu. Its data is in
 <code>~/.var/app/app.secluse.Secluse/data/Secluse</code>.</li>
 </ul>
 <p>Use one or the other on a computer, not both: each keeps its own data.</p>
+<p><strong>On Ubuntu, and others with the GNOME desktop,</strong> an app pinned to the Dock isn't repeated in
+<strong>Show Apps</strong>. If Secluse seems to be missing there, look in the Dock, or type its name in the
+search box.</p>
 <p><strong>Your keyring.</strong> Secluse keeps a few secrets in your desktop's keyring (GNOME Keyring or
 KWallet), unlocked when you sign in: your backup password, and with encryption the copies of
 its key for <strong>Unlock with fingerprint</strong> and <strong>Let the keyring hold the key for background
@@ -158,6 +161,11 @@ tasks</strong>. If your computer signs you in automatically, without your passwo
 locked. The AppImage then asks for your password to unlock it; the Flatpak can't, so Secluse
 can't remember your backup password or use those options. To avoid that, sign in with your
 password.</p>
+<p><strong>On a tablet or touchscreen,</strong> the desktop's on-screen keyboard opens over the bottom of the
+window. When you tap a text box with a finger, Secluse leaves that part free and moves what
+you're typing above it. Secluse works best maximized there: double-tap its title bar. If your
+touchscreen computer has a real keyboard, turn this off in <strong>Settings → General → Make room for
+the on-screen keyboard</strong>.</p>
 <p><strong>While Secluse is closed,</strong> reminders and scheduled scripts need <strong>Settings → Automation →
 Background processes → Run scheduled events while Secluse is closed</strong> (see
 <a href="Scripts_and_Events.html#running-in-the-background">Scripts and Events</a>). The Flatpak asks your
