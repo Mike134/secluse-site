@@ -70,7 +70,7 @@
 <article class="prose guide-page">
 <p class="guide-contents-link"><a href="./">← User Guide contents</a></p>
 <h1 id="reminders-and-timers">Reminders and Timers</h1>
-<p>Updated: 2026-12-16</p>
+<p>Updated: 2026-12-17</p>
 <h2 id="recurring-reminders">Recurring reminders</h2>
 <p>A table gets recurring reminders when it has a Start, a Timeframe and a Notify field. Choose
 which fields they are in <strong>Manage tables → Recurring reminders</strong> (once chosen, renaming them
@@ -95,10 +95,11 @@ don't matter).</p>
 <li><strong>Weekly</strong> also has a weekday, which is Start's own until you choose another;</li>
 <li><strong>Monthly</strong> also has a day of the month (Start's own until you choose another), the last
 day of the month, or a position like <em>2nd Tuesday</em>;</li>
-<li><strong>Skip missed occurrences</strong> (on unless you turn it off), for every timeframe but Once: see
-<a href="#creating-the-next-occurrence-as-its-own-record">Creating the next occurrence</a>.</li>
+<li><strong>If finished late, the next one is</strong>, for every timeframe but Once: which occurrence
+follows an entry you finish late. See
+<a href="#when-you-finish-one-late">When you finish one late</a>.</li>
 </ul>
-<p>Hourly, Quarterly and Biannual have no pattern, only <em>Skip missed occurrences</em>. Once uses no
+<p>Hourly, Quarterly and Biannual have no pattern, only <em>If finished late, the next one is</em>. Once uses no
 When at all. <strong>For every other Friday:</strong>
 Timeframe <em>Weekly</em>, Repeat every <em>2 weeks</em>, weekday <em>Friday</em>. Without a When field, each
 occurrence falls on Start's own weekday or day of the month.</p>
@@ -218,21 +219,73 @@ every copy you have made, every day.</p>
 <ul>
 <li>creates a new record with Start (and End, if there is one) moved to the next occurrence,
 using the same rules as the reminders;</li>
-<li>skips the occurrences you missed, if the record's When has <strong>Skip missed occurrences</strong> on
-(it is unless you turn it off). An entry for the 18th that repeats daily, completed on the
-20th, creates the 20th, not the 19th. The new record keeps the record's own time of day and
-its own rhythm: <em>every 3 days</em> from the 18th, completed on the 20th, creates the 21st. For
-Hourly it creates this hour's occurrence. Completing an entry on its day or early always
-creates the next one;</li>
+<li>skips the occurrences you missed, unless the record's When says otherwise (see
+<a href="#when-you-finish-one-late">When you finish one late</a>). Completing an entry on its day or
+early always creates the next one;</li>
 <li>sets its Status to &quot;none&quot;, so the new occurrence starts fresh;</li>
 <li>does nothing if that occurrence already exists, and says so;</li>
 <li>turns Notify off on the original record and otherwise leaves it as it is. Keeping or
 deleting old records is up to you.</li>
 </ul>
-<p>With <em>Skip missed occurrences</em> off, the new record is the next occurrence after the
-original, even if that's in the past; the When column then shows <em>keeps missed</em>. A script can
-decide for itself with an extra option, whatever the record says:
-<code>record.nextOccurrence('Start', 'Timeframe', 'When', 'End', {skipMissed: false})</code>.</p>
+<h3 id="when-you-finish-one-late">When you finish one late</h3>
+<p><strong>If finished late, the next one is</strong> in a record's When decides which occurrence follows:</p>
+<ul>
+<li><strong>Today or later</strong> (the usual choice): the ones you missed are skipped. If the entry also falls
+on today, you still get today's. Good for a medicine.</li>
+<li><strong>After today:</strong> the ones you missed are skipped, and finishing late counts for today too. Good
+for a chore: yesterday's dishes, done this morning, don't come back until tomorrow.</li>
+<li><strong>The next one missed:</strong> nothing is skipped. You get the occurrence right after the record's
+own, even if that's in the past.</li>
+</ul>
+<p>For example, finished on Friday the 18th:</p>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Today or later</th>
+<th>After today</th>
+<th>The next one missed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daily, for Wednesday the 16th</td>
+<td>Friday the 18th</td>
+<td>Saturday the 19th</td>
+<td>Thursday the 17th</td>
+</tr>
+<tr>
+<td>Every 3 days, for Tuesday the 15th</td>
+<td>Friday the 18th</td>
+<td>Monday the 21st</td>
+<td>Friday the 18th</td>
+</tr>
+<tr>
+<td>Every Friday, for the 11th</td>
+<td>Friday the 18th</td>
+<td>Friday the 25th</td>
+<td>Friday the 18th</td>
+</tr>
+<tr>
+<td>Every Monday, for the 7th</td>
+<td>Monday the 21st</td>
+<td>Monday the 21st</td>
+<td>Monday the 14th</td>
+</tr>
+</tbody>
+</table>
+<p>The first two differ only when the record also falls on the day you finish it. Each keeps the
+record's own time of day and its own rhythm. Hourly records go by the hour instead: <strong>This hour or
+later</strong> and <strong>After this hour</strong>.</p>
+<p>The choice is copied to each new record, so you set it once for a series. The When column shows
+<em>after today</em> or <em>keeps missed</em> when it isn't the usual one. Up to version 2.2.3 this was a
+checkbox, <strong>Skip missed occurrences</strong>: records that had it on say <em>Today or later</em>, and those that
+had it off say <em>The next one missed</em>. Update Secluse on all your devices before choosing <em>After
+today</em>: changing a record's When on an older version loses the choice.</p>
+<p>A script can decide for itself with an extra option, whatever the record says: <code>{skipToday: true}</code>
+for <em>After today</em>, or <code>{skipMissed: false}</code> for <em>The next one missed</em>. For example:
+<code>record.nextOccurrence('Start', 'Timeframe', 'When', 'End', {skipToday: true})</code>.</p>
+<h3 id="doing-more-with-a-script">Doing more with a script</h3>
 <p>Fields with <strong>Carry value forward when copying</strong> turned off start empty in the new record
 (see <a href="Field_Types.html#field-options">Field Types</a>).</p>
 <p><strong>Doing it when you close an item:</strong> with <strong>Save as soon as this changes</strong> on the Status field,
